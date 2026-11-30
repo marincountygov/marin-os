@@ -26,9 +26,9 @@
       "default-src": ["'self'"],
       "script-src": ["'self'"],
       "style-src": ["'self'"],
-      "img-src": ["'self'"],
+      "img-src": ["'self'", "data:"],
       "font-src": ["'self'"],
-      "connect-src": ["'self'", "https://api.github.com"],
+      "connect-src": ["'self'", "https://marincountygov.github.io", "https://api.github.com"],
       "object-src": ["'none'"],
       "base-uri": ["'self'"],
       "form-action": ["'self'"]
@@ -41,7 +41,7 @@
     "collectsSensitiveData": false,
     "storesPersonalInformation": false,
     "acceptsUserSubmittedContent": false,
-    "externalDataSources": ["GitHub API (catalog.json cross-repo checks)"]
+    "externalDataSources": ["GitHub API (catalog.json cross-repo checks)", "https://api.github.com", "https://marincountygov.github.io"]
   },
   "dependencies": {
     "lockfileRequired": false,
