@@ -11,6 +11,9 @@ esac
 [[ $# -le 1 ]] || { printf 'Too many arguments\n' >&2; exit 2; }
 command -v node >/dev/null || { printf 'Node.js is required for development checks (not the deployed app).\n' >&2; exit 1; }
 cd "$ROOT_DIR"
+# The page must carry the content and referrer policy that security.json declares.
+python3 scripts/sync-security-meta.py --check
+python3 tests/test_security_meta.py
 node --check assets/app.js
 python3 vendor/marinos/audit-buttons.py . --fail
 # An h1 has one of two sizes (Marin UI 1.41.0); this lists app CSS that sets its own size and must list nothing.

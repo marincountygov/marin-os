@@ -214,7 +214,7 @@ def check_structure(page: Page, width: int, scheme: str) -> None:
         elif route == "security":
             page.locator("[data-inventory-table]").wait_for()
             require(page.locator("[data-inventory-body] tr").count() == len(LISTED) + 1, "Security inventory must include MarinOS")
-            page.wait_for_function("document.querySelector('[data-security-content]').textContent.includes('Built for:')")
+            page.wait_for_function("() => document.querySelector('[data-security-content]').textContent.includes('Built for:')")
         elif route == "accessibility":
             page.locator("[data-accessibility-table]").wait_for()
             require(page.locator("[data-accessibility-body] tr").count() == len(LISTED) + 1, "Platform accessibility inventory lost")
@@ -339,7 +339,7 @@ class Runner:
             page, errors = self.page(context)
             require(page.locator("#home-search").is_visible(), "The search box shows when JavaScript runs")
             page.fill("#home-search-input", "budget")
-            page.wait_for_function("document.getElementById('home-search-status').textContent.includes('matching')")
+            page.wait_for_function("() => document.getElementById('home-search-status').textContent.includes('matching')")
             status = page.locator("#home-search-status").inner_text()
             require("result" in status and "\u201cbudget\u201d" in status and " / " in status, f"The count line is 'N results / matching': {status!r}")
             require(page.locator("#home-search-results .home-search__group a", has_text="Marin Budget").count() >= 1, "The search finds Marin Budget")
@@ -354,31 +354,31 @@ class Runner:
             visible_route(page, "directory")
             for unlisted in [c for c in CATALOG if c.get("unlisted")]:
                 page.fill("#home-search-input", unlisted["name"])
-                page.wait_for_function("document.getElementById('home-search-status').textContent.length > 0")
+                page.wait_for_function("() => document.getElementById('home-search-status').textContent.length > 0")
                 require(page.locator("#home-search-results .home-search__group a", has_text=unlisted["name"]).count() == 0, f"Search must not find the unlisted app {unlisted['name']}")
                 page.keyboard.press("Escape")
             if not self.fixture_mode:
                 # The County's places come from the list marin-data builds, and open on their page in Marin Pulse.
                 page.fill("#home-search-input", "san rafael")
-                page.wait_for_function("document.getElementById('home-search-status').textContent.includes('matching')")
+                page.wait_for_function("() => document.getElementById('home-search-status').textContent.includes('matching')")
                 link = page.locator("#home-search-results .home-search__group a", has_text="San Rafael").first
                 require(link.count() == 1 and "/marin-pulse/places/san-rafael.html" in link.get_attribute("href"), "A place is found and opens in Marin Pulse")
                 page.fill("#home-search-input", "district 3")
-                page.wait_for_function("document.getElementById('home-search-status').textContent.includes('matching')")
+                page.wait_for_function("() => document.getElementById('home-search-status').textContent.includes('matching')")
                 require(page.locator("#home-search-results .home-search__group a", has_text="District 3").count() >= 1, "District 3 is found")
             # An app's own content: a result shows a line of its text with the words marked, and pressing it keeps the words for the next page.
             page.fill("#home-search-input", "grievance form")
-            page.wait_for_function("document.getElementById('home-search-status').textContent.includes('matching')")
+            page.wait_for_function("() => document.getElementById('home-search-status').textContent.includes('matching')")
             first = page.locator("#home-search-results .home-search__group li", has_text="PMR 24.3").first
             require(first.count() == 1 and first.locator(".search-snippet mark.search-hit").count() >= 2, "A page of an app's own content shows a line of text with the words marked")
             require("pmr-24.html#24-3" in first.locator("a").first.get_attribute("href"), "The result opens the section")
             # Marin Census lists its places and measures: a result opens the app on that place.
             page.fill("#home-search-input", "median household")
-            page.wait_for_function("document.getElementById('home-search-status').textContent.includes('matching')")
+            page.wait_for_function("() => document.getElementById('home-search-status').textContent.includes('matching')")
             stat = page.locator("#home-search-results .home-search__group a", has_text="Median household income").first
             require(stat.count() == 1 and stat.get_attribute("href") == "https://marincountygov.github.io/marin-census/#data", "A Marin Census measure is found and opens the app")
             page.fill("#home-search-input", "zzzzqq")
-            page.wait_for_function("document.getElementById('home-search-status').textContent.includes('0 results')")
+            page.wait_for_function("() => document.getElementById('home-search-status').textContent.includes('0 results')")
             require(not errors, str(errors))
             total += 1
         finally:
