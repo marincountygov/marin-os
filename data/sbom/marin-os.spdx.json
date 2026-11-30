@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-os",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/d0f1c35f-71b7-4711-8d27-f5dd5b8ecf57",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/93c950f7-96af-449a-a7b4-fed6ce0b1302",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261125142108-cd5e2fd556a0+dirty",
+      "Tool: protobom-v0.0.0-20261130134714-ef7c64900836+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-11-26T02:13:16Z"
+    "created": "2026-11-30T22:52:49Z"
   },
   "packages": [
     {

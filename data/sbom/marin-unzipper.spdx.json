@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-unzipper",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/89bd77eb-c9d2-42e6-81a7-b4a48aeb3553",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/013c5046-8863-4511-9120-a114d4446b5a",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261125142108-cd5e2fd556a0+dirty",
+      "Tool: protobom-v0.0.0-20261130134714-ef7c64900836+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-11-26T02:13:27Z"
+    "created": "2026-11-30T22:52:58Z"
   },
   "packages": [
     {

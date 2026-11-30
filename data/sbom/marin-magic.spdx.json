@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-magic",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/b34ee488-7941-4abc-a217-f6b983275929",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/94074d88-ca2a-4fa3-875a-978373f4a992",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261125142108-cd5e2fd556a0+dirty",
+      "Tool: protobom-v0.0.0-20261130134714-ef7c64900836+dirty",
       "Tool: GitHub.com-Dependency-Graph"
     ],
-    "created": "2026-11-26T02:13:18Z"
+    "created": "2026-11-30T22:52:50Z"
   },
   "packages": [
     {
