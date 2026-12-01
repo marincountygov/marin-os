@@ -1,9 +1,15 @@
 {
-  "generatedAt": "2026-12-01T19:48:17.694Z",
+  "generatedAt": "2026-12-01T20:06:32.484Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
-    "category": "accessibility"
+    "category": "accessibility",
+    "alsoMeasures": [
+      "performance",
+      "layout-shift",
+      "best-practices",
+      "seo"
+    ]
   },
   "standard": "WCAG 2.2 AA",
   "apps": {
@@ -11,7 +17,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-os/",
       "score": 100,
-      "testedAt": "2026-12-01T19:45:36.051Z",
+      "testedAt": "2026-12-01T20:03:15.495Z",
+      "performance": 99,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -80,7 +90,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-magic/",
       "score": 100,
-      "testedAt": "2026-12-01T19:45:44.950Z",
+      "testedAt": "2026-12-01T20:03:24.469Z",
+      "performance": 89,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -149,7 +163,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-docs/",
       "score": 100,
-      "testedAt": "2026-12-01T19:45:54.302Z",
+      "testedAt": "2026-12-01T20:03:36.201Z",
+      "performance": 100,
+      "layoutShift": 0.007,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -218,7 +236,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-mentions/",
       "score": 100,
-      "testedAt": "2026-12-01T19:46:00.503Z",
+      "testedAt": "2026-12-01T20:03:43.601Z",
+      "performance": 71,
+      "layoutShift": 0.08,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -287,7 +309,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-reach/",
       "score": 100,
-      "testedAt": "2026-12-01T19:46:14.426Z",
+      "testedAt": "2026-12-01T20:04:03.093Z",
+      "performance": 94,
+      "layoutShift": 0.013,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -356,7 +382,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-learn/",
       "score": 100,
-      "testedAt": "2026-12-01T19:46:24.837Z",
+      "testedAt": "2026-12-01T20:04:12.703Z",
+      "performance": 96,
+      "layoutShift": 0.003,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -425,7 +455,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-meeting-meter/",
       "score": 100,
-      "testedAt": "2026-12-01T19:46:35.371Z",
+      "testedAt": "2026-12-01T20:04:25.674Z",
+      "performance": 100,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -494,7 +528,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-anonymizer/",
       "score": 100,
-      "testedAt": "2026-12-01T19:46:48.957Z",
+      "testedAt": "2026-12-01T20:04:36.046Z",
+      "performance": 98,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -563,7 +601,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-zipper/",
       "score": 100,
-      "testedAt": "2026-12-01T19:46:55.328Z",
+      "testedAt": "2026-12-01T20:04:45.587Z",
+      "performance": 100,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -632,7 +674,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-unzipper/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:01.652Z",
+      "testedAt": "2026-12-01T20:04:55.091Z",
+      "performance": 99,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -701,7 +747,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-csv/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:08.827Z",
+      "testedAt": "2026-12-01T20:05:06.953Z",
+      "performance": 97,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -770,7 +820,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-spec/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:17.112Z",
+      "testedAt": "2026-12-01T20:05:18.114Z",
+      "performance": 99,
+      "layoutShift": 0.001,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -839,7 +893,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-budget/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:26.375Z",
+      "testedAt": "2026-12-01T20:05:27.273Z",
+      "performance": 98,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -908,7 +966,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-pulse/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:35.329Z",
+      "testedAt": "2026-12-01T20:05:39.471Z",
+      "performance": 100,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -977,7 +1039,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-software/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:44.373Z",
+      "testedAt": "2026-12-01T20:05:47.540Z",
+      "performance": 89,
+      "layoutShift": 0.025,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -1046,7 +1112,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-jobs/",
       "score": 100,
-      "testedAt": "2026-12-01T19:47:55.294Z",
+      "testedAt": "2026-12-01T20:06:05.882Z",
+      "performance": 95,
+      "layoutShift": 0.073,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -1115,7 +1185,11 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-census/",
       "score": 100,
-      "testedAt": "2026-12-01T19:48:06.168Z",
+      "testedAt": "2026-12-01T20:06:23.989Z",
+      "performance": 100,
+      "layoutShift": 0.001,
+      "bestPractices": 100,
+      "seo": 100,
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
