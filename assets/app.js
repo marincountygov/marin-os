@@ -430,7 +430,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   function renderQuality() {
     if (!qualityTable || !qualityBody) return;
     qualityBody.innerHTML = qualityApps.map((app) => qualityRowFor(app, qualityData && qualityData.apps && qualityData.apps[app.id], qualityDevice)).join("");
-    document.querySelectorAll("[data-quality-device]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.qualityDevice === qualityDevice)));
+    document.querySelectorAll("[data-quality-device]").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.qualityDevice === qualityDevice)));
     const caption = qualityTable.querySelector("caption");
     if (caption) caption.textContent = `Google Lighthouse scores for each MarinOS application, on a ${qualityDevice === "desktop" ? "desktop" : "phone"}`;
   }

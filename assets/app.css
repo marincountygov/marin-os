@@ -9,4 +9,3 @@
 /* The Quality table is wider than a phone and scrolls inside its box. The score gauges hide their spoken text with absolute
    positioning, so the box has to be what they are positioned against, or that text stretches the whole page sideways. */
 #quality .app-table-wrap { position: relative; }
-#quality .action-group { margin: 1rem 0; }
