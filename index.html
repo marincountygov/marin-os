@@ -102,13 +102,13 @@
         <!-- Rendered live by assets/app.js from projects.json (MarinOS) and
              external-projects.json (everything else), both schemaGov Project
              records: https://schema.govfresh.com/profiles/projects/ -->
-        <p data-projects-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
         <div role="tablist" aria-label="Project status" class="tab-list" data-projects-tabs>
           <button type="button" role="tab" aria-selected="true" tabindex="0" data-project-status="all" class="tab-button">All</button>
           <button type="button" role="tab" aria-selected="false" tabindex="-1" data-project-status="active" class="tab-button">Active</button>
           <button type="button" role="tab" aria-selected="false" tabindex="-1" data-project-status="completed" class="tab-button">Completed</button>
         </div>
-        <div class="app-table-wrap" role="tabpanel" aria-label="Projects">
+        <p data-projects-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
+        <div class="app-table-wrap" role="tabpanel" aria-label="Projects" data-loading data-projects-wrap>
           <table data-projects-table hidden>
             <thead>
               <tr>
@@ -132,7 +132,7 @@
         <!-- Rendered live by assets/app.js from data/lighthouse.json (written by
              scripts/lighthouse.js, refreshed weekly by .github/workflows/lighthouse.yml). -->
         <p data-accessibility-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
-        <div class="app-table-wrap">
+        <div class="app-table-wrap" data-loading data-accessibility-wrap>
           <table data-accessibility-table hidden>
             <caption class="visually-hidden">Google Lighthouse accessibility score for each MarinOS application</caption>
             <thead>
@@ -195,7 +195,7 @@
         <!-- Rendered live by assets/app.js from data/tech.json (written by
              scripts/tech.js, refreshed weekly by .github/workflows/update-tech.yml). -->
         <p data-tech-summary-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
-        <div class="app-table-wrap">
+        <div class="app-table-wrap" data-loading data-tech-wrap>
           <table data-tech-table hidden>
             <caption class="visually-hidden">Languages, dependencies, and AI use for each MarinOS application</caption>
             <thead>

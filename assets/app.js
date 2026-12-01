@@ -277,6 +277,15 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
 
   let loaded = false;
   async function loadProjects() {
+    try {
+      await fillProjects();
+    } finally {
+      // Let go of the screen of space held while the data loads (the shell's data-loading rule).
+      document.querySelector("[data-projects-wrap]")?.removeAttribute("data-loading");
+    }
+  }
+
+  async function fillProjects() {
     if (loaded) return;
     status.textContent = "Loading MarinOS…";
     const [marinos, external, catalog] = await Promise.all([
@@ -444,6 +453,15 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
 
   let loaded = false;
   async function loadScores() {
+    try {
+      await fillScores();
+    } finally {
+      // Let go of the screen of space held while the data loads (the shell's data-loading rule).
+      document.querySelector("[data-accessibility-wrap]")?.removeAttribute("data-loading");
+    }
+  }
+
+  async function fillScores() {
     if (loaded) return;
     status.textContent = "Loading MarinOS…";
     try {
@@ -539,6 +557,15 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
 
   let loaded = false;
   async function loadTech() {
+    try {
+      await fillTech();
+    } finally {
+      // Let go of the screen of space held while the data loads (the shell's data-loading rule).
+      document.querySelector("[data-tech-wrap]")?.removeAttribute("data-loading");
+    }
+  }
+
+  async function fillTech() {
     if (loaded) return;
     status.textContent = "Loading MarinOS…";
     try {
