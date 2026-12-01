@@ -117,9 +117,9 @@ function main() {
   const templates = [...footer.markup.matchAll(/<template\b[^>]*data-footer-links[^>]*>([\s\S]*?)<\/template>/g)];
   requireCondition(templates.length === 1, "Expected one footer links template");
   const anchors = [...templates[0][1].matchAll(/<a\b([^>]*)>([^<]+)<\/a>/g)];
-  requireCondition(anchors.length === 2, "Expected only Projects and Status in the footer template");
-  for (const [index, name] of ["Projects", "Status"].entries()) {
-    requireCondition(attributes(`<a ${anchors[index][1]}>`).href === `#${name.toLowerCase()}` && anchors[index][2].trim() === name, "Footer additions must be Projects, then Status");
+  requireCondition(anchors.length === 3, "Expected only Projects, Status and Quality in the footer template");
+  for (const [index, name] of ["Projects", "Status", "Quality"].entries()) {
+    requireCondition(attributes(`<a ${anchors[index][1]}>`).href === `#${name.toLowerCase()}` && anchors[index][2].trim() === name, "Footer additions must be Projects, then Status, then Quality");
   }
   host("marin-app-feedback");
   requireCondition(!/<(?:header|footer)\b/.test(source), "Do not copy rendered header/footer markup into the app");

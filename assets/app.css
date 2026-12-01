@@ -5,3 +5,7 @@
 
 /* The search box on the home page: the shell's own search field, the count above the results, the results grouped by kind. */
 .directory-more { margin: 1rem 0 0; text-align: right; }
+
+/* The Quality table is wider than a phone and scrolls inside its box. The score gauges hide their spoken text with absolute
+   positioning, so the box has to be what they are positioned against, or that text stretches the whole page sideways. */
+#quality .app-table-wrap { position: relative; }

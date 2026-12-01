@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/marincountygov/marin-os/main/schemas/lighthouse.schema.json",
   "title": "MarinOS data/lighthouse.json",
-  "description": "Google Lighthouse accessibility results for every MarinOS app, written by scripts/lighthouse.js. Apps are keyed by catalog.json id (MarinOS itself is \"marin-os\"). Names and URLs live in catalog.json; the url here is the address that was tested. A score is automated testing only and is not WCAG conformance. A failed scan is never recorded as score 0 — it keeps the last good result under lastSuccess. \"Stale\" is not stored: pages derive it from testedAt.",
+  "description": "Google Lighthouse accessibility results, with performance, layout shift, best practices and SEO from the same test, for every MarinOS app, written by scripts/lighthouse.js. Apps are keyed by catalog.json id (MarinOS itself is \"marin-os\"). Names and URLs live in catalog.json; the url here is the address that was tested. A score is automated testing only and is not WCAG conformance. A failed scan is never recorded as score 0 — it keeps the last good result under lastSuccess. \"Stale\" is not stored: pages derive it from testedAt.",
   "type": "object",
   "required": ["generatedAt", "source", "standard", "apps"],
   "additionalProperties": false,
@@ -14,7 +14,8 @@
       "properties": {
         "name": { "const": "Google Lighthouse" },
         "service": { "const": "PageSpeed Insights API" },
-        "category": { "const": "accessibility" }
+        "category": { "const": "accessibility" },
+        "alsoMeasures": { "type": "array", "items": { "enum": ["performance", "layout-shift", "best-practices", "seo"] } }
       }
     },
     "standard": { "const": "WCAG 2.2 AA" },
@@ -30,6 +31,10 @@
           },
           "url": { "type": "string" },
           "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "0-100 (Lighthouse's 0-1 times 100). Only on success." },
+          "performance": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lighthouse performance score, mobile, from the same test. Only on success, and left out when it was not measured." },
+          "bestPractices": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lighthouse best-practices score, mobile, from the same test. Only on success, and left out when it was not measured." },
+          "seo": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lighthouse SEO score, mobile, from the same test. Only on success, and left out when it was not measured." },
+          "layoutShift": { "type": "number", "minimum": 0, "description": "Cumulative Layout Shift from the same test: how far the page moves while it loads. 0.1 or less is good, over 0.25 is poor. Only on success, and left out when it was not measured." },
           "testedAt": { "type": "string", "format": "date-time", "description": "When the score was produced. Only on success." },
           "attemptedAt": { "type": "string", "format": "date-time", "description": "When a failed scan was attempted." },
           "lighthouseVersion": { "type": "string" },
@@ -37,7 +42,7 @@
           "lastSuccess": {
             "type": "object",
             "required": ["score", "testedAt"],
-            "properties": { "score": { "type": "integer" }, "testedAt": { "type": "string" } }
+            "properties": { "score": { "type": "integer" }, "testedAt": { "type": "string" }, "performance": { "type": "integer" }, "layoutShift": { "type": "number" }, "bestPractices": { "type": "integer" }, "seo": { "type": "integer" } }
           },
           "audits": {
             "type": "array",

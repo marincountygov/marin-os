@@ -32,8 +32,8 @@ VERSION = MANIFEST["shellVersion"]
 project_block = re.search(r"^project:([^\0]*?)(?=^\S|\Z)", (ROOT / "marin.yml").read_text(), re.M)[1]
 PROJECT_STATUS = re.search(r"^  status:\s*(alpha|beta|live)\s*$", project_block, re.M)[1]
 STATUS_LABEL = {"alpha": "Alpha", "beta": "Beta", "live": "Live"}[PROJECT_STATUS]
-ROUTES = ["projects", "status", "about", "security", "accessibility", "updates"]
-LABELS = ["Projects", "Status", "About", "Security", "Accessibility", "Tech", "Updates"]
+ROUTES = ["projects", "status", "quality", "about", "security", "accessibility", "updates"]
+LABELS = ["Projects", "Status", "Quality", "About", "Security", "Accessibility", "Tech", "Updates"]
 COMMITS = [{
     "html_url": "https://github.com/marincountygov/marin-os/commit/test-fixture",
     "commit": {"message": "fix: fixture update\n\n- Test-only release note.",
@@ -333,6 +333,46 @@ class Runner:
             finally:
                 context.close()
         print("PASS: Projects partial/total failure and missing Lighthouse data")
+        # The Quality tab: a file with no speed results reads "Not yet measured", never 0; a file that has them shows each app's
+        # numbers with a word beside them, and keeps the last good result when the latest scan did not finish.
+        scores = json.loads((ROOT / "data/lighthouse.json").read_text(encoding="utf-8"))
+        ids = [k for k, v in scores["apps"].items() if v.get("status") == "success"]
+        for key in ids:
+            for field in ("performance", "layoutShift", "bestPractices", "seo"):
+                scores["apps"][key].pop(field, None)
+        context = self.browser.new_context()
+        try:
+            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            goto_route(page, "quality")
+            page.wait_for_selector("[data-quality-body] tr", state="attached")
+            first = page.locator("[data-quality-body] tr").first.inner_text()
+            require("Not yet measured" in first and "Accessibility score" in page.locator("[data-quality-body] tr").first.inner_html(), "An unmeasured result reads Not yet measured, never 0")
+            require(not errors, str(errors))
+        finally:
+            context.close()
+        scores["apps"][ids[0]].update({"performance": 72, "layoutShift": 0.31, "bestPractices": 96, "seo": 100})
+        scores["apps"][ids[1]].update({"performance": 100, "layoutShift": 0})
+        scores["apps"][ids[2]].update({"status": "unavailable"})
+        scores["apps"][ids[2]]["lastSuccess"] = {"score": 100, "testedAt": "2026-11-16T19:38:04.000Z", "performance": 55, "layoutShift": 0.2}
+        scores["apps"][ids[2]].pop("score", None)
+        context = self.browser.new_context()
+        try:
+            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            goto_route(page, "quality")
+            page.wait_for_selector("[data-quality-body] tr", state="attached")
+            rows = page.locator("[data-quality-body] tr").all_inner_texts()
+            html = page.locator("[data-quality-body] tr").nth(0).inner_html().replace("\n", " ")
+            require("0.31 (poor)" in rows[0] and "Needs improvement" in rows[0], f"A poor shift is named beside its number: {rows[0]}")
+            require("Performance score 72 out of 100" in html and "Best practices score 96 out of 100" in html and "SEO score 100 out of 100" in html, "Each gauge names its own score")
+            require("0 (good)" in rows[1], f"A shift of 0 is shown as a result: {rows[1]}")
+            require(any("0.2 (needs improvement)" in row and "didn't finish" in row for row in rows), "The last good result stays, marked unfinished")
+            require(page.locator("[data-quality-table] thead th").all_inner_texts()[1:6] == ["Accessibility", "Performance", "Layout shift", "Best practices", "SEO"], "The table's columns")
+            require(page.locator("#accessibility [data-quality-table]").count() == 0, "The Accessibility tab keeps only its own table")
+            require(not errors, str(errors))
+            total += 1
+        finally:
+            context.close()
+        print("PASS: Quality tab")
         # The search box on the home page: a word finds the app, the count line is "N results / matching", the grid steps aside and comes back.
         context = self.browser.new_context(viewport={"width": 1280, "height": 900})
         try:

@@ -159,6 +159,30 @@
         <p><a href="https://form.asana.com/?k=qVUT83d5DBmlDiIyi-WAyQ&amp;d=23133298259496" target="_blank" rel="noreferrer">Report an accessibility issue</a></p>
       </section>
 
+      <section id="quality" class="app-card" data-tab-section="quality" hidden>
+        <h2>Quality</h2>
+        <p>Google Lighthouse tests every MarinOS app each week, on a phone, for accessibility, speed, page movement, good web practice and findability. These are automated scores. They do not determine WCAG conformance and they do not measure how easy an app is to use.</p>
+        <p data-quality-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
+        <div class="app-table-wrap" role="region" tabindex="0" aria-label="Quality scores for each application">
+          <table data-quality-table hidden>
+            <caption class="visually-hidden">Google Lighthouse scores for each MarinOS application, on a phone</caption>
+            <thead>
+              <tr>
+                <th scope="col">Application</th>
+                <th scope="col">Accessibility</th>
+                <th scope="col">Performance</th>
+                <th scope="col">Layout shift</th>
+                <th scope="col">Best practices</th>
+                <th scope="col">SEO</th>
+                <th scope="col">Tested</th>
+              </tr>
+            </thead>
+            <tbody data-quality-body></tbody>
+          </table>
+        </div>
+        <p class="app-help-text">Score bands: 90&ndash;100 good, 50&ndash;89 needs improvement, 0&ndash;49 poor. Layout shift is how far the page moves while it loads: 0.1 or less is good, up to 0.25 needs improvement, over 0.25 is poor.</p>
+      </section>
+
       <section id="tech" class="app-card" data-tab-section="tech" hidden>
         <h2>Tech</h2>
         <p>MarinOS applications use open technologies and reusable components to deliver County digital services. This page documents the technology, software dependencies, and use of artificial intelligence across MarinOS applications.</p>
@@ -347,6 +371,7 @@
       <template data-footer-links>
         <a href="#projects">Projects</a>
         <a href="#status">Status</a>
+        <a href="#quality">Quality</a>
       </template>
     </marin-app-footer>
     <marin-app-feedback></marin-app-feedback>
