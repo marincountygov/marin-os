@@ -13,8 +13,8 @@
 // to the data file. Without a key the API still answers, with a much smaller
 // quota, so a local run works but may hit rate limits.
 //
-// Each result also carries `performance` (0-100) and `layoutShift` (how far the page moves as it loads; 0.1 or less is good),
-// measured by the same mobile test.
+// Each result also carries `performance`, `bestPractices` and `seo` (0-100) and `layoutShift` (how far the page moves as it
+// loads; 0.1 or less is good), measured by the same mobile test.
 //
 // A failed request is never recorded as score 0: the entry becomes "error" or
 // "unavailable" and keeps the previous good result under "lastSuccess".
@@ -29,6 +29,8 @@ const dataPath = path.join(repoRoot, "data", "lighthouse.json");
 const API = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
 const SELF = { id: "marin-os", name: "MarinOS", url: "https://marincountygov.github.io/marin-os/" };
 const MAX_ITEMS_PER_AUDIT = 5;
+// Recorded beside the accessibility score, from the same test.
+const QUALITY_FIELDS = ["performance", "layoutShift", "bestPractices", "seo"];
 const RETRY_DELAYS_MS = [5000, 15000];
 const REQUEST_TIMEOUT_MS = 120000;
 
@@ -56,6 +58,8 @@ async function runPageSpeed(url) {
   const params = new URLSearchParams({ url, strategy: "mobile" });
   params.append("category", "accessibility");
   params.append("category", "performance");
+  params.append("category", "best-practices");
+  params.append("category", "seo");
   if (process.env.PAGESPEED_API_KEY) params.set("key", process.env.PAGESPEED_API_KEY);
 
   let lastError;
@@ -116,7 +120,7 @@ async function scan(app, previous) {
   const result = await runPageSpeed(app.url);
   const lastSuccess =
     previous && previous.status === "success"
-      ? { score: previous.score, testedAt: previous.testedAt, ...(previous.performance !== undefined ? { performance: previous.performance } : {}), ...(previous.layoutShift !== undefined ? { layoutShift: previous.layoutShift } : {}) }
+      ? { score: previous.score, testedAt: previous.testedAt, ...Object.fromEntries(QUALITY_FIELDS.filter((key) => previous[key] !== undefined).map((key) => [key, previous[key]])) }
       : previous && previous.lastSuccess;
   const failure = (status, message) => ({
     status,
@@ -159,6 +163,10 @@ function extractSpeed(lighthouseResult) {
   if (typeof performance === "number") out.performance = Math.round(performance * 100);
   const shift = lighthouseResult.audits?.["cumulative-layout-shift"]?.numericValue;
   if (typeof shift === "number") out.layoutShift = Math.round(shift * 1000) / 1000;
+  const bestPractices = lighthouseResult.categories?.["best-practices"]?.score;
+  if (typeof bestPractices === "number") out.bestPractices = Math.round(bestPractices * 100);
+  const seo = lighthouseResult.categories?.seo?.score;
+  if (typeof seo === "number") out.seo = Math.round(seo * 100);
   return out;
 }
 
@@ -198,14 +206,14 @@ async function main() {
     results[app.id] = entry;
     if (entry.status === "success") succeeded += 1;
     console.log(
-      `${app.id.padEnd(18)} ${entry.status === "success" ? `${entry.score}/100 accessibility, ${entry.performance ?? "?"}/100 performance, layout shift ${entry.layoutShift ?? "?"}` : `${entry.status}: ${entry.error}`}`
+      `${app.id.padEnd(18)} ${entry.status === "success" ? `${entry.score}/100 accessibility, ${entry.performance ?? "?"} performance, layout shift ${entry.layoutShift ?? "?"}, ${entry.bestPractices ?? "?"} best practices, ${entry.seo ?? "?"} SEO` : `${entry.status}: ${entry.error}`}`
     );
   }
 
   const tested = targets.filter((app) => app.url).length;
   const output = {
     generatedAt: new Date().toISOString(),
-    source: { name: "Google Lighthouse", service: "PageSpeed Insights API", category: "accessibility", alsoMeasures: ["performance", "layout-shift"] },
+    source: { name: "Google Lighthouse", service: "PageSpeed Insights API", category: "accessibility", alsoMeasures: ["performance", "layout-shift", "best-practices", "seo"] },
     standard: "WCAG 2.2 AA",
     apps: results,
   };

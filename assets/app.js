@@ -306,7 +306,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
 })();
 
 (() => {
-  // Renders the #accessibility section's score table live from
+  // Renders the #accessibility and #quality sections' score tables live from
   // data/lighthouse.json (Google Lighthouse via the PageSpeed Insights API,
   // written by scripts/lighthouse.js). Names and URLs come from catalog.json;
   // results are joined by catalog id. Never labels a score as WCAG
@@ -317,9 +317,10 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   const status = document.querySelector("[data-accessibility-status]");
   const table = document.querySelector("[data-accessibility-table]");
   const tbody = document.querySelector("[data-accessibility-body]");
-  const speedTable = document.querySelector("[data-speed-table]");
-  const speedBody = document.querySelector("[data-speed-body]");
-  const speedStatus = document.querySelector("[data-speed-status]");
+  const qualitySection = document.querySelector("#quality");
+  const qualityTable = document.querySelector("[data-quality-table]");
+  const qualityBody = document.querySelector("[data-quality-body]");
+  const qualityStatus = document.querySelector("[data-quality-status]");
   if (!section || !status || !table || !tbody) return;
 
   function escapeHtml(value) {
@@ -370,33 +371,33 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     return `<tr><td>${nameCell}</td><td>${gauge}${report}</td><td>${tested}</td></tr>`;
   }
 
-  // Performance and layout shift come from the same test as the accessibility score. They are read from the latest
-  // result, or the last good one when the latest scan didn't finish, and "Not yet measured" is never shown as zero.
+  // The Quality tab: every Lighthouse result from the same weekly test, on one row per app. A result is read from the latest
+  // scan, or from the last good one when the latest scan didn't finish, and "Not yet measured" is never shown as zero.
   function layoutShiftBand(value) {
     return value <= 0.1 ? "good" : value <= 0.25 ? "needs improvement" : "poor";
   }
 
-  function speedRowFor(app, entry) {
+  function scoreCell(value, name) {
+    if (value === undefined || value === null) return "Not yet measured";
+    if (!window.marinScoreGauge) return `${escapeHtml(value)} / 100`;
+    const ring = window.marinScoreGauge(value);
+    // The shared gauge speaks of the accessibility score; say which score this one is.
+    const spoken = ring.querySelector(".visually-hidden");
+    if (spoken) spoken.textContent = `${name} score ${value} out of 100: `;
+    return ring.outerHTML;
+  }
+
+  function qualityRowFor(app, entry) {
     const href = app.self ? "#accessibility" : new URL("#accessibility", app.url).href;
     const nameCell = `<a href="${escapeHtml(href)}">${escapeHtml(app.name)}</a>`;
     const good = entry && (entry.status === "success" ? entry : entry.lastSuccess);
-    if (!good || (good.performance === undefined && good.layoutShift === undefined)) {
-      return `<tr><td>${nameCell}</td><td>Not yet measured</td><td>Not yet measured</td><td>&mdash;</td></tr>`;
-    }
+    if (!good) return `<tr><td>${nameCell}</td>${'<td>Not available</td>'.repeat(5)}<td>&mdash;</td></tr>`;
     const note = entry.status !== "success" ? " (latest scan didn't finish)" : "";
-    let gauge = "Not yet measured";
-    if (good.performance !== undefined) {
-      if (window.marinScoreGauge) {
-        const ring = window.marinScoreGauge(good.performance);
-        // The shared gauge speaks of the accessibility score; this one is the performance score.
-        const spoken = ring.querySelector(".visually-hidden");
-        if (spoken) spoken.textContent = `Performance score ${good.performance} out of 100: `;
-        gauge = ring.outerHTML;
-      } else gauge = `${escapeHtml(good.performance)} / 100`;
-    }
     const shift = good.layoutShift === undefined ? "Not yet measured"
       : `${escapeHtml(String(good.layoutShift))} (${layoutShiftBand(good.layoutShift)})`;
-    return `<tr><td>${nameCell}</td><td>${gauge}</td><td>${shift}</td><td>${escapeHtml(formatDate(good.testedAt)) + escapeHtml(note)}</td></tr>`;
+    return `<tr><td>${nameCell}</td><td>${scoreCell(good.score, "Accessibility")}</td><td>${scoreCell(good.performance, "Performance")}</td>` +
+      `<td>${shift}</td><td>${scoreCell(good.bestPractices, "Best practices")}</td><td>${scoreCell(good.seo, "SEO")}</td>` +
+      `<td>${escapeHtml(formatDate(good.testedAt)) + escapeHtml(note)}</td></tr>`;
   }
 
   let loaded = false;
@@ -420,22 +421,26 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
       tbody.innerHTML = apps.map((app) => rowFor(app, data && data.apps && data.apps[app.id])).join("");
       table.hidden = false;
       status.textContent = data ? "" : "Scores haven't been collected yet.";
-      if (speedTable && speedBody) {
-        speedBody.innerHTML = apps.map((app) => speedRowFor(app, data && data.apps && data.apps[app.id])).join("");
-        speedTable.hidden = !data;
+      if (qualityTable && qualityBody) {
+        qualityBody.innerHTML = apps.map((app) => qualityRowFor(app, data && data.apps && data.apps[app.id])).join("");
+        qualityTable.hidden = !data;
+        if (qualityStatus) qualityStatus.textContent = data ? "" : "Scores haven't been collected yet.";
       }
     } catch (error) {
       loaded = true;
       console.error(error);
       status.textContent = "Couldn't load accessibility scores right now.";
+      if (qualityStatus) qualityStatus.textContent = "Couldn't load scores right now.";
     }
   }
 
-  if (!section.hidden) loadScores();
-
-  new MutationObserver(() => {
-    if (!section.hidden) loadScores();
-  }).observe(section, { attributes: true, attributeFilter: ["hidden"] });
+  // One fetch fills both tables, so either tab starts it.
+  [section, qualitySection].filter(Boolean).forEach((tab) => {
+    if (!tab.hidden) loadScores();
+    new MutationObserver(() => {
+      if (!tab.hidden) loadScores();
+    }).observe(tab, { attributes: true, attributeFilter: ["hidden"] });
+  });
 })();
 
 (() => {

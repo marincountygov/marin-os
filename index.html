@@ -148,24 +148,6 @@
 
         <p class="app-help-text">Score bands: 90&ndash;100 good, 50&ndash;89 needs improvement, 0&ndash;49 poor.</p>
 
-        <h3>Speed and page movement</h3>
-        <p data-speed-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="app-table-wrap">
-          <table data-speed-table hidden>
-            <caption class="visually-hidden">Google Lighthouse performance score and layout shift for each MarinOS application, on a phone</caption>
-            <thead>
-              <tr>
-                <th scope="col">Application</th>
-                <th scope="col">Performance</th>
-                <th scope="col">Layout shift</th>
-                <th scope="col">Tested</th>
-              </tr>
-            </thead>
-            <tbody data-speed-body></tbody>
-          </table>
-        </div>
-        <p class="app-help-text">Performance uses the same bands. Layout shift is how far the page moves while it loads: 0.1 or less is good, up to 0.25 needs improvement, over 0.25 is poor.</p>
-
         <h3>About the score</h3>
         <p>Scores come from Google Lighthouse accessibility testing through the PageSpeed Insights API. Scores range from 0&ndash;100. Automated testing can identify many accessibility issues, but a score does not determine WCAG conformance. Read how <a href="https://developer.chrome.com/docs/lighthouse/accessibility/scoring">Lighthouse scores accessibility</a> and about the <a href="https://developers.google.com/speed/docs/insights/v5/about">PageSpeed Insights API</a>.</p>
 
@@ -175,6 +157,30 @@
         <h3>Report an issue</h3>
         <p>If you experience an accessibility problem with a MarinOS application, report the issue so we can review it.</p>
         <p><a href="https://form.asana.com/?k=qVUT83d5DBmlDiIyi-WAyQ&amp;d=23133298259496" target="_blank" rel="noreferrer">Report an accessibility issue</a></p>
+      </section>
+
+      <section id="quality" class="app-card" data-tab-section="quality" hidden>
+        <h2>Quality</h2>
+        <p>Google Lighthouse tests every MarinOS app each week, on a phone, for accessibility, speed, page movement, good web practice and findability. These are automated scores. They do not determine WCAG conformance and they do not measure how easy an app is to use.</p>
+        <p data-quality-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
+        <div class="app-table-wrap" role="region" tabindex="0" aria-label="Quality scores for each application">
+          <table data-quality-table hidden>
+            <caption class="visually-hidden">Google Lighthouse scores for each MarinOS application, on a phone</caption>
+            <thead>
+              <tr>
+                <th scope="col">Application</th>
+                <th scope="col">Accessibility</th>
+                <th scope="col">Performance</th>
+                <th scope="col">Layout shift</th>
+                <th scope="col">Best practices</th>
+                <th scope="col">SEO</th>
+                <th scope="col">Tested</th>
+              </tr>
+            </thead>
+            <tbody data-quality-body></tbody>
+          </table>
+        </div>
+        <p class="app-help-text">Score bands: 90&ndash;100 good, 50&ndash;89 needs improvement, 0&ndash;49 poor. Layout shift is how far the page moves while it loads: 0.1 or less is good, up to 0.25 needs improvement, over 0.25 is poor.</p>
       </section>
 
       <section id="tech" class="app-card" data-tab-section="tech" hidden>
@@ -365,6 +371,7 @@
       <template data-footer-links>
         <a href="#projects">Projects</a>
         <a href="#status">Status</a>
+        <a href="#quality">Quality</a>
       </template>
     </marin-app-footer>
     <marin-app-feedback></marin-app-feedback>
