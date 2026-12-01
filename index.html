@@ -162,11 +162,11 @@
       <section id="quality" class="app-card" data-tab-section="quality" hidden>
         <h2>Quality</h2>
         <p>Google Lighthouse tests every MarinOS app each week, on a phone and on a desktop, for accessibility, speed, page movement, good web practice and findability. These are automated scores. They do not determine WCAG conformance and they do not measure how easy an app is to use.</p>
-        <div class="action-group" role="group" aria-label="Test on">
-          <button type="button" class="chip-button" data-quality-device="mobile" aria-pressed="true">Phone</button>
-          <button type="button" class="chip-button" data-quality-device="desktop" aria-pressed="false">Desktop</button>
-        </div>
         <p data-quality-status class="app-help-text" role="status" aria-live="polite" aria-atomic="true">Loading MarinOS&hellip;</p>
+        <div role="tablist" aria-label="Test on" class="tab-list">
+          <button type="button" role="tab" aria-selected="true" tabindex="0" data-quality-device="mobile" class="tab-button">Phone</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-quality-device="desktop" class="tab-button">Desktop</button>
+        </div>
         <div class="app-table-wrap" role="region" tabindex="0" aria-label="Quality scores for each application">
           <table data-quality-table hidden>
             <caption class="visually-hidden">Google Lighthouse scores for each MarinOS application, on a phone</caption>
