@@ -9,3 +9,7 @@
 /* The Quality table is wider than a phone and scrolls inside its box. The score gauges hide their spoken text with absolute
    positioning, so the box has to be what they are positioned against, or that text stretches the whole page sideways. */
 #quality .app-table-wrap { position: relative; }
+
+/* The note under the Quality table waits for the table: with the rows still loading it sat near the top of the screen
+   and jumped down when they arrived. */
+#quality:has([data-quality-table][hidden]) > p.app-help-text:last-of-type { display: none; }
