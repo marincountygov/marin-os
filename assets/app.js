@@ -340,6 +340,26 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     return `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
   }
 
+  // An app that has failed on two scans in a row. The scan is weekly, so a failure that began 6 or more days before the latest
+  // attempt has lasted across two of them (the same rule as scripts/scan-health.js, which turns the weekly run red).
+  const FAILING_DAYS = 6;
+  function daysFailing(entry) {
+    if (!entry || entry.status === "success" || entry.status === "not-tested") return 0;
+    const first = Date.parse(entry.firstFailedAt || entry.attemptedAt || "");
+    const latest = Date.parse(entry.attemptedAt || "");
+    return Number.isNaN(first) || Number.isNaN(latest) ? 0 : Math.floor((latest - first) / 86400000);
+  }
+  function unfinishedNote(entry) {
+    const days = daysFailing(entry);
+    return days >= FAILING_DAYS ? `hasn't scored for ${days} days` : "latest scan didn't finish";
+  }
+  // The sentence above a table when some apps have stopped scoring; empty when none have.
+  function failingMessage(apps, data) {
+    const names = apps.filter((app) => daysFailing(data && data.apps && data.apps[app.id]) >= FAILING_DAYS).map((app) => app.name);
+    if (!names.length) return "";
+    return `${names.join(", ")} ${names.length === 1 ? "has" : "have"} not scored on the last two scans. The last good result is shown, with its date.`;
+  }
+
   // What to show for one app: { score, testedAt, note } — score is null when
   // there's nothing trustworthy to show.
   function describe(entry) {
@@ -350,7 +370,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
         : entry.lastSuccess || null;
     if (!good) return { score: null };
     let note = "";
-    if (entry.status !== "success") note = "latest scan didn't finish";
+    if (entry.status !== "success") note = unfinishedNote(entry);
     else if (Date.now() - new Date(good.testedAt).getTime() > STALE_AFTER_DAYS * 86400000) note = "out of date";
     return { ...good, note };
   }
@@ -387,18 +407,40 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     return ring.outerHTML;
   }
 
-  function qualityRowFor(app, entry) {
+  // The Quality table shows the phone test or the desktop test of the same scan.
+  let qualityDevice = "mobile";
+  let qualityApps = [];
+  let qualityData = null;
+
+  function qualityRowFor(app, entry, device) {
     const href = app.self ? "#accessibility" : new URL("#accessibility", app.url).href;
     const nameCell = `<a href="${escapeHtml(href)}">${escapeHtml(app.name)}</a>`;
     const good = entry && (entry.status === "success" ? entry : entry.lastSuccess);
     if (!good) return `<tr><td>${nameCell}</td>${'<td>Not available</td>'.repeat(5)}<td>&mdash;</td></tr>`;
-    const note = entry.status !== "success" ? " (latest scan didn't finish)" : "";
-    const shift = good.layoutShift === undefined ? "Not yet measured"
-      : `${escapeHtml(String(good.layoutShift))} (${layoutShiftBand(good.layoutShift)})`;
-    return `<tr><td>${nameCell}</td><td>${scoreCell(good.score, "Accessibility")}</td><td>${scoreCell(good.bestPractices, "Best practices")}</td>` +
-      `<td>${scoreCell(good.seo, "SEO")}</td><td>${scoreCell(good.performance, "Performance")}</td><td>${shift}</td>` +
+    const note = entry.status !== "success" ? ` (${unfinishedNote(entry)})` : "";
+    // The desktop test is left out when it did not finish, and is never shown as zero.
+    const source = device === "desktop" ? good.desktop || {} : good;
+    const shift = source.layoutShift === undefined ? "Not yet measured"
+      : `${escapeHtml(String(source.layoutShift))} (${layoutShiftBand(source.layoutShift)})`;
+    return `<tr><td>${nameCell}</td><td>${scoreCell(source.score, "Accessibility")}</td><td>${scoreCell(source.bestPractices, "Best practices")}</td>` +
+      `<td>${scoreCell(source.seo, "SEO")}</td><td>${scoreCell(source.performance, "Performance")}</td><td>${shift}</td>` +
       `<td>${escapeHtml(formatDate(good.testedAt)) + escapeHtml(note)}</td></tr>`;
   }
+
+  function renderQuality() {
+    if (!qualityTable || !qualityBody) return;
+    qualityBody.innerHTML = qualityApps.map((app) => qualityRowFor(app, qualityData && qualityData.apps && qualityData.apps[app.id], qualityDevice)).join("");
+    document.querySelectorAll("[data-quality-device]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.qualityDevice === qualityDevice)));
+    const caption = qualityTable.querySelector("caption");
+    if (caption) caption.textContent = `Google Lighthouse scores for each MarinOS application, on a ${qualityDevice === "desktop" ? "desktop" : "phone"}`;
+  }
+
+  document.querySelectorAll("[data-quality-device]").forEach((button) => {
+    button.addEventListener("click", () => {
+      qualityDevice = button.dataset.qualityDevice === "desktop" ? "desktop" : "mobile";
+      renderQuality();
+    });
+  });
 
   let loaded = false;
   async function loadScores() {
@@ -420,11 +462,13 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
       loaded = true;
       tbody.innerHTML = apps.map((app) => rowFor(app, data && data.apps && data.apps[app.id])).join("");
       table.hidden = false;
-      status.textContent = data ? "" : "Scores haven't been collected yet.";
+      status.textContent = data ? failingMessage(apps, data) : "Scores haven't been collected yet.";
       if (qualityTable && qualityBody) {
-        qualityBody.innerHTML = apps.map((app) => qualityRowFor(app, data && data.apps && data.apps[app.id])).join("");
+        qualityApps = apps;
+        qualityData = data;
+        renderQuality();
         qualityTable.hidden = !data;
-        if (qualityStatus) qualityStatus.textContent = data ? "" : "Scores haven't been collected yet.";
+        if (qualityStatus) qualityStatus.textContent = data ? failingMessage(apps, data) : "Scores haven't been collected yet.";
       }
     } catch (error) {
       loaded = true;

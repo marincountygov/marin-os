@@ -372,6 +372,44 @@ class Runner:
             total += 1
         finally:
             context.close()
+        # The Desktop view shows the desktop test of the same scan, leaves out what was not tested, and an app that has failed on two
+        # scans in a row is named above the table.
+        scores["apps"][ids[0]]["desktop"] = {"score": 100, "performance": 88, "bestPractices": 100, "seo": 100, "layoutShift": 0.2}
+        scores["apps"][ids[1]].pop("desktop", None)
+        scores["apps"][ids[2]].update({"attemptedAt": "2026-11-30T10:00:00.000Z", "firstFailedAt": "2026-11-16T10:00:00.000Z"})
+        context = self.browser.new_context()
+        try:
+            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            goto_route(page, "quality")
+            page.wait_for_selector("[data-quality-body] tr", state="attached")
+            require(page.get_attribute("[data-quality-device=mobile]", "aria-pressed") == "true", "The phone test shows first")
+            status = page.inner_text("[data-quality-status]")
+            require("not scored on the last two scans" in status, f"An app failing on two scans is named: {status!r}")
+            require(any("hasn't scored for 14 days" in row for row in page.locator("[data-quality-body] tr").all_inner_texts()), "Its row says how long")
+            page.click("[data-quality-device=desktop]")
+            require(page.get_attribute("[data-quality-device=desktop]", "aria-pressed") == "true" and page.get_attribute("[data-quality-device=mobile]", "aria-pressed") == "false", "The Desktop button is pressed")
+            require("desktop" in page.inner_text("[data-quality-table] caption") or "desktop" in (page.locator("[data-quality-table] caption").text_content() or ""), "The caption names the desktop")
+            rows = page.locator("[data-quality-body] tr")
+            html = rows.nth(0).inner_html().replace("\n", " ")
+            require("Performance score 88 out of 100" in html and "0.2 (needs improvement)" in rows.nth(0).inner_text(), f"The desktop numbers show: {rows.nth(0).inner_text()}")
+            require(rows.nth(1).inner_text().count("Not yet measured") == 5, f"A desktop test that did not run is not shown as zero: {rows.nth(1).inner_text()}")
+            page.click("[data-quality-device=mobile]")
+            require("0.31 (poor)" in page.locator("[data-quality-body] tr").nth(0).inner_text(), "Phone shows the phone numbers again")
+            require(not errors, str(errors))
+            total += 1
+        finally:
+            context.close()
+        # A failure that began the day before is not two scans in a row: no message.
+        scores["apps"][ids[2]].update({"attemptedAt": "2026-11-30T10:00:00.000Z", "firstFailedAt": "2026-11-29T10:00:00.000Z"})
+        context = self.browser.new_context()
+        try:
+            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            goto_route(page, "quality")
+            page.wait_for_selector("[data-quality-body] tr", state="attached")
+            require(page.inner_text("[data-quality-status]").strip() == "", "One failed scan is not flagged")
+            require(not errors, str(errors))
+        finally:
+            context.close()
         print("PASS: Quality tab")
         # The search box on the home page: a word finds the app, the count line is "N results / matching", the grid steps aside and comes back.
         context = self.browser.new_context(viewport={"width": 1280, "height": 900})
