@@ -47,6 +47,12 @@ jobs:
         with:
           node-version: "20"
 
+      # A re-run starts from the commit the first run started from, which is behind main once that run has pushed.
+      # Start every scheduled or manual run from the latest main, so the scan builds on the current file.
+      - name: Start from the latest main
+        if: github.event_name != 'pull_request'
+        run: git fetch origin main && git checkout -B main origin/main
+
       - name: Smoke check (pull request)
         if: github.event_name == 'pull_request'
         run: node scripts/tech.js --dry-run
@@ -76,7 +82,16 @@ jobs:
           git add data/tech.json data/sbom
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Update tech data"
-            git push
+            exit 0
           fi
+          git commit -m "Update tech data"
+          # Another commit can reach main while this job runs. Put this commit on top of it and try again; where both
+          # changed the file, this run's newer result wins.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "main moved on (attempt $attempt); rebuilding this commit on top of it."
+            git fetch origin main
+            git rebase -X theirs origin/main
+          done
+          echo "Could not push to main after 3 tries." >&2
+          exit 1
