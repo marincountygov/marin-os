@@ -366,7 +366,7 @@ class Runner:
             require("Performance score 72 out of 100" in html and "Best practices score 96 out of 100" in html and "SEO score 100 out of 100" in html, "Each gauge names its own score")
             require("0 (good)" in rows[1], f"A shift of 0 is shown as a result: {rows[1]}")
             require(any("0.2 (needs improvement)" in row and "didn't finish" in row for row in rows), "The last good result stays, marked unfinished")
-            require(page.locator("[data-quality-table] thead th").all_inner_texts()[1:6] == ["Accessibility", "Performance", "Layout shift", "Best practices", "SEO"], "The table's columns")
+            require(page.locator("[data-quality-table] thead th").all_inner_texts()[1:6] == ["Accessibility", "Performance", "Best practices", "SEO", "Layout shift"], "The table's columns")
             require(page.locator("#accessibility [data-quality-table]").count() == 0, "The Accessibility tab keeps only its own table")
             require(not errors, str(errors))
             total += 1

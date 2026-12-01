@@ -396,7 +396,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     const shift = good.layoutShift === undefined ? "Not yet measured"
       : `${escapeHtml(String(good.layoutShift))} (${layoutShiftBand(good.layoutShift)})`;
     return `<tr><td>${nameCell}</td><td>${scoreCell(good.score, "Accessibility")}</td><td>${scoreCell(good.performance, "Performance")}</td>` +
-      `<td>${shift}</td><td>${scoreCell(good.bestPractices, "Best practices")}</td><td>${scoreCell(good.seo, "SEO")}</td>` +
+      `<td>${scoreCell(good.bestPractices, "Best practices")}</td><td>${scoreCell(good.seo, "SEO")}</td><td>${shift}</td>` +
       `<td>${escapeHtml(formatDate(good.testedAt)) + escapeHtml(note)}</td></tr>`;
   }
 
