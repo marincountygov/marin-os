@@ -20,6 +20,8 @@ python3 vendor/marinos/audit-buttons.py . --fail
 python3 vendor/marinos/audit-h1.py . --fail
 # Card styles come from Marin UI (1.42.0); this lists copies and redrawn card surfaces and must list nothing.
 python3 vendor/marinos/audit-cards.py . --fail
+# Heading levels, form field names and the main landmark (App Shell 2.11.0); it must list no problems.
+python3 "$ROOT_DIR/vendor/marinos/audit-a11y.py" "$ROOT_DIR" --fail
 node scripts/check-catalog-sync.js
 # The organizations the project records name come from marin-data. Skipped when marin-data is not next to this repo.
 # Every file marin-data gives this app is a copy. Skipped when marin-data is not next to this repo.
