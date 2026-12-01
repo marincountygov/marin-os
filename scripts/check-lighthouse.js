@@ -38,6 +38,8 @@ function main() {
       if (entry.status === "success") {
         if (!Number.isInteger(entry.score) || entry.score < 0 || entry.score > 100) errors.push(`"${id}" success needs an integer score 0-100.`);
         if (!entry.testedAt) errors.push(`"${id}" success needs "testedAt".`);
+        if ("performance" in entry && (!Number.isInteger(entry.performance) || entry.performance < 0 || entry.performance > 100)) errors.push(`"${id}" performance must be an integer 0-100.`);
+        if ("layoutShift" in entry && (typeof entry.layoutShift !== "number" || entry.layoutShift < 0)) errors.push(`"${id}" layoutShift must be a number of 0 or more.`);
       } else if ("score" in entry) {
         // The one rule that matters most: a failure must never look like a low score.
         errors.push(`"${id}" is "${entry.status}" but has a "score" — failures keep the old score under "lastSuccess".`);

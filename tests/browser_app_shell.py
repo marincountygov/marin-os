@@ -333,6 +333,41 @@ class Runner:
             finally:
                 context.close()
         print("PASS: Projects partial/total failure and missing Lighthouse data")
+        # Speed and page movement: today's file has none (shown as not yet measured); a file that has them shows each app's
+        # numbers with a word beside them, and keeps the last good result when the latest scan did not finish.
+        scores = json.loads((ROOT / "data/lighthouse.json").read_text(encoding="utf-8"))
+        ids = [k for k, v in scores["apps"].items() if v.get("status") == "success"]
+        for key in ids:
+            scores["apps"][key].pop("performance", None)
+            scores["apps"][key].pop("layoutShift", None)
+        context = self.browser.new_context()
+        try:
+            page, errors = self.page(context)
+            goto_route(page, "accessibility")
+            page.wait_for_selector("[data-speed-body] tr", state="attached")
+            require("Not yet measured" in page.locator("[data-speed-body] tr").first.inner_text(), "No speed result yet reads Not yet measured, never 0")
+            require(not errors, str(errors))
+        finally:
+            context.close()
+        scores["apps"][ids[0]].update({"performance": 72, "layoutShift": 0.31})
+        scores["apps"][ids[1]].update({"performance": 100, "layoutShift": 0})
+        scores["apps"][ids[2]].update({"status": "unavailable"})
+        scores["apps"][ids[2]]["lastSuccess"] = {"score": 100, "testedAt": "2026-11-16T19:38:04.000Z", "performance": 55, "layoutShift": 0.2}
+        scores["apps"][ids[2]].pop("score", None)
+        context = self.browser.new_context()
+        try:
+            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            goto_route(page, "accessibility")
+            page.wait_for_selector("[data-speed-body] tr", state="attached")
+            rows = page.locator("[data-speed-body] tr").all_inner_texts()
+            require("0.31 (poor)" in rows[0] and "Needs improvement" in rows[0], f"A poor shift is named beside its number: {rows[0]}")
+            require("0 (good)" in rows[1], f"A shift of 0 is shown as a result: {rows[1]}")
+            require(any("0.2 (needs improvement)" in row and "didn't finish" in row for row in rows), "The last good result stays, marked unfinished")
+            require(not errors, str(errors))
+            total += 1
+        finally:
+            context.close()
+        print("PASS: speed and page movement table")
         # The search box on the home page: a word finds the app, the count line is "N results / matching", the grid steps aside and comes back.
         context = self.browser.new_context(viewport={"width": 1280, "height": 900})
         try:

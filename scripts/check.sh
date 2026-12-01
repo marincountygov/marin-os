@@ -33,6 +33,7 @@ fi
 node scripts/check-projects.js
 node scripts/check-search-index.js
 node scripts/check-lighthouse.js
+node scripts/test-lighthouse.js
 node scripts/check-tech.js
 node scripts/check-security.js
 node scripts/check-app-shell.js

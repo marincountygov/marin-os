@@ -317,6 +317,9 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   const status = document.querySelector("[data-accessibility-status]");
   const table = document.querySelector("[data-accessibility-table]");
   const tbody = document.querySelector("[data-accessibility-body]");
+  const speedTable = document.querySelector("[data-speed-table]");
+  const speedBody = document.querySelector("[data-speed-body]");
+  const speedStatus = document.querySelector("[data-speed-status]");
   if (!section || !status || !table || !tbody) return;
 
   function escapeHtml(value) {
@@ -367,6 +370,35 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     return `<tr><td>${nameCell}</td><td>${gauge}${report}</td><td>${tested}</td></tr>`;
   }
 
+  // Performance and layout shift come from the same test as the accessibility score. They are read from the latest
+  // result, or the last good one when the latest scan didn't finish, and "Not yet measured" is never shown as zero.
+  function layoutShiftBand(value) {
+    return value <= 0.1 ? "good" : value <= 0.25 ? "needs improvement" : "poor";
+  }
+
+  function speedRowFor(app, entry) {
+    const href = app.self ? "#accessibility" : new URL("#accessibility", app.url).href;
+    const nameCell = `<a href="${escapeHtml(href)}">${escapeHtml(app.name)}</a>`;
+    const good = entry && (entry.status === "success" ? entry : entry.lastSuccess);
+    if (!good || (good.performance === undefined && good.layoutShift === undefined)) {
+      return `<tr><td>${nameCell}</td><td>Not yet measured</td><td>Not yet measured</td><td>&mdash;</td></tr>`;
+    }
+    const note = entry.status !== "success" ? " (latest scan didn't finish)" : "";
+    let gauge = "Not yet measured";
+    if (good.performance !== undefined) {
+      if (window.marinScoreGauge) {
+        const ring = window.marinScoreGauge(good.performance);
+        // The shared gauge speaks of the accessibility score; this one is the performance score.
+        const spoken = ring.querySelector(".visually-hidden");
+        if (spoken) spoken.textContent = `Performance score ${good.performance} out of 100: `;
+        gauge = ring.outerHTML;
+      } else gauge = `${escapeHtml(good.performance)} / 100`;
+    }
+    const shift = good.layoutShift === undefined ? "Not yet measured"
+      : `${escapeHtml(String(good.layoutShift))} (${layoutShiftBand(good.layoutShift)})`;
+    return `<tr><td>${nameCell}</td><td>${gauge}</td><td>${shift}</td><td>${escapeHtml(formatDate(good.testedAt)) + escapeHtml(note)}</td></tr>`;
+  }
+
   let loaded = false;
   async function loadScores() {
     if (loaded) return;
@@ -388,6 +420,10 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
       tbody.innerHTML = apps.map((app) => rowFor(app, data && data.apps && data.apps[app.id])).join("");
       table.hidden = false;
       status.textContent = data ? "" : "Scores haven't been collected yet.";
+      if (speedTable && speedBody) {
+        speedBody.innerHTML = apps.map((app) => speedRowFor(app, data && data.apps && data.apps[app.id])).join("");
+        speedTable.hidden = !data;
+      }
     } catch (error) {
       loaded = true;
       console.error(error);

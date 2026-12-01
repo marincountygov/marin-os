@@ -13,6 +13,9 @@
 // to the data file. Without a key the API still answers, with a much smaller
 // quota, so a local run works but may hit rate limits.
 //
+// Each result also carries `performance` (0-100) and `layoutShift` (how far the page moves as it loads; 0.1 or less is good),
+// measured by the same mobile test.
+//
 // A failed request is never recorded as score 0: the entry becomes "error" or
 // "unavailable" and keeps the previous good result under "lastSuccess".
 
@@ -49,7 +52,10 @@ function scrub(text) {
 }
 
 async function runPageSpeed(url) {
-  const params = new URLSearchParams({ url, category: "accessibility", strategy: "mobile" });
+  // One request answers both: accessibility is the score the apps show; performance and layout shift are recorded beside it.
+  const params = new URLSearchParams({ url, strategy: "mobile" });
+  params.append("category", "accessibility");
+  params.append("category", "performance");
   if (process.env.PAGESPEED_API_KEY) params.set("key", process.env.PAGESPEED_API_KEY);
 
   let lastError;
@@ -110,7 +116,7 @@ async function scan(app, previous) {
   const result = await runPageSpeed(app.url);
   const lastSuccess =
     previous && previous.status === "success"
-      ? { score: previous.score, testedAt: previous.testedAt }
+      ? { score: previous.score, testedAt: previous.testedAt, ...(previous.performance !== undefined ? { performance: previous.performance } : {}), ...(previous.layoutShift !== undefined ? { layoutShift: previous.layoutShift } : {}) }
       : previous && previous.lastSuccess;
   const failure = (status, message) => ({
     status,
@@ -139,9 +145,21 @@ async function scan(app, previous) {
     url: app.url,
     score: Math.round(raw * 100),
     testedAt: now,
+    ...extractSpeed(lighthouse),
     lighthouseVersion: lighthouse.lighthouseVersion,
     audits: extractAudits(lighthouse),
   };
+}
+
+// Speed and page movement, from the same test. Missing or unmeasured values are left out, never written as zero, and
+// never stop the accessibility score from being recorded.
+function extractSpeed(lighthouseResult) {
+  const out = {};
+  const performance = lighthouseResult.categories?.performance?.score;
+  if (typeof performance === "number") out.performance = Math.round(performance * 100);
+  const shift = lighthouseResult.audits?.["cumulative-layout-shift"]?.numericValue;
+  if (typeof shift === "number") out.layoutShift = Math.round(shift * 1000) / 1000;
+  return out;
 }
 
 function readExisting() {
@@ -180,14 +198,14 @@ async function main() {
     results[app.id] = entry;
     if (entry.status === "success") succeeded += 1;
     console.log(
-      `${app.id.padEnd(18)} ${entry.status === "success" ? `${entry.score}/100` : `${entry.status}: ${entry.error}`}`
+      `${app.id.padEnd(18)} ${entry.status === "success" ? `${entry.score}/100 accessibility, ${entry.performance ?? "?"}/100 performance, layout shift ${entry.layoutShift ?? "?"}` : `${entry.status}: ${entry.error}`}`
     );
   }
 
   const tested = targets.filter((app) => app.url).length;
   const output = {
     generatedAt: new Date().toISOString(),
-    source: { name: "Google Lighthouse", service: "PageSpeed Insights API", category: "accessibility" },
+    source: { name: "Google Lighthouse", service: "PageSpeed Insights API", category: "accessibility", alsoMeasures: ["performance", "layout-shift"] },
     standard: "WCAG 2.2 AA",
     apps: results,
   };
@@ -206,7 +224,11 @@ async function main() {
   if (tested > 0 && succeeded === 0) process.exit(1);
 }
 
-main().catch((error) => {
-  console.error(scrub(error.message));
-  process.exit(1);
-});
+module.exports = { extractSpeed, scan };
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(scrub(error.message));
+    process.exit(1);
+  });
+}
