@@ -15,7 +15,7 @@
         "name": { "const": "Google Lighthouse" },
         "service": { "const": "PageSpeed Insights API" },
         "category": { "const": "accessibility" },
-        "alsoMeasures": { "type": "array", "items": { "enum": ["performance", "layout-shift", "best-practices", "seo"] } }
+        "alsoMeasures": { "type": "array", "items": { "enum": ["performance", "layout-shift", "best-practices", "seo", "desktop"] } }
       }
     },
     "standard": { "const": "WCAG 2.2 AA" },
@@ -32,6 +32,18 @@
           "url": { "type": "string" },
           "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "0-100 (Lighthouse's 0-1 times 100). Only on success." },
           "performance": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lighthouse performance score, mobile, from the same test. Only on success, and left out when it was not measured." },
+          "desktop": {
+            "type": "object",
+            "description": "The same page tested on a desktop (the Quality tab's Desktop view): the same scores as the phone test, from the same scan. Only on success, and left out when the desktop test did not finish.",
+            "properties": {
+              "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Accessibility." },
+              "performance": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "bestPractices": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "seo": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "layoutShift": { "type": "number", "minimum": 0 }
+            }
+          },
+          "firstFailedAt": { "type": "string", "format": "date-time", "description": "When an app that stopped scoring first failed. Kept while it keeps failing, cleared by a success. A failure that lasts across two weekly scans is flagged." },
           "bestPractices": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lighthouse best-practices score, mobile, from the same test. Only on success, and left out when it was not measured." },
           "seo": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Lighthouse SEO score, mobile, from the same test. Only on success, and left out when it was not measured." },
           "layoutShift": { "type": "number", "minimum": 0, "description": "Cumulative Layout Shift from the same test: how far the page moves while it loads. 0.1 or less is good, over 0.25 is poor. Only on success, and left out when it was not measured." },
@@ -42,7 +54,7 @@
           "lastSuccess": {
             "type": "object",
             "required": ["score", "testedAt"],
-            "properties": { "score": { "type": "integer" }, "testedAt": { "type": "string" }, "performance": { "type": "integer" }, "layoutShift": { "type": "number" }, "bestPractices": { "type": "integer" }, "seo": { "type": "integer" } }
+            "properties": { "score": { "type": "integer" }, "testedAt": { "type": "string" }, "performance": { "type": "integer" }, "layoutShift": { "type": "number" }, "bestPractices": { "type": "integer" }, "seo": { "type": "integer" }, "desktop": { "type": "object" } }
           },
           "audits": {
             "type": "array",

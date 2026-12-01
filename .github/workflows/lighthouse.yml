@@ -96,3 +96,8 @@ jobs:
           done
           echo "Could not push to main after 3 tries." >&2
           exit 1
+
+      # After the results are saved: an app that has failed on two scans in a row turns the run red, so someone is told.
+      - name: Flag apps that keep failing
+        if: github.event_name != 'pull_request'
+        run: node scripts/check-scan-health.js

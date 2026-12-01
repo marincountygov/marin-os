@@ -13,6 +13,9 @@
 // to the data file. Without a key the API still answers, with a much smaller
 // quota, so a local run works but may hit rate limits.
 //
+// Each result is also tested on a desktop (`desktop`: the same scores) and an app that stops scoring records `firstFailedAt`, so a
+// failure that lasts across two weekly scans can be flagged (scripts/check-scan-health.js).
+//
 // Each result also carries `performance`, `bestPractices` and `seo` (0-100) and `layoutShift` (how far the page moves as it
 // loads; 0.1 or less is good), measured by the same mobile test.
 //
@@ -53,9 +56,9 @@ function scrub(text) {
   return key ? String(text).split(key).join("[redacted]") : String(text);
 }
 
-async function runPageSpeed(url) {
-  // One request answers both: accessibility is the score the apps show; performance and layout shift are recorded beside it.
-  const params = new URLSearchParams({ url, strategy: "mobile" });
+async function runPageSpeed(url, strategy = "mobile") {
+  // One request answers all the categories: accessibility is the score the apps show; the rest are recorded beside it.
+  const params = new URLSearchParams({ url, strategy });
   params.append("category", "accessibility");
   params.append("category", "performance");
   params.append("category", "best-practices");
@@ -115,17 +118,31 @@ function extractAudits(lighthouseResult) {
   return audits;
 }
 
-async function scan(app, previous) {
+// The scan runs weekly, so an app that fails to score on two scans in a row has been failing for about a week or more.
+const FAILING_DAYS = 6;
+
+// `run` is the request to PageSpeed (replaced in tests).
+async function scan(app, previous, run = runPageSpeed) {
   const now = new Date().toISOString();
-  const result = await runPageSpeed(app.url);
+  const result = await run(app.url, "mobile");
   const lastSuccess =
     previous && previous.status === "success"
-      ? { score: previous.score, testedAt: previous.testedAt, ...Object.fromEntries(QUALITY_FIELDS.filter((key) => previous[key] !== undefined).map((key) => [key, previous[key]])) }
+      ? {
+          score: previous.score,
+          testedAt: previous.testedAt,
+          ...Object.fromEntries(QUALITY_FIELDS.filter((key) => previous[key] !== undefined).map((key) => [key, previous[key]])),
+          ...(previous.desktop ? { desktop: previous.desktop } : {}),
+        }
       : previous && previous.lastSuccess;
+  // When it first stopped scoring, kept while it keeps failing and cleared by a success. A manual rerun the same day does not
+  // count as another week.
+  const previouslyFailing = previous && previous.status !== "success" && previous.status !== "not-tested";
+  const firstFailedAt = previouslyFailing ? previous.firstFailedAt || previous.attemptedAt || now : now;
   const failure = (status, message) => ({
     status,
     url: app.url,
     attemptedAt: now,
+    firstFailedAt,
     error: scrub(message),
     ...(lastSuccess ? { lastSuccess } : {}),
   });
@@ -150,9 +167,20 @@ async function scan(app, previous) {
     score: Math.round(raw * 100),
     testedAt: now,
     ...extractSpeed(lighthouse),
+    ...(await desktopResult(app, run)),
     lighthouseVersion: lighthouse.lighthouseVersion,
     audits: extractAudits(lighthouse),
   };
+}
+
+// The same page on a desktop, for the Quality tab's Desktop view. If it cannot be tested the phone result still stands and the
+// desktop one is left out (never written as zero).
+async function desktopResult(app, run) {
+  const result = await run(app.url, "desktop");
+  const lighthouse = result.ok && result.body && result.body.lighthouseResult;
+  const raw = lighthouse && lighthouse.categories && lighthouse.categories.accessibility && lighthouse.categories.accessibility.score;
+  if (!lighthouse || lighthouse.runtimeError || typeof raw !== "number") return {};
+  return { desktop: { score: Math.round(raw * 100), ...extractSpeed(lighthouse) } };
 }
 
 // Speed and page movement, from the same test. Missing or unmeasured values are left out, never written as zero, and
@@ -206,14 +234,14 @@ async function main() {
     results[app.id] = entry;
     if (entry.status === "success") succeeded += 1;
     console.log(
-      `${app.id.padEnd(18)} ${entry.status === "success" ? `${entry.score}/100 accessibility, ${entry.performance ?? "?"} performance, layout shift ${entry.layoutShift ?? "?"}, ${entry.bestPractices ?? "?"} best practices, ${entry.seo ?? "?"} SEO` : `${entry.status}: ${entry.error}`}`
+      `${app.id.padEnd(18)} ${entry.status === "success" ? `${entry.score}/100 accessibility, ${entry.performance ?? "?"} performance, layout shift ${entry.layoutShift ?? "?"}, ${entry.bestPractices ?? "?"} best practices, ${entry.seo ?? "?"} SEO; desktop ${entry.desktop ? `${entry.desktop.performance ?? "?"} performance` : "not tested"}` : `${entry.status}: ${entry.error}`}`
     );
   }
 
   const tested = targets.filter((app) => app.url).length;
   const output = {
     generatedAt: new Date().toISOString(),
-    source: { name: "Google Lighthouse", service: "PageSpeed Insights API", category: "accessibility", alsoMeasures: ["performance", "layout-shift", "best-practices", "seo"] },
+    source: { name: "Google Lighthouse", service: "PageSpeed Insights API", category: "accessibility", alsoMeasures: ["performance", "layout-shift", "best-practices", "seo", "desktop"] },
     standard: "WCAG 2.2 AA",
     apps: results,
   };
@@ -232,7 +260,7 @@ async function main() {
   if (tested > 0 && succeeded === 0) process.exit(1);
 }
 
-module.exports = { extractSpeed, scan };
+module.exports = { extractSpeed, scan, FAILING_DAYS };
 
 if (require.main === module) {
   main().catch((error) => {

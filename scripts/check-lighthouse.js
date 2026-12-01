@@ -39,10 +39,19 @@ function main() {
         if (!Number.isInteger(entry.score) || entry.score < 0 || entry.score > 100) errors.push(`"${id}" success needs an integer score 0-100.`);
         if (!entry.testedAt) errors.push(`"${id}" success needs "testedAt".`);
         if ("performance" in entry && (!Number.isInteger(entry.performance) || entry.performance < 0 || entry.performance > 100)) errors.push(`"${id}" performance must be an integer 0-100.`);
+        if ("desktop" in entry) {
+          const desktop = entry.desktop || {};
+          for (const key of ["score", "performance", "bestPractices", "seo"]) {
+            if (key in desktop && (!Number.isInteger(desktop[key]) || desktop[key] < 0 || desktop[key] > 100)) errors.push(`"${id}" desktop ${key} must be an integer 0-100.`);
+          }
+          if ("layoutShift" in desktop && (typeof desktop.layoutShift !== "number" || desktop.layoutShift < 0)) errors.push(`"${id}" desktop layoutShift must be a number of 0 or more.`);
+        }
         for (const key of ["bestPractices", "seo"]) {
           if (key in entry && (!Number.isInteger(entry[key]) || entry[key] < 0 || entry[key] > 100)) errors.push(`"${id}" ${key} must be an integer 0-100.`);
         }
         if ("layoutShift" in entry && (typeof entry.layoutShift !== "number" || entry.layoutShift < 0)) errors.push(`"${id}" layoutShift must be a number of 0 or more.`);
+      } else if ("firstFailedAt" in entry && Number.isNaN(Date.parse(entry.firstFailedAt))) {
+        errors.push(`"${id}" firstFailedAt must be a date-time.`);
       } else if ("score" in entry) {
         // The one rule that matters most: a failure must never look like a low score.
         errors.push(`"${id}" is "${entry.status}" but has a "score" — failures keep the old score under "lastSuccess".`);
