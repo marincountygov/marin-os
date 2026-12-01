@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:45:14.295Z",
+  "generatedAt": "2026-12-01T18:52:49.341Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -11,7 +11,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-os/",
       "score": 100,
-      "testedAt": "2026-11-30T22:37:34.199Z",
+      "testedAt": "2026-12-01T18:49:17.789Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -80,7 +80,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-magic/",
       "score": 100,
-      "testedAt": "2026-11-30T22:37:42.867Z",
+      "testedAt": "2026-12-01T18:49:25.776Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -148,21 +148,10 @@
     "marin-docs": {
       "status": "success",
       "url": "https://marincountygov.github.io/marin-docs/",
-      "score": 98,
-      "testedAt": "2026-11-30T22:37:55.808Z",
+      "score": 100,
+      "testedAt": "2026-12-01T18:49:32.141Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
-        {
-          "id": "heading-order",
-          "title": "Heading elements are not in a sequentially-descending order",
-          "score": 0,
-          "status": "failed",
-          "items": [
-            {
-              "selector": "section.docs-directory > div#docs-collections > article.app-card > h3"
-            }
-          ]
-        },
         {
           "id": "focusable-controls",
           "title": "Interactive controls are keyboard focusable",
@@ -226,10 +215,10 @@
       ]
     },
     "marin-mentions": {
-      "status": "error",
+      "status": "unavailable",
       "url": "https://marincountygov.github.io/marin-mentions/",
-      "attemptedAt": "2026-11-30T22:38:05.206Z",
-      "error": "PageSpeed API returned 500: Lighthouse returned error: PROTOCOL_TIMEOUT. Waiting for DevTools protocol response has exceeded the allotted time. (Method: Runtime.evaluate)",
+      "attemptedAt": "2026-12-01T18:49:39.256Z",
+      "error": "PageSpeed API returned 400: Lighthouse returned error: NO_FCP. The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
       "lastSuccess": {
         "score": 100,
         "testedAt": "2026-11-16T19:38:04.480Z"
@@ -239,7 +228,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-reach/",
       "score": 100,
-      "testedAt": "2026-11-30T22:42:57.649Z",
+      "testedAt": "2026-12-01T18:50:18.661Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -308,7 +297,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-learn/",
       "score": 100,
-      "testedAt": "2026-11-30T22:43:06.299Z",
+      "testedAt": "2026-12-01T18:50:31.868Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -376,21 +365,10 @@
     "marin-meeting-meter": {
       "status": "success",
       "url": "https://marincountygov.github.io/marin-meeting-meter/",
-      "score": 98,
-      "testedAt": "2026-11-30T22:43:14.987Z",
+      "score": 100,
+      "testedAt": "2026-12-01T18:50:39.347Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
-        {
-          "id": "heading-order",
-          "title": "Heading elements are not in a sequentially-descending order",
-          "score": 0,
-          "status": "failed",
-          "items": [
-            {
-              "selector": "section.app-card > div.section-heading > div > h3#meeting-setup-heading"
-            }
-          ]
-        },
         {
           "id": "focusable-controls",
           "title": "Interactive controls are keyboard focusable",
@@ -457,7 +435,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-anonymizer/",
       "score": 100,
-      "testedAt": "2026-11-30T22:43:25.129Z",
+      "testedAt": "2026-12-01T18:50:55.609Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -526,7 +504,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-zipper/",
       "score": 100,
-      "testedAt": "2026-11-30T22:43:31.897Z",
+      "testedAt": "2026-12-01T18:51:04.160Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -595,7 +573,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-unzipper/",
       "score": 100,
-      "testedAt": "2026-11-30T22:43:39.701Z",
+      "testedAt": "2026-12-01T18:51:14.221Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -663,21 +641,10 @@
     "marin-csv": {
       "status": "success",
       "url": "https://marincountygov.github.io/marin-csv/",
-      "score": 94,
-      "testedAt": "2026-11-30T22:43:46.426Z",
+      "score": 100,
+      "testedAt": "2026-12-01T18:51:21.893Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
-        {
-          "id": "label",
-          "title": "Form elements do not have associated labels",
-          "score": 0,
-          "status": "failed",
-          "items": [
-            {
-              "selector": "div#csv-open-view > div#csv-drop-zone > div > input#csv-file-input"
-            }
-          ]
-        },
         {
           "id": "focusable-controls",
           "title": "Interactive controls are keyboard focusable",
@@ -744,7 +711,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-spec/",
       "score": 100,
-      "testedAt": "2026-11-30T22:44:00.369Z",
+      "testedAt": "2026-12-01T18:51:30.643Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -812,21 +779,10 @@
     "marin-budget": {
       "status": "success",
       "url": "https://marincountygov.github.io/marin-budget/",
-      "score": 98,
-      "testedAt": "2026-11-30T22:44:08.240Z",
+      "score": 100,
+      "testedAt": "2026-12-01T18:51:39.781Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
-        {
-          "id": "landmark-one-main",
-          "title": "Document does not have a main landmark.",
-          "score": 0,
-          "status": "failed",
-          "items": [
-            {
-              "selector": "html"
-            }
-          ]
-        },
         {
           "id": "focusable-controls",
           "title": "Interactive controls are keyboard focusable",
@@ -892,21 +848,10 @@
     "marin-pulse": {
       "status": "success",
       "url": "https://marincountygov.github.io/marin-pulse/",
-      "score": 98,
-      "testedAt": "2026-11-30T22:44:16.018Z",
+      "score": 100,
+      "testedAt": "2026-12-01T18:51:46.145Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
-        {
-          "id": "heading-order",
-          "title": "Heading elements are not in a sequentially-descending order",
-          "score": 0,
-          "status": "failed",
-          "items": [
-            {
-              "selector": "section.docs-directory > div#docs-collections > article.app-card > h3"
-            }
-          ]
-        },
         {
           "id": "focusable-controls",
           "title": "Interactive controls are keyboard focusable",
@@ -973,7 +918,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-software/",
       "score": 100,
-      "testedAt": "2026-11-30T22:44:24.236Z",
+      "testedAt": "2026-12-01T18:51:55.542Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -1042,7 +987,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-jobs/",
       "score": 100,
-      "testedAt": "2026-11-30T22:44:41.293Z",
+      "testedAt": "2026-12-01T18:52:12.753Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
@@ -1111,7 +1056,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-census/",
       "score": 100,
-      "testedAt": "2026-11-30T22:45:03.454Z",
+      "testedAt": "2026-12-01T18:52:39.562Z",
       "lighthouseVersion": "13.6.0",
       "audits": [
         {
