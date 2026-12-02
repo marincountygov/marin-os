@@ -30,7 +30,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-docs",
     "@type": "Project",
     "name": "Marin Docs",
-    "description": "Browse County operational documentation and standard operating procedures.",
+    "description": "Browse County operational information, including the personnel regulations and the Engage Marin Playbook.",
     "url": "https://marincountygov.github.io/marin-docs/",
     "status": "active",
     "phase": {
