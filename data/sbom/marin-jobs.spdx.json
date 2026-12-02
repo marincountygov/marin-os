@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-jobs",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/1db88028-a090-4798-bbef-a1eeeb5c0a57",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/40bfcdab-7e23-4c1d-ae57-5d9e2b768d0b",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261130134714-ef7c64900836+dirty",
+      "Tool: protobom-v0.0.0-20261201200529-8bcc33265f19+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-11-30T22:53:04Z"
+    "created": "2026-12-02T02:17:42Z"
   },
   "packages": [
     {

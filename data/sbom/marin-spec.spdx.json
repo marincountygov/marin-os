@@ -3,27 +3,28 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-spec",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/c2743beb-7ae1-4e8f-ba61-36146d32913c",
-  "comment": "Exact versions could not be resolved for some packages. For more information: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph#dependencies-included.",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/9806433f-a46e-4dfc-b720-374d78ce8224",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261130134714-ef7c64900836+dirty",
+      "Tool: protobom-v0.0.0-20261201200529-8bcc33265f19+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-11-30T22:53:00Z"
+    "created": "2026-12-02T02:17:38Z"
   },
   "packages": [
     {
       "name": "playwright",
-      "SPDXID": "SPDXRef-pypi-playwright-c54a82",
+      "SPDXID": "SPDXRef-pypi-playwright-1.65.2-075eef",
+      "versionInfo": "1.65.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/playwright"
+          "referenceLocator": "pkg:pypi/playwright@1.65.2"
         }
       ]
     },
@@ -88,7 +89,7 @@
   "relationships": [
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-spec-main-dc3ac1",
-      "relatedSpdxElement": "SPDXRef-pypi-playwright-c54a82",
+      "relatedSpdxElement": "SPDXRef-pypi-playwright-1.65.2-075eef",
       "relationshipType": "DEPENDS_ON"
     },
     {

@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-reach",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/fd01a649-3a69-4a86-a08d-233eb6837d7c",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/22c73ed2-a648-4232-9abc-3f51781d7016",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261130134714-ef7c64900836+dirty",
+      "Tool: protobom-v0.0.0-20261201200529-8bcc33265f19+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-11-30T22:52:53Z"
+    "created": "2026-12-02T02:17:31Z"
   },
   "packages": [
     {
