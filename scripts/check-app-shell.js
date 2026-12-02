@@ -121,7 +121,7 @@ function main() {
   for (const [index, name] of ["Projects", "Status", "Quality"].entries()) {
     requireCondition(attributes(`<a ${anchors[index][1]}>`).href === `#${name.toLowerCase()}` && anchors[index][2].trim() === name, "Footer additions must be Projects, then Status, then Quality");
   }
-  requireCondition(!source.includes("marin-app-feedback"), "The footer draws the feedback link: remove the retired <marin-app-feedback> tag");
+  requireCondition(!source.includes("marin-app-feedback"), "The footer draws the feedback link: remove the retired <marin-app-feedback> tag"); // audit-footer: allow
   requireCondition(!/<(?:header|footer)\b/.test(source), "Do not copy rendered header/footer markup into the app");
   requireCondition(!/id="(?:app-nav|menu-toggle|app-status-message|updates)"/.test(source), "Duplicate shell-owned infrastructure in source HTML");
   const ids = [...source.matchAll(/<[a-z][^>]*>/gi)].map((m) => attributes(m[0]).id).filter(Boolean);
