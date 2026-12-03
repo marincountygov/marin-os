@@ -3,31 +3,16 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-anonymizer",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/f9b811ac-af71-473f-9cd4-bc1c8eb2c212",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/7da32033-fdca-41f4-9678-08ee88ab98f7",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261201200529-8bcc33265f19+dirty",
+      "Tool: protobom-v0.0.0-20261203184020-d3033dacc6b6+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-02T02:17:34Z"
+    "created": "2026-12-03T19:05:04Z"
   },
   "packages": [
-    {
-      "name": "playwright",
-      "SPDXID": "SPDXRef-pypi-playwright-1.65.2-075eef",
-      "versionInfo": "1.65.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/playwright@1.65.2"
-        }
-      ]
-    },
     {
       "name": "openpyxl",
       "SPDXID": "SPDXRef-pypi-openpyxl-3.1.5-eb0b77",
@@ -41,6 +26,21 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:pypi/openpyxl@3.1.5"
+        }
+      ]
+    },
+    {
+      "name": "playwright",
+      "SPDXID": "SPDXRef-pypi-playwright-1.65.2-075eef",
+      "versionInfo": "1.65.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/playwright@1.65.2"
         }
       ]
     },
@@ -105,12 +105,12 @@
   "relationships": [
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
-      "relatedSpdxElement": "SPDXRef-pypi-playwright-1.65.2-075eef",
+      "relatedSpdxElement": "SPDXRef-pypi-openpyxl-3.1.5-eb0b77",
       "relationshipType": "DEPENDS_ON"
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
-      "relatedSpdxElement": "SPDXRef-pypi-openpyxl-3.1.5-eb0b77",
+      "relatedSpdxElement": "SPDXRef-pypi-playwright-1.65.2-075eef",
       "relationshipType": "DEPENDS_ON"
     },
     {

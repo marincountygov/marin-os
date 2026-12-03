@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-spec",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/9806433f-a46e-4dfc-b720-374d78ce8224",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/4c935482-282b-4d87-b967-239327b96890",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261201200529-8bcc33265f19+dirty",
+      "Tool: protobom-v0.0.0-20261203184020-d3033dacc6b6+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-02T02:17:38Z"
+    "created": "2026-12-03T19:05:09Z"
   },
   "packages": [
     {

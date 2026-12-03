@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-meeting-meter",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/32104a50-d691-40c3-9cf4-8bc3bf0f8048",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/b1c7a4e6-e23d-44b3-92d0-932eac3953dc",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261201200529-8bcc33265f19+dirty",
+      "Tool: protobom-v0.0.0-20261203184020-d3033dacc6b6+dirty",
       "Tool: GitHub.com-Dependency-Graph"
     ],
-    "created": "2026-12-02T02:17:32Z"
+    "created": "2026-12-03T19:05:03Z"
   },
   "packages": [
     {
