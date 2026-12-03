@@ -23,6 +23,7 @@
     "audience": "public",
     "status": "alpha",
     "owner": "County of Marin",
+    "featured": 10,
     "searchIndex": "https://marincountygov.github.io/marin-docs/search-index.json",
     "icon": {
       "viewBox": "0 0 24 24",
@@ -68,6 +69,7 @@
     "audience": "staff",
     "status": "alpha",
     "owner": "County of Marin",
+    "featured": 9,
     "icon": {
       "viewBox": "0 0 24 24",
       "markup": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>"
@@ -112,6 +114,7 @@
     "audience": "staff",
     "status": "beta",
     "owner": "County of Marin",
+    "featured": 12,
     "icon": {
       "viewBox": "0 0 24 24",
       "markup": "<path d=\"M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 12v-1\"/><path d=\"M8 18v-2\"/><path d=\"M8 7V6\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>"
@@ -154,6 +157,7 @@
     "audience": "staff",
     "status": "alpha",
     "owner": "County of Marin",
+    "featured": 11,
     "icon": {
       "viewBox": "0 0 24 24",
       "markup": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>"
