@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks data/search-index.json, the list marin-data builds for the search box on the home page: it has a base address,
-// every entry has a kind, a name and a place to open, and no entry opens nothing. (marin-data checks the list is current.)
+// it lists its kinds with their group headings, every entry has one of those kinds, a name and a place to open, and no entry
+// opens nothing. (marin-data checks the list is current.)
 const fs = require("fs");
 const path = require("path");
 
@@ -9,7 +10,8 @@ const doc = JSON.parse(fs.readFileSync(file, "utf8"));
 const problems = [];
 if (!/^https:\/\//.test(doc.base || "")) problems.push("base must be a whole address");
 if (!Array.isArray(doc.entries) || !doc.entries.length) problems.push("entries must be a list that is not empty");
-const KINDS = new Set(["Organization", "Program", "Place", "Service", "Person"]);
+if (!Array.isArray(doc.kinds) || !doc.kinds.length || !doc.kinds.every((x) => x && x.k && x.plural)) problems.push("kinds must list each kind (k) with its heading (plural)");
+const KINDS = new Set((doc.kinds || []).map((x) => x.k));
 (doc.entries || []).forEach((e, i) => {
   const where = `entry ${i} (${e.n || "no name"})`;
   if (!KINDS.has(e.k)) problems.push(`${where}: kind ${e.k} is not one of ${[...KINDS].join(", ")}`);

@@ -602,7 +602,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   }).observe(section, { attributes: true, attributeFilter: ["hidden"] });
 })();
 
-// The search box on the MarinOS home page: type a word, see the apps, the pages of MarinOS and the projects that have it, grouped by kind.
+// The search box on the MarinOS home page: type a word, see the apps, the pages of MarinOS, its projects and the County's records that have it, grouped by kind.
 // It is plain on purpose. Lower case, accents ignored, every word typed must match the start of a word in a name, an other name or a description.
 // The apps come from catalog.json and the projects from projects.json (the same files the page already reads); the pages are the tabs of this page.
 // Without JavaScript the box stays hidden and the grid of apps is all there is.
@@ -615,8 +615,12 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   if (!box || !input || !statusEl || !resultsEl || !grid) return;
   box.hidden = false;
 
-  const KINDS = ["App", "MarinOS page", "SOP", "Guide", "PMR", "Organization", "Program", "Place", "Statistic", "Service", "Person", "Project"];
-  const PLURAL = { App: "Apps", "MarinOS page": "MarinOS pages", SOP: "Standard operating procedures", Guide: "Guides", PMR: "Personnel Management Regulations", Organization: "Organizations", Program: "Programs", Place: "Places", Statistic: "Statistics", Service: "Services", Person: "People", Project: "Projects" };
+  // MarinOS's own kinds, then the County's from marin-data's list ("kinds" in data/search-index.json: their order and headings),
+  // then the kinds of the apps' own lists. A MarinOS project is a project of this site, not a County project.
+  const OWN = [["App", "Apps"], ["MarinOS page", "MarinOS pages"], ["SOP", "Standard operating procedures"], ["Guide", "Guides"], ["PMR", "Personnel Management Regulations"]];
+  const LAST = [["Statistic", "Statistics"], ["MarinOS project", "MarinOS projects"]];
+  let KINDS = [...OWN, ...LAST].map(([k]) => k);
+  let PLURAL = Object.fromEntries([...OWN, ...LAST]);
   const SHOWN = 60; // the most results listed; the count says how many there are
   const plain = (text) => String(text || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const words = (text) => window.marinSearchWords(text);
@@ -651,8 +655,8 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   };
   const fromCatalog = (catalog) => catalog.map((app) => ({ k: "App", n: app.name, d: clip(app.description), a: [app.id, app.owner].filter(Boolean).join(" "), h: app.url, status: app.status }));
   // A project of an app is the app itself: it is listed once, as the app.
-  const fromProjects = (projects, appUrls) => projects.filter((p) => !appUrls.has(String(p.url || "").replace(/\/$/, ""))).map((p) => ({ k: "Project", n: p.name, d: clip(p.description), a: (p.phase && p.phase.name) || "", h: p.url || "#projects" }));
-  // The County's organizations, programs, places, services and people: one list that marin-data builds (data/search-index.json), opened on their pages in Marin Pulse.
+  const fromProjects = (projects, appUrls) => projects.filter((p) => !appUrls.has(String(p.url || "").replace(/\/$/, ""))).map((p) => ({ k: "MarinOS project", n: p.name, d: clip(p.description), a: (p.phase && p.phase.name) || "", h: p.url || "#projects" }));
+  // The County's organizations, programs, places, services, people, projects and events: one list that marin-data builds (data/search-index.json), opened on their pages in Marin Pulse.
   // An app's own list (the searchIndex of its catalog entry) has the same shape, opened on the app's own pages.
   const fromData = (doc) => {
     if (!doc || !Array.isArray(doc.entries)) return [];
@@ -673,6 +677,9 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   const load = () => {
     if (!loading) {
       loading = Promise.all([read("catalog.json"), read("projects.json"), read("external-projects.json"), read("data/search-index.json")]).then(([catalog, projects, external, data]) => {
+        const county = (data && Array.isArray(data.kinds)) ? data.kinds : [];
+        KINDS = [...OWN.map(([k]) => k), ...county.map((x) => x.k), ...LAST.map(([k]) => k)];
+        PLURAL = { ...Object.fromEntries([...OWN, ...LAST]), ...Object.fromEntries(county.map((x) => [x.k, x.plural])) };
         const hidden = unlistedUrls(catalog);
         const apps = fromCatalog((Array.isArray(catalog) ? catalog : []).filter(isListed));
         const appUrls = new Set(apps.map((a) => String(a.h).replace(/\/$/, "")));
