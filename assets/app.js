@@ -396,7 +396,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     // PageSpeed Insights' own results page for the same address, mobile —
     // a live re-run of the test, so it can differ slightly from the stored score.
     const reportUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent((entry && entry.url) || (app.self ? "https://marincountygov.github.io/marin-os/" : app.url))}&form_factor=mobile`;
-    const report = ` <a href="${escapeHtml(reportUrl)}" target="_blank" rel="noreferrer">Lighthouse results</a>`;
+    const report = ` <a href="${escapeHtml(reportUrl)}">Lighthouse results</a>`;
     return `<tr><td>${nameCell}</td><td>${gauge}${report}</td><td>${tested}</td></tr>`;
   }
 
