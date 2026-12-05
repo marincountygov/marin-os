@@ -15,7 +15,6 @@ The confirmed deployed-app list, cross-checked against `marin-os/catalog.json` a
 | `marin-mentions` | yes | app | github-pages |
 | `marin-anonymizer` | yes | app | github-pages |
 | `marin-zipper` | yes | app | github-pages |
-| `marin-unzipper` | yes | app | github-pages |
 | `marin-os` | n/a (doesn't list itself) | platform | github-pages |
 
 `marin-os` is in scope even though it doesn't appear in its own catalog — it's the platform's own deployed site (Phase 4).

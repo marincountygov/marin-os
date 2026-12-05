@@ -46,21 +46,6 @@
     }
   },
   {
-    "id": "marin-reach",
-    "name": "Marin Reach",
-    "type": "app",
-    "url": "https://marincountygov.github.io/marin-reach/",
-    "description": "Plan and find County outreach events for every department and project.",
-    "audience": "staff",
-    "status": "alpha",
-    "owner": "County of Marin",
-    "unlisted": true,
-    "icon": {
-      "viewBox": "0 0 24 24",
-      "markup": "<path d=\"M4 10a7.31 7.31 0 0 0 10 10Z\"/><path d=\"m9 15 3-3\"/><path d=\"M17 13a6 6 0 0 0-6-6\"/><path d=\"M21 13A10 10 0 0 0 11 3\"/>"
-    }
-  },
-  {
     "id": "marin-learn",
     "name": "Marin Learn",
     "type": "app",
@@ -118,20 +103,6 @@
     "icon": {
       "viewBox": "0 0 24 24",
       "markup": "<path d=\"M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 12v-1\"/><path d=\"M8 18v-2\"/><path d=\"M8 7V6\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>"
-    }
-  },
-  {
-    "id": "marin-unzipper",
-    "name": "Marin Unzipper",
-    "type": "app",
-    "url": "https://marincountygov.github.io/marin-unzipper/",
-    "description": "Unlock and open protected ZIP files in your browser.",
-    "audience": "staff",
-    "status": "beta",
-    "owner": "County of Marin",
-    "icon": {
-      "viewBox": "0 0 24 24",
-      "markup": "<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"/>"
     }
   },
   {
