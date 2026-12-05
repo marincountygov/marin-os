@@ -226,7 +226,7 @@ def check_structure(page: Page, width: int, scheme: str) -> None:
         elif route == "updates":
             page.locator("[data-updates-list] article").first.wait_for()
             require(page.locator("[data-updates-list]").inner_text().find("Fixture update") >= 0, "Updates fixture did not render")
-            require(page.locator("#updates [data-copy-value]").count() > 0, "Shell copy/share controls missing")
+            require(page.locator("#updates marin-actions").count() > 0, "Shell copy/share controls missing")
         no_overflow(page, f"{route} {width} {scheme}")
 
 
