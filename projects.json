@@ -89,26 +89,6 @@
     ]
   },
   {
-    "@id": "https://marincountygov.github.io/marin-os/id/project/marin-reach",
-    "@type": "Project",
-    "name": "Marin Reach",
-    "description": "Coordinate and explore County outreach and community engagement across departments and projects.",
-    "url": "https://marincountygov.github.io/marin-reach/",
-    "status": "active",
-    "phase": {
-      "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
-      "@type": "DefinedTerm",
-      "name": "Alpha"
-    },
-    "parentOrganization": {
-      "@id": "https://marincountygov.github.io/marin-data/id/organization/digital-innovation-and-transformation",
-      "name": "Digital, Innovation and Transformation"
-    },
-    "audience": [
-      "internal"
-    ]
-  },
-  {
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-learn",
     "@type": "Project",
     "name": "Marin Learn",
@@ -175,27 +155,6 @@
     "name": "Marin Zipper",
     "description": "Compress and encrypt files locally in your browser.",
     "url": "https://marincountygov.github.io/marin-zipper/",
-    "status": "completed",
-    "phase": {
-      "@id": "https://schema.govfresh.com/v1/dsphase/beta",
-      "@type": "DefinedTerm",
-      "name": "Beta"
-    },
-    "parentOrganization": {
-      "@id": "https://marincountygov.github.io/marin-data/id/organization/hhs",
-      "name": "Health and Human Services"
-    },
-    "audience": [
-      "internal",
-      "external"
-    ]
-  },
-  {
-    "@id": "https://marincountygov.github.io/marin-os/id/project/marin-unzipper",
-    "@type": "Project",
-    "name": "Marin Unzipper",
-    "description": "Decrypt and decompress ZIP files locally in your browser.",
-    "url": "https://marincountygov.github.io/marin-unzipper/",
     "status": "completed",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/beta",
