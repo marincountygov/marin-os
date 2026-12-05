@@ -202,8 +202,11 @@ def check_structure(page: Page, width: int, scheme: str) -> None:
             page.keyboard.press("Home")
             require(page.locator("[data-projects-body] tr:visible").count() == count, "All filter failed")
             sort = page.locator("[data-sort-key=title]")
-            sort.click(); sort.click()
+            # Title starts A to Z (its aria-sort), so the first press turns it to Z to A and the next back again.
+            sort.click()
             require(sort.locator("..").get_attribute("aria-sort") == "descending", "Shell sorting not connected")
+            sort.click()
+            require(sort.locator("..").get_attribute("aria-sort") == "ascending", "Shell sorting did not turn back to A to Z")
         elif route == "status":
             page.locator("[data-status-inventory-table]").wait_for()
             require(page.locator("[data-status-inventory-body] tr").count() == len(LISTED), "Status inventory changed")
