@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-jobs",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/cd547670-4b78-416a-9151-f53124ed0ff5",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/1d2f86ad-5b7f-4cd4-af2a-9ce92946767c",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261203184020-d3033dacc6b6+dirty",
+      "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-03T19:05:13Z"
+    "created": "2026-12-05T01:29:31Z"
   },
   "packages": [
     {
@@ -57,20 +57,6 @@
       ]
     },
     {
-      "name": "actions/setup-python",
-      "SPDXID": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
-      "versionInfo": "7.*.*",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:githubactions/actions/setup-python@7.%2A.%2A"
-        }
-      ]
-    },
-    {
       "name": "com.github.marincountygov/marin-jobs",
       "SPDXID": "SPDXRef-github-marincountygov-marin-jobs-main-2e4441",
       "versionInfo": "main",
@@ -100,11 +86,6 @@
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-jobs-main-2e4441",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
-      "relationshipType": "DEPENDS_ON"
-    },
-    {
-      "spdxElementId": "SPDXRef-github-marincountygov-marin-jobs-main-2e4441",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
       "relationshipType": "DEPENDS_ON"
     },
     {

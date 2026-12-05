@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-app-shell",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/d0e6f5ad-9754-463d-8e28-2a288038c652",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/a436cecd-e26e-4031-aeb4-86a988cc6a05",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261203184020-d3033dacc6b6+dirty",
+      "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph"
     ],
-    "created": "2026-12-03T19:05:15Z"
+    "created": "2026-12-05T01:29:33Z"
   },
   "packages": [
     {

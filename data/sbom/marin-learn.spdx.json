@@ -3,29 +3,15 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-learn",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/9be13f9d-d7d1-4661-8f33-e718448efaf0",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/dcf389ed-63bc-4bd8-bdd1-e6137cd19569",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261203184020-d3033dacc6b6+dirty",
+      "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph"
     ],
-    "created": "2026-12-03T19:05:02Z"
+    "created": "2026-12-05T01:29:23Z"
   },
   "packages": [
-    {
-      "name": "actions/setup-python",
-      "SPDXID": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
-      "versionInfo": "7.*.*",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:githubactions/actions/setup-python@7.%2A.%2A"
-        }
-      ]
-    },
     {
       "name": "actions/upload-artifact",
       "SPDXID": "SPDXRef-githubactions-actions-upload-artifact-7..-06bf9b",
@@ -69,6 +55,20 @@
       ]
     },
     {
+      "name": "actions/setup-python",
+      "SPDXID": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
+      "versionInfo": "7.*.*",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:githubactions/actions/setup-python@7.%2A.%2A"
+        }
+      ]
+    },
+    {
       "name": "com.github.marincountygov/marin-learn",
       "SPDXID": "SPDXRef-github-marincountygov-marin-learn-main-f21349",
       "versionInfo": "main",
@@ -87,11 +87,6 @@
   "relationships": [
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-learn-main-f21349",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
-      "relationshipType": "DEPENDS_ON"
-    },
-    {
-      "spdxElementId": "SPDXRef-github-marincountygov-marin-learn-main-f21349",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-upload-artifact-7..-06bf9b",
       "relationshipType": "DEPENDS_ON"
     },
@@ -103,6 +98,11 @@
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-learn-main-f21349",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-github-marincountygov-marin-learn-main-f21349",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
       "relationshipType": "DEPENDS_ON"
     },
     {
