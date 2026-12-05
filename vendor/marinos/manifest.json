@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Marin App Shell",
-  "shellVersion": "2.23.0",
-  "marinUiVersion": "1.56.0",
+  "shellVersion": "2.23.1",
+  "marinUiVersion": "1.56.1",
   "installPath": "vendor/marinos",
   "fontPathContract": [
     "../fonts/Jost-wght.ttf",
@@ -372,7 +372,7 @@
   "files": {
     "README.md": {
       "bytes": 1607,
-      "sha256": "36cdf4b309bc6d19fec09cfda7f7811b9e3e933b907683b3ca67e7104b15e022"
+      "sha256": "be77cf2587a9956e1d0fee0aa4b3c6ea70458cd6569ac5ac6f0a7a13d3e03b9d"
     },
     "audit-a11y.py": {
       "bytes": 7103,
@@ -420,7 +420,7 @@
     },
     "brand-source.json": {
       "bytes": 15998,
-      "sha256": "6d3fde9179d0bcca5ca4263e3b5b929bc2d88e526486f11238235f063c754b68"
+      "sha256": "0c07a41d98c1601b4d63c3a16e73fe74e1e6ca06ba4c6645918207af3e148b3b"
     },
     "build-home.py": {
       "bytes": 5012,
@@ -723,12 +723,12 @@
       "sha256": "01cd5ffb3a528c219a86e49a814c6c53bd8a69b9a3c305dd237074ba1c811af7"
     },
     "marinos.css": {
-      "bytes": 161590,
-      "sha256": "73b3109a6151eb15d3ba7dfc934001ab1f7f13abd0be4cdfc4ca1de332e4a9d4"
+      "bytes": 161448,
+      "sha256": "f96f5611c32c72efda69fb521dcfc486517939a4531a3e0b32d88de56532379c"
     },
     "marinos.js": {
       "bytes": 288122,
-      "sha256": "aab0031677882ae1a9bb0d74d4df04da8c91618866145216e1d6a570b89dec85"
+      "sha256": "77a8681d9db9b3de1020f7890b44a45dee71f7a928562e4e64c2f0f080ac70d9"
     }
   }
 }

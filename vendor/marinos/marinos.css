@@ -2501,13 +2501,6 @@ mark.search-hit {
   margin: 1.5rem 0 0;
 }
 
-.steps-pager .action-button,
-.steps-pager .action-button:has(> svg:only-child) {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  margin: 0;
-}
-
 .steps-pager .primary {
   margin: 0;
 }
@@ -2602,7 +2595,7 @@ mark.search-hit {
   stroke-linejoin: round;
 }
 
-/* Marin App Shell 2.23.0: component integration only.
+/* Marin App Shell 2.23.1: component integration only.
    General visual rules come from the locked, unmodified Marin UI input. */
 marin-os-banner,
 marin-app-header,
