@@ -9,7 +9,7 @@ every page has a page group below its H1. This lists:
 
 - a page that loads the shell (`marinos.js`) with no `<marin-actions>` page group (the shell adds Share, Bookmark and
   Print to it, but the app should place its own; a page that draws it with script marks `<main data-page-actions="script">`)
-- the older hand-built pieces: `data-action="share"`, `.copy-button`, a Copy or Download menu (`data-copy-format`,
+- the older hand-built pieces: `data-action="share"`, `.copy-button`, `[data-copy-value]`, `.doc-actions`, a Copy or Download menu (`data-copy-format`,
   `data-download-format`, `data-formats-for`, a `.menu-toggle` with the copy or download icon, or a button named
   "Copy, choose a format"), a Copy button of the app's own (`data-icon="copy"`), `data-fullscreen-target`, and app code
   that calls `window.print`, `navigator.share` or `requestFullscreen`
@@ -51,6 +51,9 @@ HAND_BUILT = [
     (re.compile(r"""data-icon\s*=\s*\\?["']copy["']|dataset\.icon\s*=\s*["']copy["']|["']data-icon["']\s*,\s*["']copy["']"""),
      "a hand-built Copy button (use <marin-actions>)"),
     (re.compile(r"""data-fullscreen-target|fullscreenTarget"""), "a hand-built Fullscreen button (use Expand in <marin-actions>)"),
+    (re.compile(r"""data-copy-(?:value|html|announce)|dataset\.copy(?:Value|Html|Announce)\b"""),
+     "a hand-built Copy button ([data-copy-value] no longer copies anything; use <marin-actions>)"),
+    (re.compile(r"""(?<![\w/-])doc-actions(?![\w-]|\.js\b)"""), "the older .doc-actions group (it has no styles; use <marin-actions>)"),
     (re.compile(r"""\bwindow\.print\s*\(|(?<![\w.])print\s*\(\s*\)"""), "app code opens printing (use Print in <marin-actions>)"),
     (re.compile(r"""navigator\.share\s*\("""), "app code opens sharing (use Share in <marin-actions>)"),
     (re.compile(r"""\.requestFullscreen\s*[?(]"""), "app code opens fullscreen (use Expand in <marin-actions>)"),
