@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:36:44.455Z",
+  "generatedAt": "2026-12-07T22:37:34.715Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -978,9 +978,9 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-software/",
       "score": 100,
-      "testedAt": "2026-12-02T00:29:05.331Z",
-      "performance": 100,
-      "layoutShift": 0,
+      "testedAt": "2026-12-07T22:37:08.798Z",
+      "performance": 91,
+      "layoutShift": 0.023,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
@@ -990,7 +990,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
