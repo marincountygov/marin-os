@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:38:24.406Z",
+  "generatedAt": "2026-12-07T22:42:14.250Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -1058,19 +1058,19 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-jobs/",
       "score": 100,
-      "testedAt": "2026-12-07T22:35:22.933Z",
-      "performance": 83,
+      "testedAt": "2026-12-07T22:41:38.535Z",
+      "performance": 86,
       "layoutShift": 0.015,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
         "score": 100,
-        "performance": 86,
+        "performance": 95,
         "layoutShift": 0.002,
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
