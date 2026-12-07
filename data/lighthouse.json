@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:35:00.013Z",
+  "generatedAt": "2026-12-07T22:36:01.431Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -1058,14 +1058,14 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-jobs/",
       "score": 100,
-      "testedAt": "2026-12-02T00:29:30.702Z",
-      "performance": 97,
-      "layoutShift": 0.025,
+      "testedAt": "2026-12-07T22:35:22.933Z",
+      "performance": 83,
+      "layoutShift": 0.015,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
         "score": 100,
-        "performance": 100,
+        "performance": 86,
         "layoutShift": 0.002,
         "bestPractices": 100,
         "seo": 100
