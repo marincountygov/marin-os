@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-mentions",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/7a6960b6-126c-440d-8bd5-7504f812ac7f",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/2fb7703f-0cf4-4192-a7cd-451a5f321863",
   "creationInfo": {
     "creators": [
       "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-05T01:29:22Z"
+    "created": "2026-12-07T23:15:23Z"
   },
   "packages": [
     {
@@ -25,6 +25,22 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:pypi/playwright@1.65.2"
+        }
+      ]
+    },
+    {
+      "name": "anynum",
+      "SPDXID": "SPDXRef-npm-anynum-1.0.1-327a7c",
+      "versionInfo": "1.0.1",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "copyrightText": "Copyright (c) 2026 Natural Intelligence",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/anynum@1.0.1"
         }
       ]
     },
@@ -45,9 +61,9 @@
       ]
     },
     {
-      "name": "xml-naming",
-      "SPDXID": "SPDXRef-npm-xml-naming-0.3.1-c6948f",
-      "versionInfo": "0.3.1",
+      "name": "@nodable/entities",
+      "SPDXID": "SPDXRef-npm-nodable-entities-3.1.0-f36bbc",
+      "versionInfo": "3.1.0",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -55,7 +71,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/xml-naming@0.3.1"
+          "referenceLocator": "pkg:npm/%40nodable/entities@3.1.0"
         }
       ]
     },
@@ -137,21 +153,6 @@
       ]
     },
     {
-      "name": "@nodable/entities",
-      "SPDXID": "SPDXRef-npm-nodable-entities-3.1.0-f36bbc",
-      "versionInfo": "3.1.0",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40nodable/entities@3.1.0"
-        }
-      ]
-    },
-    {
       "name": "fast-xml-parser",
       "SPDXID": "SPDXRef-npm-fast-xml-parser-5.12.1-978921",
       "versionInfo": "5.12.1",
@@ -167,32 +168,17 @@
       ]
     },
     {
-      "name": "anynum",
-      "SPDXID": "SPDXRef-npm-anynum-1.0.1-327a7c",
-      "versionInfo": "1.0.1",
+      "name": "xml-naming",
+      "SPDXID": "SPDXRef-npm-xml-naming-0.3.1-c6948f",
+      "versionInfo": "0.3.1",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
-      "copyrightText": "Copyright (c) 2026 Natural Intelligence",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/anynum@1.0.1"
-        }
-      ]
-    },
-    {
-      "name": "actions/checkout",
-      "SPDXID": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
-      "versionInfo": "7.*.*",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:githubactions/actions/checkout@7.%2A.%2A"
+          "referenceLocator": "pkg:npm/xml-naming@0.3.1"
         }
       ]
     },
@@ -235,6 +221,20 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:githubactions/actions/upload-pages-artifact@5.%2A.%2A"
+        }
+      ]
+    },
+    {
+      "name": "actions/checkout",
+      "SPDXID": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
+      "versionInfo": "7.*.*",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:githubactions/actions/checkout@7.%2A.%2A"
         }
       ]
     },
@@ -336,16 +336,6 @@
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-mentions-main-784941",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
-      "relationshipType": "DEPENDS_ON"
-    },
-    {
-      "spdxElementId": "SPDXRef-github-marincountygov-marin-mentions-main-784941",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-deploy-pages-5..-b802ea",
-      "relationshipType": "DEPENDS_ON"
-    },
-    {
-      "spdxElementId": "SPDXRef-github-marincountygov-marin-mentions-main-784941",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
       "relationshipType": "DEPENDS_ON"
     },
@@ -356,7 +346,17 @@
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-mentions-main-784941",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-github-marincountygov-marin-mentions-main-784941",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-github-marincountygov-marin-mentions-main-784941",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-deploy-pages-5..-b802ea",
       "relationshipType": "DEPENDS_ON"
     },
     {

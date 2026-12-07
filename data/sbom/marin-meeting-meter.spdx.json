@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-meeting-meter",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/d97c0760-7abe-4358-b28c-3d7057d61089",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/8e8cee78-e7f2-47e4-9e7a-a023bfab4031",
   "creationInfo": {
     "creators": [
       "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph"
     ],
-    "created": "2026-12-05T01:29:24Z"
+    "created": "2026-12-07T23:15:26Z"
   },
   "packages": [
     {
@@ -73,17 +73,17 @@
   "relationships": [
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-meeting-meter-main-c3ea80",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
-      "relationshipType": "DEPENDS_ON"
-    },
-    {
-      "spdxElementId": "SPDXRef-github-marincountygov-marin-meeting-meter-main-c3ea80",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
       "relationshipType": "DEPENDS_ON"
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-meeting-meter-main-c3ea80",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-github-marincountygov-marin-meeting-meter-main-c3ea80",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
       "relationshipType": "DEPENDS_ON"
     },
     {

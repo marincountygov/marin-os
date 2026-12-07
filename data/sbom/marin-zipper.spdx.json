@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-zipper",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/f829e3f7-472d-4195-8c23-831114518aee",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/f0f04762-cd5e-435c-b2a3-6c948c384d10",
   "creationInfo": {
     "creators": [
       "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-05T01:29:26Z"
+    "created": "2026-12-07T23:15:28Z"
   },
   "packages": [
     {

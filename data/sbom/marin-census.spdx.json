@@ -3,13 +3,13 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-census",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/0ca9195f-c00c-4945-aca7-c01f1a8b333e",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/ec57e6d5-d510-4114-a141-6a9a35e3f00e",
   "creationInfo": {
     "creators": [
       "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph"
     ],
-    "created": "2026-12-05T01:29:32Z"
+    "created": "2026-12-07T23:15:36Z"
   },
   "packages": [
     {
