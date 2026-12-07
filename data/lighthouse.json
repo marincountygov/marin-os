@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:36:01.431Z",
+  "generatedAt": "2026-12-07T22:36:44.455Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -1138,9 +1138,9 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-census/",
       "score": 100,
-      "testedAt": "2026-12-02T00:29:56.092Z",
-      "performance": 100,
-      "layoutShift": 0.001,
+      "testedAt": "2026-12-07T22:36:26.037Z",
+      "performance": 99,
+      "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
@@ -1150,7 +1150,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
