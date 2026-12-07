@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:42:14.250Z",
+  "generatedAt": "2026-12-07T22:59:18.115Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -18,254 +18,14 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-os/",
       "score": 100,
-      "testedAt": "2026-12-02T00:24:07.727Z",
-      "performance": 99,
+      "testedAt": "2026-12-07T22:53:44.261Z",
+      "performance": 100,
       "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
         "score": 100,
         "performance": 100,
-        "layoutShift": 0,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      "lighthouseVersion": "13.6.0",
-      "audits": [
-        {
-          "id": "focusable-controls",
-          "title": "Interactive controls are keyboard focusable",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "interactive-element-affordance",
-          "title": "Interactive elements indicate their purpose and state",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "logical-tab-order",
-          "title": "The page has a logical tab order",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "visual-order-follows-dom",
-          "title": "Visual order on the page follows DOM order",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "focus-traps",
-          "title": "User focus is not accidentally trapped in a region",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "managed-focus",
-          "title": "The user's focus is directed to new content added to the page",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "use-landmarks",
-          "title": "HTML5 landmark elements are used to improve navigation",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "offscreen-content-hidden",
-          "title": "Offscreen content is hidden from assistive technology",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "custom-controls-labels",
-          "title": "Custom controls have associated labels",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "custom-controls-roles",
-          "title": "Custom controls have ARIA roles",
-          "score": null,
-          "status": "manual"
-        }
-      ]
-    },
-    "marin-magic": {
-      "status": "success",
-      "url": "https://marincountygov.github.io/marin-magic/",
-      "score": 100,
-      "testedAt": "2026-12-02T00:24:31.137Z",
-      "performance": 100,
-      "layoutShift": 0.038,
-      "bestPractices": 100,
-      "seo": 100,
-      "desktop": {
-        "score": 100,
-        "performance": 100,
-        "layoutShift": 0.001,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      "lighthouseVersion": "13.6.0",
-      "audits": [
-        {
-          "id": "focusable-controls",
-          "title": "Interactive controls are keyboard focusable",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "interactive-element-affordance",
-          "title": "Interactive elements indicate their purpose and state",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "logical-tab-order",
-          "title": "The page has a logical tab order",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "visual-order-follows-dom",
-          "title": "Visual order on the page follows DOM order",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "focus-traps",
-          "title": "User focus is not accidentally trapped in a region",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "managed-focus",
-          "title": "The user's focus is directed to new content added to the page",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "use-landmarks",
-          "title": "HTML5 landmark elements are used to improve navigation",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "offscreen-content-hidden",
-          "title": "Offscreen content is hidden from assistive technology",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "custom-controls-labels",
-          "title": "Custom controls have associated labels",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "custom-controls-roles",
-          "title": "Custom controls have ARIA roles",
-          "score": null,
-          "status": "manual"
-        }
-      ]
-    },
-    "marin-docs": {
-      "status": "success",
-      "url": "https://marincountygov.github.io/marin-docs/",
-      "score": 100,
-      "testedAt": "2026-12-02T00:24:48.634Z",
-      "performance": 100,
-      "layoutShift": 0.025,
-      "bestPractices": 100,
-      "seo": 100,
-      "desktop": {
-        "score": 100,
-        "performance": 100,
-        "layoutShift": 0,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      "lighthouseVersion": "13.6.0",
-      "audits": [
-        {
-          "id": "focusable-controls",
-          "title": "Interactive controls are keyboard focusable",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "interactive-element-affordance",
-          "title": "Interactive elements indicate their purpose and state",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "logical-tab-order",
-          "title": "The page has a logical tab order",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "visual-order-follows-dom",
-          "title": "Visual order on the page follows DOM order",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "focus-traps",
-          "title": "User focus is not accidentally trapped in a region",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "managed-focus",
-          "title": "The user's focus is directed to new content added to the page",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "use-landmarks",
-          "title": "HTML5 landmark elements are used to improve navigation",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "offscreen-content-hidden",
-          "title": "Offscreen content is hidden from assistive technology",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "custom-controls-labels",
-          "title": "Custom controls have associated labels",
-          "score": null,
-          "status": "manual"
-        },
-        {
-          "id": "custom-controls-roles",
-          "title": "Custom controls have ARIA roles",
-          "score": null,
-          "status": "manual"
-        }
-      ]
-    },
-    "marin-mentions": {
-      "status": "success",
-      "url": "https://marincountygov.github.io/marin-mentions/",
-      "score": 100,
-      "testedAt": "2026-12-07T22:34:31.332Z",
-      "performance": 96,
-      "layoutShift": 0,
-      "bestPractices": 100,
-      "seo": 100,
-      "desktop": {
-        "score": 100,
-        "performance": 91,
         "layoutShift": 0,
         "bestPractices": 100,
         "seo": 100
@@ -334,11 +94,251 @@
         }
       ]
     },
+    "marin-magic": {
+      "status": "success",
+      "url": "https://marincountygov.github.io/marin-magic/",
+      "score": 100,
+      "testedAt": "2026-12-07T22:54:00.747Z",
+      "performance": 100,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
+      "desktop": {
+        "score": 100,
+        "performance": 100,
+        "layoutShift": 0,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "lighthouseVersion": "13.7.0",
+      "audits": [
+        {
+          "id": "focusable-controls",
+          "title": "Interactive controls are keyboard focusable",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "interactive-element-affordance",
+          "title": "Interactive elements indicate their purpose and state",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "logical-tab-order",
+          "title": "The page has a logical tab order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "visual-order-follows-dom",
+          "title": "Visual order on the page follows DOM order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "focus-traps",
+          "title": "User focus is not accidentally trapped in a region",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "managed-focus",
+          "title": "The user's focus is directed to new content added to the page",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "use-landmarks",
+          "title": "HTML5 landmark elements are used to improve navigation",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "offscreen-content-hidden",
+          "title": "Offscreen content is hidden from assistive technology",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-labels",
+          "title": "Custom controls have associated labels",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-roles",
+          "title": "Custom controls have ARIA roles",
+          "score": null,
+          "status": "manual"
+        }
+      ]
+    },
+    "marin-docs": {
+      "status": "success",
+      "url": "https://marincountygov.github.io/marin-docs/",
+      "score": 100,
+      "testedAt": "2026-12-07T22:54:24.980Z",
+      "performance": 100,
+      "layoutShift": 0.001,
+      "bestPractices": 100,
+      "seo": 100,
+      "desktop": {
+        "score": 100,
+        "performance": 100,
+        "layoutShift": 0,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "lighthouseVersion": "13.7.0",
+      "audits": [
+        {
+          "id": "focusable-controls",
+          "title": "Interactive controls are keyboard focusable",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "interactive-element-affordance",
+          "title": "Interactive elements indicate their purpose and state",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "logical-tab-order",
+          "title": "The page has a logical tab order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "visual-order-follows-dom",
+          "title": "Visual order on the page follows DOM order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "focus-traps",
+          "title": "User focus is not accidentally trapped in a region",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "managed-focus",
+          "title": "The user's focus is directed to new content added to the page",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "use-landmarks",
+          "title": "HTML5 landmark elements are used to improve navigation",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "offscreen-content-hidden",
+          "title": "Offscreen content is hidden from assistive technology",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-labels",
+          "title": "Custom controls have associated labels",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-roles",
+          "title": "Custom controls have ARIA roles",
+          "score": null,
+          "status": "manual"
+        }
+      ]
+    },
+    "marin-mentions": {
+      "status": "success",
+      "url": "https://marincountygov.github.io/marin-mentions/",
+      "score": 100,
+      "testedAt": "2026-12-07T22:54:41.039Z",
+      "performance": 95,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
+      "desktop": {
+        "score": 100,
+        "performance": 75,
+        "layoutShift": 0,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "lighthouseVersion": "13.6.0",
+      "audits": [
+        {
+          "id": "focusable-controls",
+          "title": "Interactive controls are keyboard focusable",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "interactive-element-affordance",
+          "title": "Interactive elements indicate their purpose and state",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "logical-tab-order",
+          "title": "The page has a logical tab order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "visual-order-follows-dom",
+          "title": "Visual order on the page follows DOM order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "focus-traps",
+          "title": "User focus is not accidentally trapped in a region",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "managed-focus",
+          "title": "The user's focus is directed to new content added to the page",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "use-landmarks",
+          "title": "HTML5 landmark elements are used to improve navigation",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "offscreen-content-hidden",
+          "title": "Offscreen content is hidden from assistive technology",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-labels",
+          "title": "Custom controls have associated labels",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-roles",
+          "title": "Custom controls have ARIA roles",
+          "score": null,
+          "status": "manual"
+        }
+      ]
+    },
     "marin-learn": {
       "status": "success",
       "url": "https://marincountygov.github.io/marin-learn/",
       "score": 100,
-      "testedAt": "2026-12-07T22:38:00.997Z",
+      "testedAt": "2026-12-07T22:55:13.772Z",
       "performance": 99,
       "layoutShift": 0,
       "bestPractices": 100,
@@ -350,7 +350,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -418,7 +418,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-meeting-meter/",
       "score": 100,
-      "testedAt": "2026-12-02T00:26:29.280Z",
+      "testedAt": "2026-12-07T22:55:33.386Z",
       "performance": 99,
       "layoutShift": 0,
       "bestPractices": 100,
@@ -426,11 +426,11 @@
       "desktop": {
         "score": 100,
         "performance": 100,
-        "layoutShift": 0.006,
+        "layoutShift": 0.005,
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -498,8 +498,8 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-anonymizer/",
       "score": 100,
-      "testedAt": "2026-12-02T00:26:50.327Z",
-      "performance": 99,
+      "testedAt": "2026-12-07T22:56:00.476Z",
+      "performance": 100,
       "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
@@ -510,7 +510,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -578,8 +578,8 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-zipper/",
       "score": 100,
-      "testedAt": "2026-12-02T00:27:08.190Z",
-      "performance": 99,
+      "testedAt": "2026-12-07T22:56:18.905Z",
+      "performance": 100,
       "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
@@ -590,7 +590,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -658,8 +658,8 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-csv/",
       "score": 100,
-      "testedAt": "2026-12-02T00:27:52.019Z",
-      "performance": 100,
+      "testedAt": "2026-12-07T22:56:37.352Z",
+      "performance": 98,
       "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
@@ -670,7 +670,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -738,9 +738,9 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-spec/",
       "score": 100,
-      "testedAt": "2026-12-02T00:28:12.410Z",
-      "performance": 100,
-      "layoutShift": 0.001,
+      "testedAt": "2026-12-07T22:57:00.398Z",
+      "performance": 99,
+      "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
@@ -750,7 +750,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -818,19 +818,19 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-budget/",
       "score": 100,
-      "testedAt": "2026-12-02T00:28:30.011Z",
-      "performance": 99,
+      "testedAt": "2026-12-07T22:57:17.262Z",
+      "performance": 95,
       "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
         "score": 100,
-        "performance": 100,
+        "performance": 99,
         "layoutShift": 0,
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -898,9 +898,9 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-pulse/",
       "score": 100,
-      "testedAt": "2026-12-02T00:28:49.659Z",
+      "testedAt": "2026-12-07T22:57:38.770Z",
       "performance": 100,
-      "layoutShift": 0.001,
+      "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
@@ -910,7 +910,7 @@
         "bestPractices": 100,
         "seo": 100
       },
-      "lighthouseVersion": "13.6.0",
+      "lighthouseVersion": "13.7.0",
       "audits": [
         {
           "id": "focusable-controls",
@@ -978,9 +978,9 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-software/",
       "score": 100,
-      "testedAt": "2026-12-07T22:37:08.798Z",
-      "performance": 91,
-      "layoutShift": 0.023,
+      "testedAt": "2026-12-07T22:58:01.960Z",
+      "performance": 99,
+      "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
@@ -1058,14 +1058,14 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-jobs/",
       "score": 100,
-      "testedAt": "2026-12-07T22:41:38.535Z",
-      "performance": 86,
+      "testedAt": "2026-12-07T22:58:26.575Z",
+      "performance": 84,
       "layoutShift": 0.015,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
         "score": 100,
-        "performance": 95,
+        "performance": 92,
         "layoutShift": 0.002,
         "bestPractices": 100,
         "seo": 100
@@ -1138,7 +1138,7 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-census/",
       "score": 100,
-      "testedAt": "2026-12-07T22:36:26.037Z",
+      "testedAt": "2026-12-07T22:59:00.684Z",
       "performance": 99,
       "layoutShift": 0,
       "bestPractices": 100,
