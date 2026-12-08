@@ -22,8 +22,16 @@ const fail = (message) => {
 };
 
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', mdash: "—", ndash: "–", rsquo: "’", hellip: "…", nbsp: " " };
-const words = (html) => html
-  .replace(/<[^>]*>/g, "")
+// Removes every match until none is left, so one cannot be rebuilt from the pieces around another.
+const without = (pattern, source) => {
+  let result = source;
+  for (let previous = ""; previous !== result;) {
+    previous = result;
+    result = result.replace(pattern, "");
+  }
+  return result;
+};
+const words = (html) => without(/<[^>]*>/g, html)
   .replace(/&([a-z]+);/g, (all, name) => ENTITIES[name] ?? fail(`index.html: ${all} is not an entity this script reads`))
   .replace(/\s+/g, " ")
   .trim();
@@ -38,7 +46,7 @@ const apps = catalog.filter((app) => !app.unlisted).map((app) => {
   return { k: "App", n: app.name, ...(id === app.name.toLowerCase() ? {} : { a: [id] }), s: app.status, d: clip(app.description), h: app.url };
 });
 
-const html = text("index.html").replace(/<!--[\s\S]*?-->/g, "");
+const html = without(/<!--[\s\S]*?-->/g, text("index.html"));
 const pages = [];
 for (const [, id, rest] of html.matchAll(/<section id="([^"]+)"[^>]*\bdata-tab-section=[^>]*>([\s\S]*?)<\/section>/g)) {
   // The first line counts only when it is right under the heading.
