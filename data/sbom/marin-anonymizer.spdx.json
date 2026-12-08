@@ -3,16 +3,31 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-anonymizer",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/f5a85ef0-1042-4597-b9fe-259163169023",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/bdfd1066-cc98-414e-a8cc-ec586f71cbab",
   "creationInfo": {
     "creators": [
       "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-07T23:15:27Z"
+    "created": "2026-12-08T00:43:20Z"
   },
   "packages": [
+    {
+      "name": "playwright",
+      "SPDXID": "SPDXRef-pypi-playwright-1.65.2-075eef",
+      "versionInfo": "1.65.2",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/playwright@1.65.2"
+        }
+      ]
+    },
     {
       "name": "openpyxl",
       "SPDXID": "SPDXRef-pypi-openpyxl-3.1.5-eb0b77",
@@ -26,21 +41,6 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:pypi/openpyxl@3.1.5"
-        }
-      ]
-    },
-    {
-      "name": "playwright",
-      "SPDXID": "SPDXRef-pypi-playwright-1.65.2-075eef",
-      "versionInfo": "1.65.2",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/playwright@1.65.2"
         }
       ]
     },
@@ -91,22 +91,22 @@
   "relationships": [
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
-      "relatedSpdxElement": "SPDXRef-pypi-openpyxl-3.1.5-eb0b77",
-      "relationshipType": "DEPENDS_ON"
-    },
-    {
-      "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
       "relatedSpdxElement": "SPDXRef-pypi-playwright-1.65.2-075eef",
       "relationshipType": "DEPENDS_ON"
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
+      "relatedSpdxElement": "SPDXRef-pypi-openpyxl-3.1.5-eb0b77",
       "relationshipType": "DEPENDS_ON"
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-github-marincountygov-marin-anonymizer-main-abb8cd",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
       "relationshipType": "DEPENDS_ON"
     },
     {

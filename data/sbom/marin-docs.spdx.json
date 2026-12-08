@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-docs",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/64cc067b-8f65-4432-81d1-3b054f5f7480",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/d594e906-49c0-4a3d-9d72-f9f6607d7956",
   "creationInfo": {
     "creators": [
       "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-07T23:15:22Z"
+    "created": "2026-12-08T00:43:16Z"
   },
   "packages": [
     {
@@ -80,12 +80,12 @@
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-docs-main-06d7c4",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
       "relationshipType": "DEPENDS_ON"
     },
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-docs-main-06d7c4",
-      "relatedSpdxElement": "SPDXRef-githubactions-actions-checkout-7..-c5c952",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
       "relationshipType": "DEPENDS_ON"
     },
     {
