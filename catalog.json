@@ -120,18 +120,18 @@
     }
   },
   {
-    "id": "marin-spec",
-    "name": "Marin Spec",
+    "id": "marin-chat",
+    "name": "Marin Chat",
     "type": "app",
-    "url": "https://marincountygov.github.io/marin-spec/",
-    "description": "Turn project research into a clear build plan using your own AI tool.",
+    "url": "https://marincountygov.github.io/marin-chat/",
+    "description": "Guided prompts for County work",
     "audience": "staff",
     "status": "alpha",
     "owner": "County of Marin",
     "featured": 11,
     "icon": {
       "viewBox": "0 0 24 24",
-      "markup": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>"
+      "markup": "<path d=\"M19.95 10.05a7 7 0 011.412 7.872 1 1 0 00-.058.787l.675 2.089a1 1 0 01-1.236 1.168l-2.155-.631a1 1 0 00-.745.06 7 7 0 01-7.793-1.445\"/><path d=\"M2.696 12.708a1 1 0 00-.058-.785 7 7 0 113.518 3.473 1 1 0 00-.744-.061l-2.155.63a1 1 0 01-1.236-1.167z\"/>"
     }
   },
   {

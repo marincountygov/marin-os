@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:15:38.616Z",
+  "generatedAt": "2026-12-08T00:38:33.965Z",
   "source": {
     "name": "GitHub",
     "apis": [
@@ -822,14 +822,14 @@
         "items": []
       }
     },
-    "marin-spec": {
-      "repository": "marincountygov/marin-spec",
-      "url": "https://github.com/marincountygov/marin-spec",
+    "marin-chat": {
+      "repository": "marincountygov/marin-chat",
+      "url": "https://github.com/marincountygov/marin-chat",
       "license": "MIT",
-      "pushedAt": "2026-12-07T22:04:28Z",
+      "pushedAt": "2026-12-08T00:33:50Z",
       "languages": {
         "status": "success",
-        "fetchedAt": "2026-12-07T23:15:30.484Z",
+        "fetchedAt": "2026-12-08T00:38:32.882Z",
         "percentages": {
           "Python": 68.3,
           "HTML": 27.5,
@@ -841,12 +841,12 @@
       },
       "dependencies": {
         "status": "success",
-        "total": 3,
-        "direct": 3,
+        "total": 4,
+        "direct": 4,
         "transitive": 0,
         "byEcosystem": {
           "pypi": 1,
-          "githubactions": 2
+          "githubactions": 3
         },
         "licenses": [
           "Apache-2.0"
@@ -854,10 +854,10 @@
         "sbom": {
           "format": "SPDX",
           "version": "2.3",
-          "generated": "2026-12-07T23:15:30Z",
+          "generated": "2026-12-08T00:38:33Z",
           "source": "GitHub dependency graph",
-          "packages": 4,
-          "path": "data/sbom/marin-spec.spdx.json"
+          "packages": 5,
+          "path": "data/sbom/marin-chat.spdx.json"
         }
       },
       "bundled": {
@@ -875,7 +875,7 @@
           }
         ]
       },
-      "declaredRepo": "marin-spec",
+      "declaredRepo": "marin-chat",
       "ai": {
         "status": "documented",
         "used": false

@@ -192,11 +192,11 @@
     ]
   },
   {
-    "@id": "https://marincountygov.github.io/marin-os/id/project/marin-spec",
+    "@id": "https://marincountygov.github.io/marin-os/id/project/marin-chat",
     "@type": "Project",
-    "name": "Marin Spec",
-    "description": "Turn project research into a build-ready specification with your own AI tool.",
-    "url": "https://marincountygov.github.io/marin-spec/",
+    "name": "Marin Chat",
+    "description": "Guided prompts for County work",
+    "url": "https://marincountygov.github.io/marin-chat/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
