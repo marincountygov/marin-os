@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "com.github.marincountygov/marin-docs",
-  "documentNamespace": "https://spdx.org/spdxdocs/protobom/d594e906-49c0-4a3d-9d72-f9f6607d7956",
+  "documentNamespace": "https://spdx.org/spdxdocs/protobom/5258ffe1-c53a-4379-afd3-9b52ce4a396d",
   "creationInfo": {
     "creators": [
-      "Tool: protobom-v0.0.0-20261204230027-c2187eacb625+dirty",
+      "Tool: protobom-v0.0.0-20261208202046-799f4eb90c12+dirty",
       "Tool: GitHub.com-Dependency-Graph",
       "Tool: dependabot"
     ],
-    "created": "2026-12-08T00:43:16Z"
+    "created": "2026-12-08T23:01:16Z"
   },
   "packages": [
     {
@@ -57,6 +57,20 @@
       ]
     },
     {
+      "name": "actions/setup-python",
+      "SPDXID": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
+      "versionInfo": "7.*.*",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:githubactions/actions/setup-python@7.%2A.%2A"
+        }
+      ]
+    },
+    {
       "name": "com.github.marincountygov/marin-docs",
       "SPDXID": "SPDXRef-github-marincountygov-marin-docs-main-06d7c4",
       "versionInfo": "main",
@@ -86,6 +100,11 @@
     {
       "spdxElementId": "SPDXRef-github-marincountygov-marin-docs-main-06d7c4",
       "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-node-7..-123477",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-github-marincountygov-marin-docs-main-06d7c4",
+      "relatedSpdxElement": "SPDXRef-githubactions-actions-setup-python-7..-900e64",
       "relationshipType": "DEPENDS_ON"
     },
     {
