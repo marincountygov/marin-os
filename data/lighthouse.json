@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T19:03:29.392Z",
+  "generatedAt": "2026-12-08T19:04:48.395Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -258,14 +258,14 @@
       "status": "success",
       "url": "https://marincountygov.github.io/marin-mentions/",
       "score": 100,
-      "testedAt": "2026-12-08T19:03:01.402Z",
-      "performance": 91,
+      "testedAt": "2026-12-08T19:04:16.214Z",
+      "performance": 95,
       "layoutShift": 0,
       "bestPractices": 100,
       "seo": 100,
       "desktop": {
         "score": 100,
-        "performance": 97,
+        "performance": 75,
         "layoutShift": 0.026,
         "bestPractices": 100,
         "seo": 100
