@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check or regenerate the starter's static CSP/referrer meta tags.
+"""Check or regenerate the static CSP/referrer meta tags on every page.
 
 No dependencies or network access. This validates the supported emission format,
 not the complete MarinOS schema or every browser's CSP source-expression grammar.
@@ -150,17 +150,40 @@ def render_html(text: str, config: dict) -> str:
     return result
 
 
+SKIPPED_FOLDERS = {"vendor", "tests", "node_modules", "build", ".git"}
+
+
+def pages(root: Path) -> list[Path]:
+    """Every published page, generated or hand-written."""
+    return sorted(p for p in root.rglob("*.html") if not SKIPPED_FOLDERS & set(p.relative_to(root).parts[:-1]))
+
+
+def add_block(text: str) -> str:
+    """Put an empty block right after the charset declaration on a page that has none yet."""
+    if BEGIN in text or END in text:
+        return text
+    match = re.search(r'<meta charset="utf-8"\s*/?>', text, re.IGNORECASE)
+    require(match is not None, 'No <meta charset="utf-8"> to put the security block after')
+    return f"{text[:match.end()]}\n{BEGIN}\n{END}{text[match.end():]}"
+
+
 def sync(root: Path, *, write: bool = False) -> bool:
     config = json.loads((root / "security.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-    target = root / "index.html"
-    original = target.read_text(encoding="utf-8")
-    rendered = render_html(original, config)
-    changed = rendered != original
-    if not write:
-        require(not changed, "Security meta tags are stale. Run python3 scripts/sync-security-meta.py --write")
-    elif changed:
-        target.write_text(rendered, encoding="utf-8")
-    return changed
+    stale = []
+    for target in pages(root):
+        original = target.read_text(encoding="utf-8")
+        try:
+            rendered = render_html(add_block(original) if write else original, config)
+        except ValueError as error:
+            raise ValueError(f"{target.relative_to(root)}: {error}") from error
+        if rendered != original:
+            stale.append(target)
+            if write:
+                target.write_text(rendered, encoding="utf-8")
+    if stale and not write:
+        raise ValueError(f"Security meta tags are stale on {len(stale)} page(s), such as "
+                         f"{stale[0].relative_to(root)}. Run python3 scripts/sync-security-meta.py --write")
+    return bool(stale)
 
 
 def main() -> None:

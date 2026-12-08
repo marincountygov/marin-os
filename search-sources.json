@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1.0.0",
+  "app": "MarinOS",
+  "lists": [{ "src": "search-index.json" }, { "src": "data/search-index.json", "app": "Marin Pulse" }],
+  "catalog": "catalog.json"
+}

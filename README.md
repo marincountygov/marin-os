@@ -22,7 +22,13 @@ The HTML directory remains fully usable without JavaScript. When adding or chang
 
 ## Search
 
-The home page has a search box (`#home-search`, written in `index.html`, run by `assets/app.js`). It is hidden until JavaScript runs, so the directory still works without it. It looks through the apps (`catalog.json`), the tabs of the page and the meaning of Alpha, Beta and Live (read from the page itself), and the projects (`projects.json` and `external-projects.json`). A project that is an app's own project is listed once, as the app. Every word typed must start a word of a name, another name or a description; results are grouped by kind, with a line above them (`3 results / matching “budget”`). It also looks through the County's organizations, programs, places, services and the people who hold a post: one list, `data/search-index.json`, that `marin-data` builds (`build_search_index.py`) and copies here with the daily data sync. Each of those opens its page in Marin Pulse (the list names the address). `scripts/check-search-index.js` checks the list. An app may also name a list of its own content with `searchIndex` in its `catalog.json` entry (a whole address; the same shape as `data/search-index.json`, each entry opened on the app's own pages). Marin Docs does: its procedures, guide pages and Personnel Management Regulations (with each numbered section) show up as SOP, Guide and PMR results. When that list names text files for its sets (`sets`), the box reads them after a person starts to type and shows, under each result, a line of the text with the matched words marked; pressing a result stores the words in `sessionStorage` (`marin-search-hit`) so Marin Docs can mark them on the page it opens. See "Search results that show where the words are" in `marin-ui/docs/components.md`.
+The App Shell draws the search on the home page and on the results page (`search.html`) with `<marin-search>`; MarinOS has no search code of its own. See "Search" in `marin-ui/docs/components.md`. `search-sources.json` names what it searches:
+
+- `search-index.json`: MarinOS's apps, pages and projects. `node scripts/build-search-index.js` writes it from `catalog.json`, `index.html`, `projects.json` and `external-projects.json`; `check.sh` fails if it is out of date. An unlisted app stays out, and an app's own project is listed once, as the app.
+- `data/search-index.json`: the County's organizations, programs, places and other records, which open in Marin Pulse. `marin-data` builds it and the data sync copies it here. `scripts/check-search-index.js` checks it.
+- Each listed app's own list, when its `catalog.json` entry names one with `searchIndex` (a whole address). Marin Docs and Marin Census have one.
+
+Results sit under the name of the app they open. `tests/browser_search.py` tests the search.
 
 ## Adding an app to MarinOS
 
@@ -31,7 +37,8 @@ This is the entire process — everything else updates itself:
 1. Add an entry to `catalog.json`: id, name, type, url, description, audience, status, owner, and `icon` (`{viewBox, markup}` — reuse the app's header/favicon icon, so the directory and banner show the same identity).
 2. Add the matching directory card to the All apps page in `index.html` (same url/name/description as the `catalog.json` entry — `check-catalog-sync.js` enforces this), in the order the checker expects. If the entry has a `featured` number, add the same card to the Apps section too. Cards carry the status badge only.
 3. Add the app's project record to `projects.json` (same name/url; `phase` matches its status).
-4. Run `node scripts/check-catalog-sync.js` and `node scripts/check-projects.js` locally, commit the files together, push.
+4. Run `node scripts/build-search-index.js` so search finds the app.
+5. Run `node scripts/check-catalog-sync.js` and `node scripts/check-projects.js` locally, commit the files together, push.
 
 That's it — do not go and edit every other MarinOS app's `index.html`. Every consumer's MarinOS banner menu (the "MarinOS" dropdown, not the directory page itself) reads `catalog.json` at runtime through App Shell and picks up the new entry automatically. App Shell 1.5.0 can render a cached catalog first and also refreshes it on page load. No other repo needs a commit for a new app to appear in every other app's banner. (The directory page itself, `index.html`, is intentionally static and does need step 2 above — see "Directory entries.")
 

@@ -13,7 +13,8 @@ MarinOS consumes a pinned, locally vendored Marin App Shell. The shell owns the 
 3. Keep the directory as the first `data-tab-section` group. Leave the platform-specific About, Projects, Security, Status, and Accessibility content in the app. `marin-app-info` generates only Updates to avoid duplicate IDs or replacing the platform inventories.
 4. The header holds only the app's own tabs. MarinOS has none, so there is no `standard-links` attribute and no Menu button. About, Updates, Security, Accessibility and Tech are in the footer.
 5. Preserve the footer's `hide-platform-link` attribute and `template[data-footer-links]` containing Projects then Status. The shell supplies About, Security, Accessibility, Tech, Updates; the app name is plain text.
-6. Only the header title text links to `./`; do not wrap the icon, subtitle, or status badge in the home link. Use the supplied layout-grid SVG for header/favicon identity.
+6. After changing `catalog.json`, `projects.json`, `external-projects.json` or a section's heading or first line in `index.html`, run `node scripts/build-search-index.js`. Search is the shell's `<marin-search>`; write no search code here. `search.html` keeps the home page's banner, header and footer.
+7. Only the header title text links to `./`; do not wrap the icon, subtitle, or status badge in the home link. Use the supplied layout-grid SVG for header/favicon identity.
 
 ## Before finishing
 
