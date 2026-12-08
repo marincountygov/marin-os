@@ -5,7 +5,7 @@
 The App Shell tests <marin-search> itself. This checks what is MarinOS's own: the box covers the home cards, Enter opens the
 results page, results sit under the app they open with the best match first, every listed app and page is found and an unlisted app
 is not, a shared link brings the search back, a list that fails to load says so, and nothing scrolls sideways at 320 px or logs an
-error. The lists of Marin Docs and Marin Census, which live on their own sites, are small stand-ins.
+error. The lists of the other apps, which live on their own sites, are small stand-ins.
 
 Needs Playwright for Python and Chromium:  python3 -m pip install playwright && python3 -m playwright install chromium
 Run:  python3 tests/browser_search.py
@@ -34,6 +34,12 @@ LISTS = {
     "marin-census/search-index.json": {"base": f"{SITE}marin-census/", "entries": [
         {"k": "Place", "n": "Novato", "w": "City or town", "h": "?place=novato"},
         {"k": "Measure", "n": "Median household income", "d": "Income and poverty", "h": "#data"}]},
+    "marin-learn/search-index.json": {"base": f"{SITE}marin-learn/", "entries": [
+        {"k": "Course", "n": "Schema 101", "d": "Learn how shared data rules help County systems work together.", "h": "?set=county-leaders-guide-to-schemas"}]},
+    "marin-software/search-index.json": {"base": f"{SITE}marin-software/", "entries": [
+        {"k": "Software system", "n": "ArcGIS Enterprise", "w": "Software system, Esri", "d": "Distribution of geographic data", "h": "?q=ArcGIS%20Enterprise"}]},
+    "marin-jobs/search-index.json": {"base": f"{SITE}marin-jobs/", "entries": [
+        {"k": "Job class", "n": "ACCOUNTANT II", "c": "0370", "h": "?q=ACCOUNTANT%20II"}]},
 }
 # Errors this test causes, and the shell's Tech details, which on a local address are read from port 8935 (the page's policy refuses it).
 EXPECTED = ("ERR_", "Failed to load resource", "[Marin App Shell] Search:", "http://localhost:8935/", "at loadTech ")
@@ -135,6 +141,13 @@ def run(page, base):
     results(page, base, "grievance form")
     require(headings(page)[0] == "Marin Docs" and hrefs(page)[0] == f"{SITE}marin-docs/pmrs/pmr-24.html#24-3", f"A section of a regulation: {hrefs(page)}")
     require(page.locator("marin-search li").first.locator("mark.search-hit").count() >= 2, "The line of text has the words marked")
+
+    # Courses, software systems and job classes open in their own apps.
+    for query, name, address in (("schema 101", "Marin Learn", "marin-learn/?set=county-leaders-guide-to-schemas"),
+                                 ("esri", "Marin Software", "marin-software/?q=ArcGIS%20Enterprise"),
+                                 ("0370", "Marin Jobs", "marin-jobs/?q=ACCOUNTANT%20II")):
+        results(page, base, query)
+        require(headings(page)[0] == name and hrefs(page)[0] == SITE + address, f"{query} opens {name}: {hrefs(page)[:3]}")
 
     # Every listed app, page and project is found by its name; an unlisted app is not. Pages of MarinOS exist.
     page.goto(f"{base}search.html")

@@ -26,7 +26,7 @@ The App Shell draws the search on the home page and on the results page (`search
 
 - `search-index.json`: MarinOS's apps, pages and projects. `node scripts/build-search-index.js` writes it from `catalog.json`, `index.html`, `projects.json` and `external-projects.json`; `check.sh` fails if it is out of date. An unlisted app stays out, and an app's own project is listed once, as the app.
 - `data/search-index.json`: the County's organizations, programs, places and other records, which open in Marin Pulse. `marin-data` builds it and the data sync copies it here. `scripts/check-search-index.js` checks it.
-- Each listed app's own list, when its `catalog.json` entry names one with `searchIndex` (a whole address). Marin Docs and Marin Census have one.
+- Each listed app's own list, when its `catalog.json` entry names one with `searchIndex` (a whole address). Marin Docs, Marin Census, Marin Learn, Marin Software and Marin Jobs have one.
 
 Results sit under the name of the app they open. `tests/browser_search.py` tests the search.
 
