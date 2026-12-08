@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T00:38:55.343Z",
+  "generatedAt": "2026-12-08T00:44:52.991Z",
   "source": {
     "name": "Google Lighthouse",
     "service": "PageSpeed Insights API",
@@ -735,11 +735,84 @@
       ]
     },
     "marin-chat": {
-      "status": "error",
+      "status": "success",
       "url": "https://marincountygov.github.io/marin-chat/",
-      "attemptedAt": "2026-12-08T00:38:34.007Z",
-      "firstFailedAt": "2026-12-08T00:38:34.007Z",
-      "error": "PageSpeed API returned 429: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'."
+      "score": 100,
+      "testedAt": "2026-12-08T00:44:35.092Z",
+      "performance": 100,
+      "layoutShift": 0,
+      "bestPractices": 100,
+      "seo": 100,
+      "desktop": {
+        "score": 100,
+        "performance": 100,
+        "layoutShift": 0,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "lighthouseVersion": "13.7.0",
+      "audits": [
+        {
+          "id": "focusable-controls",
+          "title": "Interactive controls are keyboard focusable",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "interactive-element-affordance",
+          "title": "Interactive elements indicate their purpose and state",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "logical-tab-order",
+          "title": "The page has a logical tab order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "visual-order-follows-dom",
+          "title": "Visual order on the page follows DOM order",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "focus-traps",
+          "title": "User focus is not accidentally trapped in a region",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "managed-focus",
+          "title": "The user's focus is directed to new content added to the page",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "use-landmarks",
+          "title": "HTML5 landmark elements are used to improve navigation",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "offscreen-content-hidden",
+          "title": "Offscreen content is hidden from assistive technology",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-labels",
+          "title": "Custom controls have associated labels",
+          "score": null,
+          "status": "manual"
+        },
+        {
+          "id": "custom-controls-roles",
+          "title": "Custom controls have ARIA roles",
+          "score": null,
+          "status": "manual"
+        }
+      ]
     },
     "marin-budget": {
       "status": "success",
