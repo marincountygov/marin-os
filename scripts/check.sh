@@ -22,6 +22,8 @@ python3 vendor/marinos/audit-footer.py . --fail
 python3 vendor/marinos/audit-header.py . --fail
 python3 vendor/marinos/audit-links.py . --fail
 python3 vendor/marinos/audit-actions.py . --fail
+# Search comes from <marin-search> (App Shell 2.26.0); this lists search code of the app's own and must list nothing.
+python3 vendor/marinos/audit-search.py . --fail
 # Card styles come from Marin UI (1.42.0); this lists copies and redrawn card surfaces and must list nothing.
 python3 vendor/marinos/audit-cards.py . --fail
 # Heading levels, form field names and the main landmark (App Shell 2.11.0); it must list no problems.
@@ -35,6 +37,7 @@ else
   printf 'SKIP: marin-data is not next to this repo; its copies were not checked.\n' >&2
 fi
 node scripts/check-projects.js
+node scripts/build-search-index.js --check
 node scripts/check-search-index.js
 node scripts/check-lighthouse.js
 node scripts/test-lighthouse.js
@@ -44,6 +47,7 @@ node scripts/check-security.js
 node scripts/check-app-shell.js
 if [[ "$BROWSER" == 1 ]]; then
   python3 tests/browser_app_shell.py
+  python3 tests/browser_search.py
 else
   printf 'SKIP: Browser checks not requested; run with --browser.\n'
 fi

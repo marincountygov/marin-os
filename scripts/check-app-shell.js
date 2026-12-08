@@ -151,6 +151,16 @@ function main() {
     requireCondition(item && !/^(?:https?:|\/\/)/i.test(item), `External static resource: ${item}`);
     requireCondition(fs.existsSync(path.join(root, item)), `Missing local asset ${item}`);
   }
+  // The results page has the home page's banner, header and footer, with links that open the home page.
+  const page = read("search.html");
+  const same = (name, change) => {
+    const pattern = new RegExp(`<${name}\\b[^>]*>[\\s\\S]*?<\\/${name}\\s*>`);
+    const squeeze = (text) => text.replace(/\s+/g, " ");
+    requireCondition(squeeze(change(source.match(pattern)[0])) === squeeze((page.match(pattern) || [""])[0]), `search.html: <${name}> must match the home page's`);
+  };
+  same("marin-os-banner", (markup) => markup);
+  same("marin-app-header", (markup) => markup.replace("app-description=", 'title-heading="false" app-description='));
+  same("marin-app-footer", (markup) => markup.replace('app-name="MarinOS"', 'app-name="MarinOS" app-url="./"').replaceAll('href="#', 'href="./#'));
   console.log(`App Shell ${version}: integration, managed assets, header/footer, identity, status, and local resources pass.`);
 }
 try { main(); } catch (error) { console.error(`App Shell check failed: ${error.message}`); process.exitCode = 1; }

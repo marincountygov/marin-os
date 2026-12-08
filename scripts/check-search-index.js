@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks data/search-index.json, the list marin-data builds for the search box on the home page: it has a base address,
+// Checks data/search-index.json, the list marin-data builds for search: it has a base address,
 // it lists its kinds with their group headings, every entry has one of those kinds, a name and a place to open, and no entry
 // opens nothing. (marin-data checks the list is current.)
 const fs = require("fs");
