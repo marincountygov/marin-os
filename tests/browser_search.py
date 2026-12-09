@@ -68,8 +68,8 @@ def wait_until(page, expression, timeout=10000):
 
 def searched(page, query):
     """Wait for the count line of this search, and give the count."""
-    wait_until(page, f"(document.querySelector('marin-search .results-line')?.textContent || '').endsWith({json.dumps(f'matching “{query}”')})")
-    return int(page.inner_text("marin-search .results-line__count").split()[0].replace(",", ""))
+    wait_until(page, f"(document.querySelector('marin-search marin-results')?.lineText?.() || '').endsWith({json.dumps(f'“{query}”')})")
+    return int(page.evaluate("document.querySelector('marin-search marin-results').lineText()").split()[0].replace(",", ""))
 
 
 def hrefs(page):
@@ -176,7 +176,7 @@ def run(page, base):
     require("Some results could not load." in page.inner_text(".app-search__results"), "A list that fails is said")
     page.route("**/search-sources.json", lambda r: r.fulfill(status=500, body=""))
     page.goto(f"{base}search.html?q=novato")
-    wait_until(page, "document.querySelector('marin-search .mm-results-summary').innerText.trim() === 'Search could not load.'")
+    wait_until(page, "document.querySelector('marin-search marin-results .results-line')?.innerText.trim() === 'Search could not load.'")
     page.unroute("**/data/search-index.json")
     page.unroute("**/search-sources.json")
     page.get_by_role("button", name="Try again").click()
