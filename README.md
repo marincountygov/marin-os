@@ -55,13 +55,14 @@ The platform-home footer is configured as:
 ```html
 <marin-app-footer app-name="MarinOS" hide-platform-link>
   <template data-footer-links>
-    <a href="#projects">Projects</a>
     <a href="#status">Status</a>
+    <a href="#projects">Projects</a>
+    <a href="#quality">Quality</a>
   </template>
 </marin-app-footer>
 ```
 
-The footer renders the plain-text MarinOS name, then **Projects, Status, About, Security, Accessibility, Tech, Updates**. App Shell appends the five required links; the template only supplies Projects and Status. There is no separate bottom link back to MarinOS.
+The footer renders the plain-text MarinOS name, then **About, Status, Projects, Quality, Security, Accessibility, Tech, Updates**. App Shell puts About first and the other standard links after the template's Status, Projects and Quality. There is no link back to MarinOS below them, because this is MarinOS; every other app has one.
 
 ### Install or update shared assets
 
