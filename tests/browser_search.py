@@ -118,7 +118,7 @@ def run(page, base):
     require(page.locator("h1").all_inner_texts() == ["Search"], f"One h1: {page.locator('h1').all_inner_texts()}")
     require(page.get_attribute(".app-title__link", "href") == "./", "The app name links to the home page")
     require(page.eval_on_selector_all(".app-footer__nav a[href*='#']", "els => els.map(e => e.getAttribute('href'))")
-            == [f"./#{name}" for name in ("projects", "status", "quality", "about", "security", "accessibility", "tech", "updates")], "Footer links open the home page")
+            == [f"./#{name}" for name in ("about", "status", "projects", "quality", "security", "accessibility", "tech", "updates")], "Footer links open the home page")
     more = page.locator(".app-search__group button")
     while more.count():
         more.first.click()

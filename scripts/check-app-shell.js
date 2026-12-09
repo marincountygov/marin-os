@@ -112,14 +112,14 @@ function main() {
   const info = host("marin-app-info");
   requireCondition(info.attrs.sections === "updates" && info.attrs.repo === "marin-os", "Only Updates is generated: preserve the platform's About/Security/Accessibility inventories");
   const footer = host("marin-app-footer");
-  requireCondition(footer.attrs["app-name"] === "MarinOS" && Object.hasOwn(footer.attrs, "hide-platform-link"), "MarinOS footer must hide the bottom platform link");
-  requireCondition(!Object.hasOwn(footer.attrs, "links"), "Keep the four required standard footer links in their default order");
+  requireCondition(footer.attrs["app-name"] === "MarinOS" && Object.hasOwn(footer.attrs, "hide-platform-link"), "MarinOS footer must leave out the link back to MarinOS");
+  requireCondition(!Object.hasOwn(footer.attrs, "links"), "Keep the standard footer links in their default order");
   const templates = [...footer.markup.matchAll(/<template\b[^>]*data-footer-links[^>]*>([\s\S]*?)<\/template>/g)];
   requireCondition(templates.length === 1, "Expected one footer links template");
   const anchors = [...templates[0][1].matchAll(/<a\b([^>]*)>([^<]+)<\/a>/g)];
-  requireCondition(anchors.length === 3, "Expected only Projects, Status and Quality in the footer template");
-  for (const [index, name] of ["Projects", "Status", "Quality"].entries()) {
-    requireCondition(attributes(`<a ${anchors[index][1]}>`).href === `#${name.toLowerCase()}` && anchors[index][2].trim() === name, "Footer additions must be Projects, then Status, then Quality");
+  requireCondition(anchors.length === 3, "Expected only Status, Projects and Quality in the footer template");
+  for (const [index, name] of ["Status", "Projects", "Quality"].entries()) {
+    requireCondition(attributes(`<a ${anchors[index][1]}>`).href === `#${name.toLowerCase()}` && anchors[index][2].trim() === name, "Footer additions must be Status, then Projects, then Quality");
   }
   requireCondition(!source.includes("marin-app-feedback"), "The footer draws the feedback link: remove the retired <marin-app-feedback> tag"); // audit-footer: allow
   requireCondition(!/<(?:header|footer)\b/.test(source), "Do not copy rendered header/footer markup into the app");

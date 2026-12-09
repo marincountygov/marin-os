@@ -33,7 +33,7 @@ project_block = re.search(r"^project:([^\0]*?)(?=^\S|\Z)", (ROOT / "marin.yml").
 PROJECT_STATUS = re.search(r"^  status:\s*(alpha|beta|live)\s*$", project_block, re.M)[1]
 STATUS_LABEL = {"alpha": "Alpha", "beta": "Beta", "live": "Live"}[PROJECT_STATUS]
 ROUTES = ["projects", "status", "quality", "about", "security", "accessibility", "updates"]
-LABELS = ["Projects", "Status", "Quality", "About", "Security", "Accessibility", "Tech", "Updates"]
+LABELS = ["About", "Status", "Projects", "Quality", "Security", "Accessibility", "Tech", "Updates"]
 COMMITS = [{
     "html_url": "https://github.com/marincountygov/marin-os/commit/test-fixture",
     "commit": {"message": "fix: fixture update\n\n- Test-only release note.",
@@ -137,7 +137,7 @@ def check_structure(page: Page, width: int, scheme: str) -> None:
     require(not page.locator("#menu-toggle").is_visible() and not page.locator("#app-nav").is_visible(), "MarinOS has no tabs, so no Menu button")
     require(page.locator("#app-nav a[href='#security']").count() == 0, "Security must not be in header")
     require(page.locator(".app-footer__nav a").all_text_contents() == LABELS, "Footer order is incorrect")
-    require(page.locator(".app-footer__platform").count() == 0, "Bottom MarinOS link must be omitted")
+    require(page.locator(".app-footer__platform").count() == 0, "The link back to MarinOS must be left out on MarinOS")
     require(page.locator(".app-footer__app-name").inner_text() == "MarinOS", "Footer label changed")
     require(not page.locator(".app-footer__app-name").evaluate("el=>!!el.closest('a')"), "Footer app name must be plain text")
     require(page.locator(".app-title__link").get_attribute("href") == "./", "Title home link missing")

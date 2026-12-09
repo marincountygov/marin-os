@@ -10,7 +10,7 @@ The earlier specification assumed a generic Accessibility page. The latest suppl
 
 The shell supplies the banner, title/status header, shared navigation and routing, Updates, footer, Feedback, table sorting, and score-gauge helper. The app retains its directory, About, Projects, Security, Status, Accessibility inventory, all data files, and scanner workflows. The old self-status IIFE is removed; the header reads `project.status` from `marin.yml`, and the banner's explicit label is validated against it.
 
-The new footer uses `hide-platform-link` and a `data-footer-links` template with Projects and Status. The required About/Security/Accessibility/Updates set is added by the shell, never replaced.
+The new footer uses `hide-platform-link` and a `data-footer-links` template with Status, Projects and Quality. The shell puts About before them and Security, Accessibility, Tech and Updates after them, never replaced.
 
 Narrow-screen testing exposed overflow in the Security inventory; the Security and Status tables now use the existing `app-table-wrap` component with named, keyboard-focusable scrolling regions. Table contents and data sources are unchanged.
 
