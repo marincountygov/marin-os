@@ -118,7 +118,7 @@ def check_fonts(page: Page) -> None:
         session.send("DOM.enable")
         session.send("CSS.enable")
         document = session.send("DOM.getDocument")["root"]["nodeId"]
-        for selector, family in [(".app-title__link", "Jost"), (".directory-card p", "OpenSans")]:
+        for selector, family in [(".app-title__link", "Jost"), (".app-card__text", "OpenSans")]:
             node = session.send("DOM.querySelector", {"nodeId": document, "selector": selector})["nodeId"]
             fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
             require(any(f["isCustomFont"] and f["glyphCount"] > 0 and family.lower() in f["familyName"].replace(" ", "").lower() for f in fonts), f"Required font did not actually render: {selector}: {fonts}")
@@ -128,11 +128,11 @@ def check_fonts(page: Page) -> None:
 
 def check_structure(page: Page, width: int, scheme: str) -> None:
     visible_route(page, "directory")
-    require(page.locator("#home-apps .directory-card").count() == len(FEATURED), "The Apps section must show only the featured apps")
-    require(page.locator("#home-apps .directory-card h3 a").all_text_contents() == [c["name"] for c in FEATURED], "Featured apps are out of order")
+    require(page.locator("#home-apps [data-card]").count() == len(FEATURED), "The Apps section must show only the featured apps")
+    require(page.locator("#home-apps [data-card] h3 a").all_text_contents() == [c["name"] for c in FEATURED], "Featured apps are out of order")
     require(page.locator("#home-apps h2").inner_text() == "Apps" and page.locator("#home-apps a[href='#apps']").inner_text() == "All apps", "The Apps section needs its heading and the All apps link")
     require(page.locator(".app-badge").count() == 0, "Cards show the status only, with no Featured badge")
-    require(all(c["name"] != "Marin Reach" for c in LISTED) and page.locator(".directory-card", has_text="Marin Reach").count() == 0, "An unlisted app has no card")
+    require(all(c["name"] != "Marin Reach" for c in LISTED) and page.locator("[data-card]", has_text="Marin Reach").count() == 0, "An unlisted app has no card")
     require(page.locator("#app-nav a").count() == 0, "The header holds only the app's own tabs: no About or Updates")
     require(not page.locator("#menu-toggle").is_visible() and not page.locator("#app-nav").is_visible(), "MarinOS has no tabs, so no Menu button")
     require(page.locator("#app-nav a[href='#security']").count() == 0, "Security must not be in header")
@@ -400,7 +400,7 @@ class Runner:
             page, errors = self.page(context)
             page.locator("#home-apps a[href='#apps']").click()
             visible_route(page, "apps")
-            require(page.locator("#apps .directory-card").count() == len(LISTED), "All apps must list every listed app")
+            require(page.locator("#apps [data-card]").count() == len(LISTED), "All apps must list every listed app")
             page.locator(".app-title__link").click()
             visible_route(page, "directory")
             require(not errors, str(errors))
@@ -419,9 +419,9 @@ class Runner:
                 page.set_content(text, wait_until="domcontentloaded")
             else:
                 page.goto(self.base, wait_until="networkidle")
-            require(page.locator("#apps .directory-card:visible").count() == len(LISTED), "All apps fails without JavaScript")
-            require(page.locator("#home-apps .directory-card:visible").count() == len(FEATURED), "Featured apps fail without JavaScript")
-            require(page.locator(".directory-card h3 a").count() == len(LISTED) + len(FEATURED), "No-JavaScript card links missing")
+            require(page.locator("#apps [data-card]:visible").count() == len(LISTED), "All apps fails without JavaScript")
+            require(page.locator("#home-apps [data-card]:visible").count() == len(FEATURED), "Featured apps fail without JavaScript")
+            require(page.locator("[data-card] h3 a").count() == len(LISTED) + len(FEATURED), "No-JavaScript card links missing")
             require(page.locator("noscript h1").is_visible(), "No-JavaScript title missing")
             require(page.locator("marin-search input").count() == 0, "There is no search box without JavaScript")
             total += 1
