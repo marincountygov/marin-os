@@ -9,7 +9,7 @@ project:
   status: beta
 
 platform:
-  shell: 2.26.1
+  shell: 3.3.0
   template: manual
 
 deployment:
