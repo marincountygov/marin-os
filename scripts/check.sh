@@ -22,6 +22,7 @@ python3 vendor/marinos/audit-footer.py . --fail
 python3 vendor/marinos/audit-header.py . --fail
 python3 vendor/marinos/audit-links.py . --fail
 python3 vendor/marinos/audit-actions.py . --fail
+python3 vendor/marinos/audit-descriptions.py . --fail
 # Search comes from <marin-search> (App Shell 2.26.0); this lists search code of the app's own and must list nothing.
 python3 vendor/marinos/audit-search.py . --fail
 # Card styles come from Marin UI (1.42.0); this lists copies and redrawn card surfaces and must list nothing.

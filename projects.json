@@ -3,7 +3,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-magic",
     "@type": "Project",
     "name": "Marin Magic",
-    "description": "Convert spreadsheet data into CMS-ready structured rich text.",
+    "description": "Turn spreadsheet data into web page text",
     "url": "https://marincountygov.github.io/marin-magic/",
     "status": "completed",
     "phase": {
@@ -30,7 +30,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-docs",
     "@type": "Project",
     "name": "Marin Docs",
-    "description": "Browse County operational information, including the personnel regulations and the Engage Marin Playbook.",
+    "description": "Read personnel regulations and the Engage Marin Playbook",
     "url": "https://marincountygov.github.io/marin-docs/",
     "status": "active",
     "phase": {
@@ -57,7 +57,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-mentions",
     "@type": "Project",
     "name": "Marin Mentions",
-    "description": "A live media-monitoring console tracking Bay Area news, video, and social mentions of configured keywords and phrases.",
+    "description": "Watch news and social posts about Marin County",
     "url": "https://marincountygov.github.io/marin-mentions/",
     "status": "completed",
     "phase": {
@@ -92,7 +92,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-learn",
     "@type": "Project",
     "name": "Marin Learn",
-    "description": "Build skills for better County services with short notes, decks, and quizzes.",
+    "description": "Learn skills for better County services",
     "url": "https://marincountygov.github.io/marin-learn/",
     "status": "active",
     "phase": {
@@ -112,7 +112,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-meeting-meter",
     "@type": "Project",
     "name": "Meeting Meter",
-    "description": "Estimate costs for County meetings.",
+    "description": "Estimate what County meetings cost",
     "url": "https://marincountygov.github.io/marin-meeting-meter/",
     "status": "active",
     "phase": {
@@ -132,7 +132,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-anonymizer",
     "@type": "Project",
     "name": "Marin Anonymizer",
-    "description": "Anonymize CSV, JSON, and Excel files locally in your browser.",
+    "description": "Hide personal data in CSV, JSON and Excel files",
     "url": "https://marincountygov.github.io/marin-anonymizer/",
     "status": "completed",
     "phase": {
@@ -153,7 +153,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-zipper",
     "@type": "Project",
     "name": "Marin Zipper",
-    "description": "Compress and encrypt files locally in your browser.",
+    "description": "Zip and password-protect files in your browser",
     "url": "https://marincountygov.github.io/marin-zipper/",
     "status": "completed",
     "phase": {
@@ -174,7 +174,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-csv",
     "@type": "Project",
     "name": "Marin CSV",
-    "description": "View and edit CSV files locally in your browser.",
+    "description": "Open and edit CSV files in your browser",
     "url": "https://marincountygov.github.io/marin-csv/",
     "status": "active",
     "phase": {
@@ -195,7 +195,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-chat",
     "@type": "Project",
     "name": "Marin Chat",
-    "description": "Guided prompts for County work",
+    "description": "Use guided prompts for County work",
     "url": "https://marincountygov.github.io/marin-chat/",
     "status": "active",
     "phase": {
@@ -235,7 +235,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-census",
     "@type": "Project",
     "name": "Marin Census",
-    "description": "Public statistics about Marin's people and communities.",
+    "description": "Explore statistics about Marin's people and communities",
     "url": "https://marincountygov.github.io/marin-census/",
     "status": "active",
     "phase": {
@@ -255,7 +255,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-pulse",
     "@type": "Project",
     "name": "Marin Pulse",
-    "description": "County of Marin departments, service areas, programs and places.",
+    "description": "Browse County departments, programs, places and people",
     "url": "https://marincountygov.github.io/marin-pulse/",
     "status": "active",
     "phase": {
@@ -282,7 +282,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-software",
     "@type": "Project",
     "name": "Marin Software",
-    "description": "Search the County of Marin's SB272 catalog of enterprise software systems.",
+    "description": "Search the County's list of software systems",
     "url": "https://marincountygov.github.io/marin-software/",
     "status": "active",
     "phase": {
@@ -309,7 +309,7 @@
     "@id": "https://marincountygov.github.io/marin-os/id/project/marin-jobs",
     "@type": "Project",
     "name": "Marin Jobs",
-    "description": "Search and compare County of Marin job classifications and published pay rates.",
+    "description": "Search County job classes and pay rates",
     "url": "https://marincountygov.github.io/marin-jobs/",
     "status": "active",
     "phase": {

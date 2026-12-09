@@ -48,7 +48,24 @@ function readCatalog() {
   return entries;
 }
 
-readCatalog();
+// An app description follows "Descriptions" in marin-digital-standards (content-design/interface-writing.md): a verb
+// first, at most 60 characters, no period. It is written once, in the app's own marin.yml. When that repo is checked out
+// next to this one and has one, the catalog must use the same words (node scripts/sync-descriptions.js copies them).
+const { descriptionFromManifest } = require("./sync-descriptions.js");
+
+function checkDescriptions(entries) {
+  const problems = [];
+  for (const entry of entries) {
+    const own = descriptionFromManifest(entry.id);
+    if (own && own !== entry.description) problems.push(`${entry.id}: the description is not the one in ../${entry.id}/marin.yml; run node scripts/sync-descriptions.js`);
+  }
+  if (problems.length) {
+    console.error(problems.join("\n"));
+    process.exit(1);
+  }
+}
+
+checkDescriptions(readCatalog());
 try {
   execFileSync(process.execPath, [path.join(__dirname, "build-cards.js"), "--check"], { stdio: "inherit" });
 } catch {

@@ -2,6 +2,7 @@ schema: 1
 
 project:
   name: MarinOS
+  description: Find apps and guides from County teams
   repo: marin-os
   type: platform
   owner: County of Marin
@@ -9,7 +10,7 @@ project:
   status: beta
 
 platform:
-  shell: 3.6.0
+  shell: 3.7.0
   template: manual
 
 deployment:
