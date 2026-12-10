@@ -21,28 +21,28 @@
    "k": "App",
    "n": "Marin Magic",
    "s": "beta",
-   "d": "Turn spreadsheet data into rich text that is ready for the CMS.",
+   "d": "Turn spreadsheet data into web page text",
    "h": "https://marincountygov.github.io/marin-magic/"
   },
   {
    "k": "App",
    "n": "Marin Docs",
    "s": "alpha",
-   "d": "Read the County's personnel regulations and the Engage Marin Playbook.",
+   "d": "Read personnel regulations and the Engage Marin Playbook",
    "h": "https://marincountygov.github.io/marin-docs/"
   },
   {
    "k": "App",
    "n": "Marin Mentions",
    "s": "beta",
-   "d": "Watch news, video, and social posts that mention Marin County.",
+   "d": "Watch news and social posts about Marin County",
    "h": "https://marincountygov.github.io/marin-mentions/"
   },
   {
    "k": "App",
    "n": "Marin Learn",
    "s": "alpha",
-   "d": "Learn skills for better County services with short notes, decks, and quizzes.",
+   "d": "Learn skills for better County services",
    "h": "https://marincountygov.github.io/marin-learn/"
   },
   {
@@ -52,35 +52,35 @@
     "marin meeting meter"
    ],
    "s": "beta",
-   "d": "Estimate what County meetings cost.",
+   "d": "Estimate what County meetings cost",
    "h": "https://marincountygov.github.io/marin-meeting-meter/"
   },
   {
    "k": "App",
    "n": "Marin Anonymizer",
    "s": "beta",
-   "d": "Hide personal data in CSV, JSON, and Excel files in your browser.",
+   "d": "Hide personal data in CSV, JSON and Excel files",
    "h": "https://marincountygov.github.io/marin-anonymizer/"
   },
   {
    "k": "App",
    "n": "Marin Zipper",
    "s": "beta",
-   "d": "Zip and password-protect files in your browser.",
+   "d": "Zip and password-protect files in your browser",
    "h": "https://marincountygov.github.io/marin-zipper/"
   },
   {
    "k": "App",
    "n": "Marin CSV",
    "s": "alpha",
-   "d": "Open, view, and edit CSV files right in your browser.",
+   "d": "Open and edit CSV files in your browser",
    "h": "https://marincountygov.github.io/marin-csv/"
   },
   {
    "k": "App",
    "n": "Marin Chat",
    "s": "alpha",
-   "d": "Guided prompts for County work",
+   "d": "Use guided prompts for County work",
    "h": "https://marincountygov.github.io/marin-chat/"
   },
   {
@@ -94,28 +94,28 @@
    "k": "App",
    "n": "Marin Pulse",
    "s": "alpha",
-   "d": "Browse County departments, service areas, programs, projects, and places.",
+   "d": "Browse County departments, programs, places and people",
    "h": "https://marincountygov.github.io/marin-pulse/"
   },
   {
    "k": "App",
    "n": "Marin Software",
    "s": "alpha",
-   "d": "Search the County's SB272 list of its main software systems.",
+   "d": "Search the County's list of software systems",
    "h": "https://marincountygov.github.io/marin-software/"
   },
   {
    "k": "App",
    "n": "Marin Jobs",
    "s": "alpha",
-   "d": "Search and compare County job classes and the pay rates the County publishes.",
+   "d": "Search County job classes and pay rates",
    "h": "https://marincountygov.github.io/marin-jobs/"
   },
   {
    "k": "App",
    "n": "Marin Census",
    "s": "alpha",
-   "d": "Public statistics about Marin's people and communities.",
+   "d": "Explore statistics about Marin's people and communities",
    "h": "https://marincountygov.github.io/marin-census/"
   },
   {

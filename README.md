@@ -1,5 +1,7 @@
 # MarinOS
 
+Find apps and guides from County teams
+
 MarinOS is the directory for apps and documentation built by County of Marin teams.
 
 ## Directory entries
@@ -18,7 +20,7 @@ MarinOS is the directory for apps and documentation built by County of Marin tea
 
 See `#status` on the live site for the full explanation shown to end users, and this repo's own `scripts/check-catalog-sync.js` for the enforced enum. Progression is typically alpha → beta → live, but not automatic — changing an app's status means changing its `catalog.json` entry (and keeping that app's own `marin.yml` `project.status` in sync with it). This is a product-maturity concept, not a project-status one (planned/active/paused/etc.) — the two are expected to coexist if a project-lifecycle model (e.g. schemaGov's) is adopted later, without this field changing shape.
 
-The HTML directory remains fully usable without JavaScript. When adding or changing an entry, edit `catalog.json`, run `node scripts/build-cards.js` to write the cards in `index.html`, and commit both. Never edit the cards by hand: the shell draws them. A GitHub Actions check (`scripts/check-catalog-sync.js`) fails the PR if the two disagree.
+The HTML directory remains fully usable without JavaScript. An app's `description` is written once, as `project.description` in the app's own `marin.yml` (a verb first, at most 60 characters, no period; "Descriptions" in `marin-digital-standards/content-design/interface-writing.md`): run `node scripts/sync-descriptions.js` to copy it here, and `scripts/check-catalog-sync.js` fails when an app checked out next to this repo has different words. When adding or changing an entry, edit `catalog.json`, run `node scripts/build-cards.js` to write the cards in `index.html`, and commit both. Never edit the cards by hand: the shell draws them. A GitHub Actions check (`scripts/check-catalog-sync.js`) fails the PR if the two disagree.
 
 ## Search
 
