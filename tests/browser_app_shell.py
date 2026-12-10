@@ -34,10 +34,13 @@ PROJECT_STATUS = re.search(r"^  status:\s*(alpha|beta|live)\s*$", project_block,
 STATUS_LABEL = {"alpha": "Alpha", "beta": "Beta", "live": "Live"}[PROJECT_STATUS]
 ROUTES = ["projects", "status", "quality", "about", "security", "accessibility", "updates"]
 LABELS = ["About", "Status", "Projects", "Quality", "Security", "Accessibility", "Tech", "Updates"]
-COMMITS = [{
-    "html_url": "https://github.com/marincountygov/marin-os/commit/test-fixture",
-    "commit": {"message": "fix: fixture update\n\n- Test-only release note.",
-               "committer": {"date": "2026-10-05T12:00:00Z"}},
+PULLS = [{
+    "number": 7,
+    "html_url": "https://github.com/marincountygov/marin-os/pull/7",
+    "title": "fix: fixture update",
+    "body": "## Updates\n\n- Test-only release note.",
+    "merged_at": "2026-10-05T12:00:00Z",
+    "base": {"ref": "main", "repo": {"default_branch": "main"}},
 }]
 
 
@@ -51,7 +54,7 @@ def fixtures() -> dict:
     for name in ["marin.yml", "catalog.json", "projects.json", "external-projects.json",
                  "security.json", "data/lighthouse.json"]:
         data[name] = {"status": 200, "body": (ROOT / name).read_text(encoding="utf-8")}
-    data["__commits__"] = {"status": 200, "body": json.dumps(COMMITS)}
+    data["__pulls__"] = {"status": 200, "body": json.dumps(PULLS)}
     return data
 
 
@@ -63,7 +66,7 @@ FETCH_FIXTURE = r"""data => {
     window.__fixtureRequests.push(url.href);
     let key = Object.keys(data).filter(k => !k.startsWith('__'))
       .sort((a,b) => b.length-a.length).find(k => url.pathname.endsWith('/' + k));
-    if (url.hostname === 'api.github.com' && url.pathname.endsWith('/commits')) key = '__commits__';
+    if (url.hostname === 'api.github.com' && url.pathname.endsWith('/pulls')) key = '__pulls__';
     if (!key) throw new Error('Unexpected test fetch: ' + url.href);
     const result = data[key];
     return new Response(result.body, {status:result.status,
@@ -248,7 +251,7 @@ class Runner:
                 url = request.request.url
                 parts = urlsplit(url)
                 from_github = parts.hostname == "api.github.com"
-                response = data["__commits__"] if from_github else data["security.json"]
+                response = data["__pulls__"] if from_github else data["security.json"]
                 if not from_github and not parts.path.endswith("/security.json"):
                     raise AssertionError(f"Unexpected external browser request: {url}")
                 request.fulfill(status=response["status"], body=response["body"],
