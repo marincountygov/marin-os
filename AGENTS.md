@@ -16,6 +16,16 @@ MarinOS consumes a pinned, locally vendored Marin App Shell. The shell owns the 
 6. After changing `catalog.json`, `projects.json`, `external-projects.json` or a section's heading or first line in `index.html`, run `node scripts/build-search-index.js`. Search is the shell's `<marin-search>`; write no search code here. `search.html` keeps the home page's banner, header and footer.
 7. Only the header title text links to `./`; do not wrap the icon, subtitle, or status badge in the home link. Use the supplied layout-grid SVG for header/favicon identity.
 
+## Outside code
+
+Do not add a library, package, font, GitHub Action, container, outside script or copied code on your own. This goes for people and tools, tests included.
+
+1. Try without it: the browser, Node or Python, the App Shell, Marin UI, or something already on `marin-digital-standards/security/approved-dependencies.json`.
+2. If that does not work, stop. Fill in the request form in `marin-digital-standards/security/dependencies.md` and give it to the platform owner.
+3. Add it only after the list has it, at the exact version listed.
+
+`.github/workflows/shared-checks.yml` checks every pull request against the list. Never change that file, or hide a file from the check, to make it pass.
+
 ## Before finishing
 
 Run `bash scripts/check.sh`. It includes the existing catalog, project, Lighthouse, and security validators plus the new App Shell integration and managed-asset checks. Run `bash scripts/check.sh --browser` when Python Playwright and Chromium are available. State skipped or limited tests accurately; in-memory fixtures are not HTTP browser tests.
