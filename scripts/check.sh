@@ -18,6 +18,12 @@ node --check assets/app.js
 python3 vendor/marinos/audit-buttons.py . --fail
 # An h1 has one of two sizes (Marin UI 1.41.0); this lists app CSS that sets its own size and must list nothing.
 python3 vendor/marinos/audit-h1.py . --fail
+# Outside code must be on the approved list (marin-digital-standards/security/dependencies.md). GitHub runs this on every pull request too.
+if [[ -f "$ROOT_DIR/../marin-app-shell/scripts/audit-dependencies.py" && -f "$ROOT_DIR/../marin-digital-standards/security/approved-dependencies.json" ]]; then
+  python3 "$ROOT_DIR/../marin-app-shell/scripts/audit-dependencies.py" "$ROOT_DIR" --fail
+else
+  printf 'SKIP: marin-app-shell and marin-digital-standards are not next to this repo; outside code was not checked.\n' >&2
+fi
 python3 vendor/marinos/audit-footer.py . --fail
 python3 vendor/marinos/audit-header.py . --fail
 python3 vendor/marinos/audit-links.py . --fail
