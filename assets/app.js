@@ -315,10 +315,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
 })();
 
 // The weekly Tech and Lighthouse files are published by marin-data, at the shell's data address (window.marinDataUrl).
-// Until this site runs a shell that sets it, read the last copies kept here in data/.
-const MARINOS_DATA_FILES = window.marinDataUrl
-  ? { lighthouse: `${window.marinDataUrl}lighthouse/lighthouse.json`, tech: `${window.marinDataUrl}tech/tech.json` }
-  : { lighthouse: "data/lighthouse.json", tech: "data/tech.json" };
+const MARINOS_DATA_FILES = { lighthouse: `${window.marinDataUrl}lighthouse/lighthouse.json`, tech: `${window.marinDataUrl}tech/tech.json` };
 
 (() => {
   // Renders the #accessibility and #quality sections' score tables live from

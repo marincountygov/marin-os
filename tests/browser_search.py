@@ -41,8 +41,8 @@ LISTS = {
     "marin-jobs/search-index.json": {"base": f"{SITE}marin-jobs/", "entries": [
         {"k": "Job class", "n": "ACCOUNTANT II", "c": "0370", "h": "?q=ACCOUNTANT%20II"}]},
 }
-# Errors this test causes, and the shell's Tech details, which on a local address are read from port 8935 (the page's policy refuses it).
-EXPECTED = ("ERR_", "Failed to load resource", "[Marin App Shell] Search:", "http://localhost:8935/", "at loadTech ")
+# Errors this test causes, and the shell's Tech details, which on a local address are read from marin-data on port 8050 (the page's policy refuses it).
+EXPECTED = ("ERR_", "Failed to load resource", "[Marin App Shell] Search:", "http://localhost:8050/", "at loadTech ")
 
 
 class Handler(SimpleHTTPRequestHandler):
