@@ -140,17 +140,15 @@ The `#tech` page answers "what is each application made of?": languages, softwar
 
 Three layers, all generated:
 
-- `#tech` — the human-readable page.
-- `data/tech.json` — normalized data for every app ([schema](schemas/tech.schema.json)). It does not contain SBOMs.
-- `data/sbom/<app-id>.spdx.json` — the original SPDX document from GitHub's dependency graph, stored unchanged. Do not edit.
+- `#tech`: the human-readable page.
+- `tech/tech.json` at the data address: normalized data for every app. It does not contain SBOMs.
+- `tech/sbom/<app-id>.spdx.json` at the data address: the original SPDX document from GitHub's dependency graph, stored unchanged.
 
-Do not hand-edit any of these. `scripts/tech.js` writes them and the "Update tech data" workflow (`.github/workflows/update-tech.yml`) refreshes them weekly, on demand, and when `catalog.json` changes. It uses only the built-in `GITHUB_TOKEN`; every app repository is public, so no secret is needed. The site never calls GitHub from the browser.
-
-Regenerate by hand with `node scripts/tech.js` (all apps) or `node scripts/tech.js --app marin-docs`, then `node scripts/check-tech.js`. `--dry-run` prints without writing; `--local-root ..` reads `marin.yml`, vendor manifests and notices from sibling checkouts instead of GitHub. Without a token GitHub allows only 60 requests an hour; set `GITHUB_TOKEN` for a full run.
+marin-data's weekly "Update tech data" job writes the two files and publishes them at https://marincountygov.github.io/marin-data/data/, the shell's data address. Its README explains the job, the schema, and how to run it by hand. Do not hand-edit them. The `data/tech.json` and `data/sbom/` copies here are the last ones this repo made. They stay only until every app runs a shell that reads the data address.
 
 Marin App Shell and Marin UI are not apps in the catalog, so they are listed in `tech-components.json` instead. They get the same collected data and appear in the portfolio table, with their details further down the `#tech` page (`#tech-marin-app-shell`, `#tech-marin-ui`). Every application's Bundled components table links its Marin App Shell and Marin UI entries there. Neither has its own website, so they have no `#tech` page of their own.
 
-Licenses show GitHub's name for them ("MIT License"), looked up by `scripts/tech.js` and stored in `licenseNames` in `data/tech.json`. Ids GitHub does not know are shown as they are.
+Licenses show GitHub's name for them ("MIT License"), looked up by marin-data's `scripts/marinos/tech.js` and stored in `licenseNames` in `tech.json`. Ids GitHub does not know are shown as they are.
 
 Where each fact comes from:
 
@@ -195,11 +193,8 @@ Vulnerability findings are not shown on Tech; they stay on Security, which may l
 
 County of Marin digital services target [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). The `#accessibility` tab shows each app's Google Lighthouse accessibility score. A score comes from automated testing and does not determine WCAG conformance.
 
-- **Data:** `data/lighthouse.json` is the one file with every app's result, keyed by `catalog.json` id (MarinOS itself is `marin-os`). Shape: `schemas/lighthouse.schema.json`. Each app's own `#accessibility` section reads this same file from the MarinOS site.
-- **Scanner:** `node scripts/lighthouse.js` runs the PageSpeed Insights API (v5) against each app's production URL on a phone. One request gives the accessibility score the apps show and, beside it, `performance`, `bestPractices` and `seo` (0-100) and `layoutShift` (0.1 or less is good); the `#quality` tab ("Quality", linked from the footer) lists them all on one row per app, with `bestPractices` and `seo` (0-100) too. A speed result that is missing is left out, never written as 0, and never stops the accessibility score from being saved. The same page is then tested on a desktop (`desktop`: the same scores), shown by the Phone / Desktop switch on the Quality tab; a desktop test that does not finish is left out and the phone result stands. `--app marin-docs` rescans one app and keeps the others. `--dry-run` writes nothing. Check the file with `node scripts/check-lighthouse.js`.
-- **API key:** the `PAGESPEED_API_KEY` GitHub secret. Locally, set the same environment variable. It is never written to the data file or printed. Without it the API still answers, but with a very small shared quota (a `429` error means that quota is used up).
-- **When it runs** (`.github/workflows/lighthouse.yml`): weekly, and on demand from the Actions tab (**Run workflow**, optionally one app id). Both commit `data/lighthouse.json` to `main` as `github-actions[bot]`; that commit uses the built-in token, so it doesn't start another run. Pull requests only run a smoke check (a dry run on MarinOS's live site) because GitHub Pages has no preview sites, so the scan can't test a pull request's own changes.
-- **Apps that stop scoring:** a failed scan records `firstFailedAt` (kept while it keeps failing, cleared by a success). The scan is weekly, so a failure that began 6 or more days before the latest attempt has lasted across two scans: the Quality and Accessibility tabs name the app ("has not scored on the last two scans", with the last good result and its date), and the run's last step, `node scripts/check-scan-health.js`, fails after the results are saved, so the run turns red and GitHub emails the owner. A rerun the same day is not another week.
+- **Data:** `lighthouse/lighthouse.json` at the data address is the one file with every app's result, keyed by `catalog.json` id (MarinOS itself is `marin-os`). Each app's own `#accessibility` section reads the same file. The `data/lighthouse.json` copy here is the last one this repo made, kept only until every app runs a shell that reads the data address.
+- **Scanner:** marin-data's weekly "Lighthouse accessibility" job runs the PageSpeed Insights API on each app's live site, on a phone and a desktop. Its README explains the scores, the `PAGESPEED_API_KEY` secret, how to run it by hand, and troubleshooting. The `#quality` tab ("Quality", linked from the footer) lists every score on one row per app.
+- **Apps that stop scoring:** a failed scan records `firstFailedAt` (kept while it keeps failing, cleared by a success). A failure that began 6 or more days before the latest attempt has lasted across two weekly scans: the Quality and Accessibility tabs name the app ("has not scored on the last two scans", with the last good result and its date), and marin-data's job turns red.
 - **Statuses:** `success`, `not-tested` (no URL), `unavailable` (the page couldn't be tested), `error` (the scan failed). A failed scan never becomes a score of 0; it keeps the last good score as `lastSuccess`. A score older than 14 days shows as out of date.
 - **Local testing:** the API can't reach `localhost`. To test local changes, run `npx lighthouse http://localhost:8935/ --only-categories=accessibility,performance,best-practices,seo`.
-- **Troubleshooting:** `429` quota error: set `PAGESPEED_API_KEY`. `unavailable` for one app: open its URL. Every app `error`: check the secret and Google's API status.
