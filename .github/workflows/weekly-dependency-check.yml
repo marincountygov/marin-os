@@ -1,0 +1,87 @@
+name: Weekly dependency check
+
+# Every Monday, two checks that look past each repo's own pull requests. A failed run is the alert: GitHub emails the
+# people who watch this repo, and the run's log says what to fix. The policy is
+# marin-digital-standards/security/dependencies.md.
+#   Sweep: copies every repo in the organization and runs the outside-code audit on each, so anything that got past a
+#   repo's own checks still turns up.
+#   Advisories: looks up every approved package, GitHub Action and library file in GitHub's advisory database, and lists
+#   each published flaw at the approved version, with the version that fixes it.
+# Both read only public repos, with the built-in token, and change nothing.
+
+on:
+  schedule:
+    - cron: "29 10 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-dependency-check
+  cancel-in-progress: false
+
+env:
+  # Repos left out of the sweep, with the reason. Archived repos are left out without being named here.
+  # marin-budget: on hold. marin-reach, marin-unzipper: retired 2026-12-04, not yet archived.
+  # marin-links-server, marin-site-template: not MarinOS apps.
+  SKIP: marin-budget marin-reach marin-unzipper marin-links-server marin-site-template
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marincountygov/marin-app-shell
+          path: repos/marin-app-shell
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marincountygov/marin-digital-standards
+          path: repos/marin-digital-standards
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Copy every repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh repo list marincountygov --no-archived --limit 500 --json name --jq '.[].name' | grep '^marin-' | sort > repos.txt
+          while read -r name; do
+            if [ -d "repos/$name" ] || [[ " $SKIP " == *" $name "* ]]; then continue; fi
+            git clone --quiet --depth 1 "https://github.com/marincountygov/$name.git" "repos/$name"
+          done < repos.txt
+          echo "Swept: $(ls repos | tr '\n' ' ')"
+
+      - name: Sweep
+        run: |
+          skip=()
+          for name in $SKIP; do skip+=(--skip "$name"); done
+          python3 repos/marin-app-shell/scripts/sweep-apps.py --apps-dir repos --dependencies-only "${skip[@]}" --fail
+
+  advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marincountygov/marin-app-shell
+          path: marin-app-shell
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: marincountygov/marin-digital-standards
+          path: marin-digital-standards
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Look up published flaws
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 marin-app-shell/scripts/check-advisories.py --fail
