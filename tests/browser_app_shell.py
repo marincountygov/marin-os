@@ -381,6 +381,15 @@ class Runner:
             require(rows.nth(1).inner_text().count("Not yet measured") == 5, f"A desktop test that did not run is not shown as zero: {rows.nth(1).inner_text()}")
             page.click("[data-quality-device=mobile]")
             require("0.31 (poor)" in page.locator("[data-quality-body] tr").nth(0).inner_text(), "Phone shows the phone numbers again")
+            # The keyboard moves between the tabs the same way it does on Projects.
+            page.focus("[data-quality-device=mobile]")
+            page.keyboard.press("ArrowRight")
+            require(page.get_attribute("[data-quality-device=desktop]", "aria-selected") == "true", "Quality ArrowRight failed")
+            require(page.evaluate("document.activeElement.dataset.qualityDevice") == "desktop", "Focus follows ArrowRight to Desktop")
+            require("desktop" in (page.locator("[data-quality-table] caption").text_content() or ""), "The caption follows the keyboard")
+            page.keyboard.press("Home")
+            require(page.get_attribute("[data-quality-device=mobile]", "aria-selected") == "true", "Quality Home key failed")
+            require("0.31 (poor)" in page.locator("[data-quality-body] tr").nth(0).inner_text(), "Home brings back the phone numbers")
             require(not errors, str(errors))
             total += 1
         finally:
