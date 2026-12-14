@@ -49,11 +49,25 @@ def require(value, message: str) -> None:
         raise AssertionError(message)
 
 
+DATA_FILES = {"lighthouse/lighthouse.json": "data/lighthouse.json", "tech/tech.json": "data/tech.json"}
+DATA_URL = "https://marincountygov.github.io/marin-data/data/"
+# The page is served under this name, not localhost, so it reads the published data address that its content policy
+# allows (on localhost the shell reads marin-data's local server, which that policy blocks).
+TEST_HOST = "marinos.test"
+
+
 def fixtures() -> dict:
     data = {}
     for name in ["marin.yml", "catalog.json", "projects.json", "external-projects.json",
-                 "security.json", "data/lighthouse.json"]:
+                 "security.json"]:
         data[name] = {"status": 200, "body": (ROOT / name).read_text(encoding="utf-8")}
+    # Tech and Lighthouse files come from the data address; the copies kept in data/ answer for it here.
+    for name, copy in DATA_FILES.items():
+        data[name] = {"status": 200, "body": (ROOT / copy).read_text(encoding="utf-8")}
+    # That tech.json copy predates the move, so its SBOM paths are moved to where the data address keeps them.
+    data["tech/tech.json"]["body"] = data["tech/tech.json"]["body"].replace('"data/sbom/', '"tech/sbom/')
+    for sbom in sorted((ROOT / "data/sbom").glob("*.spdx.json")):
+        data[f"tech/sbom/{sbom.name}"] = {"status": 200, "body": sbom.read_text(encoding="utf-8")}
     data["__pulls__"] = {"status": 200, "body": json.dumps(PULLS)}
     return data
 
@@ -251,6 +265,14 @@ class Runner:
                 url = request.request.url
                 parts = urlsplit(url)
                 from_github = parts.hostname == "api.github.com"
+                if url.startswith(DATA_URL):
+                    name = url[len(DATA_URL):].split("?")[0]
+                    if name not in data:
+                        raise AssertionError(f"Unexpected data address request: {url}")
+                    response = data[name]
+                    request.fulfill(status=response["status"], body=response["body"],
+                                    content_type="application/json", headers={"Access-Control-Allow-Origin": "*"})
+                    return
                 response = data["__pulls__"] if from_github else data["security.json"]
                 if not from_github and not parts.path.endswith("/security.json"):
                     raise AssertionError(f"Unexpected external browser request: {url}")
@@ -258,6 +280,8 @@ class Runner:
                                 content_type="application/json", headers={"Access-Control-Allow-Origin": "*"})
             page.route("https://**/*", external)
             for name, response in (overrides or {}).items():
+                if name in DATA_FILES:
+                    continue
                 def override(request, *, response=response):  # keyword-only: newer Playwright passes (route, request)
                     request.fulfill(status=response["status"], body=response["body"], content_type="application/json")
                 page.route(self.base + name, override)
@@ -306,7 +330,7 @@ class Runner:
         scenarios = [
             ({"external-projects.json": {"status": 503, "body": "unavailable"}}, "projects", "[data-projects-status]", "Some projects"),
             ({"projects.json": {"status": 503, "body": "unavailable"}, "external-projects.json": {"status": 503, "body": "unavailable"}}, "projects", "[data-projects-status]", "Couldn't load projects"),
-            ({"data/lighthouse.json": {"status": 404, "body": "missing"}}, "accessibility", "[data-accessibility-status]", "haven't been collected"),
+            ({"lighthouse/lighthouse.json": {"status": 404, "body": "missing"}}, "accessibility", "[data-accessibility-status]", "haven't been collected"),
         ]
         for override, route, selector, message in scenarios:
             context = self.browser.new_context()
@@ -328,7 +352,7 @@ class Runner:
                 scores["apps"][key].pop(field, None)
         context = self.browser.new_context()
         try:
-            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            page, errors = self.page(context, {"lighthouse/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
             goto_route(page, "quality")
             page.wait_for_selector("[data-quality-body] tr", state="attached")
             first = page.locator("[data-quality-body] tr").first.inner_text()
@@ -343,7 +367,7 @@ class Runner:
         scores["apps"][ids[2]].pop("score", None)
         context = self.browser.new_context()
         try:
-            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            page, errors = self.page(context, {"lighthouse/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
             goto_route(page, "quality")
             page.wait_for_selector("[data-quality-body] tr", state="attached")
             rows = page.locator("[data-quality-body] tr").all_inner_texts()
@@ -365,7 +389,7 @@ class Runner:
         scores["apps"][ids[2]].update({"attemptedAt": "2026-11-30T10:00:00.000Z", "firstFailedAt": "2026-11-16T10:00:00.000Z"})
         context = self.browser.new_context()
         try:
-            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            page, errors = self.page(context, {"lighthouse/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
             goto_route(page, "quality")
             page.wait_for_selector("[data-quality-body] tr", state="attached")
             require(page.get_attribute("[data-quality-device=mobile]", "aria-selected") == "true", "The phone test shows first")
@@ -398,7 +422,7 @@ class Runner:
         scores["apps"][ids[2]].update({"attemptedAt": "2026-11-30T10:00:00.000Z", "firstFailedAt": "2026-11-29T10:00:00.000Z"})
         context = self.browser.new_context()
         try:
-            page, errors = self.page(context, {"data/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
+            page, errors = self.page(context, {"lighthouse/lighthouse.json": {"status": 200, "body": json.dumps(scores)}})
             goto_route(page, "quality")
             page.wait_for_selector("[data-quality-body] tr", state="attached")
             require(page.inner_text("[data-quality-status]").strip() == "", "One failed scan is not flagged")
@@ -455,10 +479,11 @@ def main():
             handler = functools.partial(QuietHandler, directory=str(ROOT.parent))
             server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
             threading.Thread(target=server.serve_forever, daemon=True).start()
-            base = f"http://127.0.0.1:{server.server_port}/{quote(ROOT.name)}/"
+            base = f"http://{TEST_HOST}:{server.server_port}/{quote(ROOT.name)}/"
         with sync_playwright() as playwright:
             executable = os.environ.get("CHROMIUM_PATH") or shutil.which("chromium") or shutil.which("google-chrome")
-            kwargs = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage"]}
+            kwargs = {"headless": True, "args": ["--no-sandbox", "--disable-dev-shm-usage",
+                                                 f"--host-resolver-rules=MAP {TEST_HOST} 127.0.0.1"]}
             if executable:
                 kwargs["executable_path"] = executable
             browser = playwright.chromium.launch(**kwargs)
