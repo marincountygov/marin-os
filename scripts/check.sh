@@ -46,10 +46,6 @@ fi
 node scripts/check-projects.js
 node scripts/build-search-index.js --check
 node scripts/check-search-index.js
-node scripts/check-lighthouse.js
-node scripts/test-lighthouse.js
-node scripts/test-scan-health.js
-node scripts/check-tech.js
 node scripts/check-security.js
 node scripts/check-app-shell.js
 if [[ "$BROWSER" == 1 ]]; then

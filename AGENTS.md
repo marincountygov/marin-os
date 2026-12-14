@@ -34,13 +34,13 @@ Review no-JavaScript directory use, all eight footer destinations, project filte
 
 ## Accessibility data
 
-`data/lighthouse.json` is written by `scripts/lighthouse.js` and the weekly workflow. Do not hand-edit scores. The platform table uses this file and the App Shell `window.marinScoreGauge` helper. Do not replace it with a single-app score panel.
+`lighthouse.json` is written every week by marin-data's Lighthouse job and read from the shell's data address (`window.marinDataUrl`). Do not hand-edit scores. The platform table uses this file and the App Shell `window.marinScoreGauge` helper. Do not replace it with a single-app score panel.
 
 ## Tech data
 
 `tech-components.json` lists shared building blocks (Marin App Shell, Marin UI) that get Tech details here without being catalog apps; they are never added to `catalog.json`.
 
-`data/tech.json` and `data/sbom/*.spdx.json` are written by `scripts/tech.js` and the "Update tech data" workflow. Do not hand-edit them. The portfolio table in `#tech` reads `tech.json`; the MarinOS block under it is filled by the App Shell. AI use (`ai:`) and outside services (`services:`) are declared in each app's `marin.yml` and never inferred; a missing declaration stays "Not documented". Never put credentials or secret names in `services:`.
+`tech.json` and its SBOMs are written every week by marin-data's "Update tech data" job and read from the shell's data address. The `data/` copies in this repo are frozen and go once every app reads the data address. Do not hand-edit them. The portfolio table in `#tech` reads `tech.json`; the MarinOS block under it is filled by the App Shell. AI use (`ai:`) and outside services (`services:`) are declared in each app's `marin.yml` and never inferred; a missing declaration stays "Not documented". Never put credentials or secret names in `services:`.
 
 ## Reference repositories
 

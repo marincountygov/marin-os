@@ -314,10 +314,16 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   }).observe(section, { attributes: true, attributeFilter: ["hidden"] });
 })();
 
+// The weekly Tech and Lighthouse files are published by marin-data, at the shell's data address (window.marinDataUrl).
+// Until this site runs a shell that sets it, read the last copies kept here in data/.
+const MARINOS_DATA_FILES = window.marinDataUrl
+  ? { lighthouse: `${window.marinDataUrl}lighthouse/lighthouse.json`, tech: `${window.marinDataUrl}tech/tech.json` }
+  : { lighthouse: "data/lighthouse.json", tech: "data/tech.json" };
+
 (() => {
   // Renders the #accessibility and #quality sections' score tables live from
-  // data/lighthouse.json (Google Lighthouse via the PageSpeed Insights API,
-  // written by scripts/lighthouse.js). Names and URLs come from catalog.json;
+  // lighthouse.json (Google Lighthouse via the PageSpeed Insights API,
+  // written by marin-data's scripts/marinos/lighthouse.js). Names and URLs come from catalog.json;
   // results are joined by catalog id. Never labels a score as WCAG
   // conformance — it's automated testing only. A failed scan is shown as
   // "Not available", not as a low score, and keeps showing the last good
@@ -350,7 +356,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
   }
 
   // An app that has failed on two scans in a row. The scan is weekly, so a failure that began 6 or more days before the latest
-  // attempt has lasted across two of them (the same rule as scripts/scan-health.js, which turns the weekly run red).
+  // attempt has lasted across two of them (the same rule as marin-data's scripts/marinos/scan-health.js, which turns the weekly run red).
   const FAILING_DAYS = 6;
   function daysFailing(entry) {
     if (!entry || entry.status === "success" || entry.status === "not-tested") return 0;
@@ -467,7 +473,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     try {
       const [catalogResponse, dataResponse] = await Promise.all([
         fetch("catalog.json", { cache: "no-store" }),
-        fetch("data/lighthouse.json", { cache: "no-store" }),
+        fetch(MARINOS_DATA_FILES.lighthouse, { cache: "no-store" }),
       ]);
       if (!catalogResponse.ok) throw new Error(`catalog fetch failed: ${catalogResponse.status}`);
       const catalog = await catalogResponse.json();
@@ -506,8 +512,8 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
 })();
 
 (() => {
-  // Renders the #tech section's portfolio table live from data/tech.json
-  // (written by scripts/tech.js). Names and URLs come from catalog.json;
+  // Renders the #tech section's portfolio table live from tech.json
+  // (written by marin-data's scripts/marinos/tech.js). Names and URLs come from catalog.json;
   // results are joined by catalog id. Missing data is never shown as zero or
   // "No": it reads "Not available", and an AI declaration that was never made
   // reads "Not documented". The platform's own detail block below the table is
@@ -571,7 +577,7 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
     try {
       const [catalogResponse, dataResponse] = await Promise.all([
         fetch("catalog.json", { cache: "no-store" }),
-        fetch("data/tech.json", { cache: "no-store" }),
+        fetch(MARINOS_DATA_FILES.tech, { cache: "no-store" }),
       ]);
       if (!catalogResponse.ok) throw new Error(`catalog fetch failed: ${catalogResponse.status}`);
       const catalog = await catalogResponse.json();
