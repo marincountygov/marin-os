@@ -23,9 +23,8 @@ concurrency:
 
 env:
   # Repos left out of the sweep, with the reason. Archived repos are left out without being named here.
-  # marin-budget: on hold. marin-reach, marin-unzipper: retired 2026-12-04, not yet archived.
-  # marin-links-server, marin-site-template: not MarinOS apps.
-  SKIP: marin-budget marin-reach marin-unzipper marin-links-server marin-site-template
+  # marin-budget: on hold. marin-links-server, marin-site-template: not MarinOS apps.
+  SKIP: marin-budget marin-links-server marin-site-template
 
 jobs:
   sweep:
