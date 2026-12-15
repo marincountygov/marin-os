@@ -34,14 +34,14 @@ PROJECT_STATUS = re.search(r"^  status:\s*(alpha|beta|live)\s*$", project_block,
 STATUS_LABEL = {"alpha": "Alpha", "beta": "Beta", "live": "Live"}[PROJECT_STATUS]
 ROUTES = ["projects", "status", "quality", "about", "security", "accessibility", "updates"]
 LABELS = ["About", "Status", "Projects", "Quality", "Security", "Accessibility", "Tech", "Updates"]
-PULLS = [{
+# The daily updates file the shell reads from the data address (updates/<repo>.json, saved by marin-data).
+PULLS = {"repo": "marin-os", "generatedAt": "2026-10-06T12:00:00Z", "updates": [{
     "number": 7,
-    "html_url": "https://github.com/marincountygov/marin-os/pull/7",
+    "url": "https://github.com/marincountygov/marin-os/pull/7",
     "title": "fix: fixture update",
     "body": "## Updates\n\n- Test-only release note.",
-    "merged_at": "2026-10-05T12:00:00Z",
-    "base": {"ref": "main", "repo": {"default_branch": "main"}},
-}]
+    "mergedAt": "2026-10-05T12:00:00Z",
+}]}
 
 
 def require(value, message: str) -> None:
@@ -68,7 +68,7 @@ def fixtures() -> dict:
     data["tech/tech.json"]["body"] = data["tech/tech.json"]["body"].replace('"data/sbom/', '"tech/sbom/')
     for sbom in sorted((ROOT / "data/sbom").glob("*.spdx.json")):
         data[f"tech/sbom/{sbom.name}"] = {"status": 200, "body": sbom.read_text(encoding="utf-8")}
-    data["__pulls__"] = {"status": 200, "body": json.dumps(PULLS)}
+    data["updates/marin-os.json"] = {"status": 200, "body": json.dumps(PULLS)}
     return data
 
 
@@ -78,9 +78,8 @@ FETCH_FIXTURE = r"""data => {
     const raw = typeof input === 'string' ? input : input.url;
     const url = new URL(raw, 'https://example.test/marin-os/');
     window.__fixtureRequests.push(url.href);
-    let key = Object.keys(data).filter(k => !k.startsWith('__'))
+    const key = Object.keys(data)
       .sort((a,b) => b.length-a.length).find(k => url.pathname.endsWith('/' + k));
-    if (url.hostname === 'api.github.com' && url.pathname.endsWith('/pulls')) key = '__pulls__';
     if (!key) throw new Error('Unexpected test fetch: ' + url.href);
     const result = data[key];
     return new Response(result.body, {status:result.status,
@@ -264,7 +263,6 @@ class Runner:
             def external(request):
                 url = request.request.url
                 parts = urlsplit(url)
-                from_github = parts.hostname == "api.github.com"
                 if url.startswith(DATA_URL):
                     name = url[len(DATA_URL):].split("?")[0]
                     if name not in data:
@@ -273,8 +271,8 @@ class Runner:
                     request.fulfill(status=response["status"], body=response["body"],
                                     content_type="application/json", headers={"Access-Control-Allow-Origin": "*"})
                     return
-                response = data["__pulls__"] if from_github else data["security.json"]
-                if not from_github and not parts.path.endswith("/security.json"):
+                response = data["security.json"]
+                if not parts.path.endswith("/security.json"):
                     raise AssertionError(f"Unexpected external browser request: {url}")
                 request.fulfill(status=response["status"], body=response["body"],
                                 content_type="application/json", headers={"Access-Control-Allow-Origin": "*"})
