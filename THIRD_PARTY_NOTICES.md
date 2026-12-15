@@ -1,7 +1,19 @@
 # Third-party notices
 
-MarinOS vendors the unmodified Marin App Shell 1.5.0 distribution in `vendor/marinos/`. Its manifest identifies the pinned Marin UI baseline and included assets. The generated stylesheet includes the Pico CSS baseline and retains its license header.
+## Marin App Shell
 
-Shared runtime notices are in `vendor/marinos/licenses/`. The canonical shell-owned Lucide SVGs and their license are also installed in `vendor/icons/lucide/`. App-specific catalog icons and their existing geometry are preserved by this refactor.
+MarinOS vendors the complete, unmodified Marin App Shell distribution in `vendor/marinos/`. Its version, Marin UI baseline, and release-file hashes are recorded in `vendor/marinos/manifest.json`.
 
-Jost and Open Sans are first-party-hosted runtime assets supplied by the local Marin UI source or verified App Shell cache. The standard paths and expected hashes are recorded in the shell manifest. The Open Sans license is retained at `vendor/fonts/open-sans/OFL.txt`. The source handoff archive omits the two font binaries; preserve or install them locally before deployment.
+Keep the notices distributed with that release:
+
+- `vendor/marinos/licenses/MARIN_APP_SHELL_LICENSE.txt`
+- `vendor/marinos/licenses/LUCIDE_LICENSE.txt`
+- `vendor/marinos/licenses/OPEN_SANS_OFL.txt`
+
+`vendor/marinos/marinos.css` includes the Pico CSS baseline and its embedded license attribution. Do not strip the notices when updating or redistributing the shell.
+
+## Icons and fonts
+
+The shell's Lucide icons are also installed in `vendor/icons/lucide/`, with their license. The app's own catalog icons are first-party.
+
+Jost and Open Sans are served from this site, in `vendor/fonts/`. Their expected paths and hashes are recorded in the shell manifest. Keep the Open Sans license at `vendor/fonts/open-sans/OFL.txt`.
