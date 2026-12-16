@@ -33,6 +33,13 @@ function readCatalog() {
     if (entry.unlisted !== undefined && entry.unlisted !== true) {
       throw new Error(`catalog.json entry "${entry.id}" has an unlisted value that isn't true. Leave the field out for a listed app.`);
     }
+    // Listed entries are apps or docs. An unlisted entry may also be a site that is only in the catalog for its address.
+    if (!(entry.unlisted ? ["app", "docs", "platform", "data"] : ["app", "docs"]).includes(entry.type)) {
+      throw new Error(`catalog.json entry "${entry.id}" has type "${entry.type}". Use app or docs (platform or data only for an unlisted site).`);
+    }
+    if (new Set(entries.map((other) => other.id)).size !== entries.length) {
+      throw new Error("catalog.json has two entries with the same id. App Shell looks addresses up by id, so each id is listed once.");
+    }
     if (entry.unlisted && entry.featured !== undefined) {
       throw new Error(`catalog.json entry "${entry.id}" is unlisted and featured. An unlisted app cannot be featured.`);
     }

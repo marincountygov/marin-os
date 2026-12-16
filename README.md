@@ -6,7 +6,7 @@ MarinOS is the directory for apps and documentation built by County of Marin tea
 
 ## Directory entries
 
-`catalog.json` is the machine-readable directory contract. Every entry requires a stable ID, name, `app` or `docs` type, URL, task-focused description, audience, status, and owner, plus an `icon` (`{viewBox, markup}`). Keep the icon geometry consistent with the registered app's header and favicon. App Shell renders the catalog in its MarinOS banner menu; consumer apps do not need to copy menu markup when the catalog changes.
+`catalog.json` is the machine-readable directory contract. Every entry requires a stable ID, name, `app` or `docs` type (`platform` or `data` for an unlisted site), URL, task-focused description, audience, status, and owner, plus an `icon` (`{viewBox, markup}`). Keep the icon geometry consistent with the registered app's header and favicon. App Shell renders the catalog in its MarinOS banner menu; consumer apps do not need to copy menu markup when the catalog changes.
 
 **`status`** is the app's maturity, one of:
 
@@ -16,7 +16,7 @@ MarinOS is the directory for apps and documentation built by County of Marin tea
 
 **`featured`** is optional: a whole number (1, 2, 3…) that sets the app's place in the Apps section on the home page; leave it out for apps that are not featured. The Apps section shows only the featured apps, in number order, with a link to the All apps page (`#apps`), which shows every app. The All apps page lists featured apps first in the same order, then beta and alpha (and live), each A to Z. Cards show the status badge only; there is no Featured badge, because the Apps section is what features an app. `scripts/build-cards.js` writes both lists.
 
-**`unlisted`** is optional and only ever `true`: it hides the app everywhere on MarinOS (the home page cards, search, the banner menu in apps on App Shell 2.6.0 and later, and the Security, Status, Accessibility and Tech tables, and its project in Projects) while the app stays deployed and reachable by its link. An unlisted app has no card and cannot be featured.
+**`unlisted`** is optional and only ever `true`: it hides the app everywhere on MarinOS (the home page cards, search, the banner menu in apps on App Shell 2.6.0 and later, and the Security, Status, Accessibility and Tech tables, and its project in Projects) while the app stays deployed and reachable by its link. An unlisted app has no card and cannot be featured. The catalog is also where every MarinOS site's address comes from: App Shell reads each address from it by `id`, so a site MarinOS does not show (MarinOS itself, `marin-data`, Emergency, QR, Links, Brand Center) is an unlisted entry. Moving a site means changing its `url` here. Any host for this repo must let other sites read `catalog.json` (`Access-Control-Allow-Origin: *`, as GitHub Pages sends).
 
 See `#status` on the live site for the full explanation shown to end users, and this repo's own `scripts/check-catalog-sync.js` for the enforced enum. Progression is typically alpha → beta → live, but not automatic — changing an app's status means changing its `catalog.json` entry (and keeping that app's own `marin.yml` `project.status` in sync with it). This is a product-maturity concept, not a project-status one (planned/active/paused/etc.) — the two are expected to coexist if a project-lifecycle model (e.g. schemaGov's) is adopted later, without this field changing shape.
 

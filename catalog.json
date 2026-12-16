@@ -211,5 +211,95 @@
       "viewBox": "0 0 24 24",
       "markup": "<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>"
     }
+  },
+  {
+    "id": "marin-os",
+    "name": "MarinOS",
+    "type": "platform",
+    "url": "https://marincountygov.github.io/marin-os/",
+    "description": "Find apps and guides from County teams",
+    "audience": "staff",
+    "status": "beta",
+    "owner": "County of Marin",
+    "unlisted": true,
+    "icon": {
+      "viewBox": "0 0 24 24",
+      "markup": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>"
+    }
+  },
+  {
+    "id": "marin-data",
+    "name": "Marin Data",
+    "type": "data",
+    "url": "https://marincountygov.github.io/marin-data/",
+    "description": "Get the shared data behind MarinOS apps",
+    "audience": "staff",
+    "status": "beta",
+    "owner": "County of Marin",
+    "unlisted": true,
+    "icon": {
+      "viewBox": "0 0 24 24",
+      "markup": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>"
+    }
+  },
+  {
+    "id": "marin-emergency",
+    "name": "Marin Emergency",
+    "type": "app",
+    "url": "https://marincountygov.github.io/marin-emergency/",
+    "description": "Find emergency tools for County staff",
+    "audience": "staff",
+    "status": "alpha",
+    "owner": "County of Marin",
+    "unlisted": true,
+    "icon": {
+      "viewBox": "0 0 24 24",
+      "markup": "<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\"/>"
+    }
+  },
+  {
+    "id": "marin-qr",
+    "name": "Marin QR",
+    "type": "app",
+    "url": "https://marincountygov.github.io/marin-qr/",
+    "description": "Make a QR code for a County website",
+    "audience": "staff",
+    "status": "alpha",
+    "owner": "County of Marin",
+    "unlisted": true,
+    "icon": {
+      "viewBox": "0 0 24 24",
+      "markup": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/><path d=\"M21 16h-3a2 2 0 0 0-2 2v3m5 0v.01M12 7v3a2 2 0 0 1-2 2H7m-4 0h.01M12 3h.01M12 16v.01M16 12h1m4 0v.01M12 21v-1\"/>"
+    }
+  },
+  {
+    "id": "marin-links",
+    "name": "Marin Links",
+    "type": "app",
+    "url": "https://marincountygov.github.io/marin-links/",
+    "description": "Make links and QR codes for County websites",
+    "audience": "staff",
+    "status": "alpha",
+    "owner": "County of Marin",
+    "unlisted": true,
+    "icon": {
+      "viewBox": "0 0 24 24",
+      "markup": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>"
+    }
+  },
+  {
+    "id": "marin-brand",
+    "name": "Marin Brand Center",
+    "type": "docs",
+    "url": "https://marincountygov.github.io/marin-brand/",
+    "description": "Find logos, colors and fonts for Marin brands",
+    "audience": "public",
+    "status": "alpha",
+    "owner": "County of Marin",
+    "unlisted": true,
+    "icon": {
+      "viewBox": "0 0 24 24",
+      "markup": "<path d=\"M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z\"/><path d=\"M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7\"/><path d=\"M 7 17h.01\"/><path d=\"m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8\"/>"
+    }
   }
 ]
