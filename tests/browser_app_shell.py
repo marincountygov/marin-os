@@ -24,6 +24,7 @@ from playwright.sync_api import Page, sync_playwright
 from html_fixture import remove_from_html
 
 ROOT = Path(__file__).resolve().parents[1]
+SITES = {site["id"]: site["url"] for site in json.loads((ROOT / "vendor/marinos/sites.json").read_text(encoding="utf-8"))}  # the catalog copy the shell ships
 CATALOG = json.loads((ROOT / "catalog.json").read_text())
 LISTED = [c for c in CATALOG if not c.get("unlisted")]  # an unlisted app has no card and is left out of every list on the page
 FEATURED = sorted((c for c in LISTED if "featured" in c), key=lambda c: c["featured"])
@@ -50,7 +51,7 @@ def require(value, message: str) -> None:
 
 
 DATA_FILES = {"lighthouse/lighthouse.json": "data/lighthouse.json", "tech/tech.json": "data/tech.json"}
-DATA_URL = "https://marincountygov.github.io/marin-data/data/"
+DATA_URL = SITES["marin-data"] + "data/"
 # The page is served under this name, not localhost, so it reads the published data address that its content policy
 # allows (on localhost the shell reads marin-data's local server, which that policy blocks).
 TEST_HOST = "marinos.test"

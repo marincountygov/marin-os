@@ -38,7 +38,7 @@ This is the entire process — everything else updates itself:
 
 1. Add an entry to `catalog.json`: id, name, type, url, description, audience, status, owner, and `icon` (`{viewBox, markup}` — reuse the app's header/favicon icon, so the directory and banner show the same identity).
 2. Run `node scripts/build-cards.js`. It adds the app's card to the All apps page in `index.html`, and to the Apps section when the entry has a `featured` number.
-3. Add the app's project record to `projects.json` (same name/url; `phase` matches its status).
+3. Add the app's project record to `projects.json` (same name; its `@id` ends with the catalog id; no `url`, which comes from `catalog.json`; `phase` matches its status).
 4. Run `node scripts/build-search-index.js` so search finds the app.
 5. Run `node scripts/check-catalog-sync.js` and `node scripts/check-projects.js` locally, commit the files together, push.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copies each app's description from its own marin.yml (project.description) into catalog.json, and into the app's
-// project record in projects.json (the one with the same url).
+// project record in projects.json (the one whose "@id" ends with the catalog id).
 //   node scripts/sync-descriptions.js
 // An app whose repo is not checked out next to this one, or whose marin.yml has no description yet, is left as it is.
 // Only descriptions change: no app is added or removed. Run node scripts/build-cards.js afterward.
@@ -40,7 +40,7 @@ if (require.main === module) {
   const projects = JSON.parse(fs.readFileSync(projectsPath, "utf8"));
   let projectChanges = 0;
   for (const project of projects) {
-    const entry = entries.find((e) => e.url === project.url);
+    const entry = entries.find((e) => e.id === String(project["@id"] || "").split("/").pop());
     const own = entry && descriptionFromManifest(entry.id);
     if (own && own !== project.description) {
       project.description = own;

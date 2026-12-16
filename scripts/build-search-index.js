@@ -36,10 +36,10 @@ const words = (html) => without(/<[^>]*>/g, html)
   .replace(/\s+/g, " ")
   .trim();
 const clip = (line) => (line.length > 160 ? `${line.slice(0, 159).trimEnd()}…` : line);
-const bare = (url) => String(url || "").replace(/\/$/, "");
 
 const catalog = json("catalog.json");
-const appUrls = new Set(catalog.map((app) => bare(app.url))); // listed or not: an app's own project is never listed as well
+const appIds = new Set(catalog.map((app) => app.id)); // listed or not: an app's own project is never listed as well
+const projectId = (project) => String(project["@id"] || "").split("/").pop();
 
 const apps = catalog.filter((app) => !app.unlisted).map((app) => {
   const id = app.id.replace(/-/g, " ");
@@ -61,7 +61,7 @@ if (pages.filter((page) => page.a).length !== 3) fail("index.html: #status does 
 pages.push({ k: "Page", n: "Updates", h: "./#updates" }); // the App Shell draws this page
 
 const projects = [...json("projects.json"), ...json("external-projects.json")]
-  .filter((project) => !appUrls.has(bare(project.url)))
+  .filter((project) => !appIds.has(projectId(project)))
   .map((project) => ({ k: "Project", n: project.name, ...(project.description ? { d: clip(project.description) } : {}), h: project.url || "./#projects" }));
 
 const output = `${JSON.stringify({
