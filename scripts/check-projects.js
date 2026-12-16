@@ -4,7 +4,7 @@
 // https://schema.govfresh.com/profiles/projects/
 // No dependencies — this repo has no build step and this check shouldn't add one.
 //
-// Also confirms every app in catalog.json has a matching projects.json entry
+// Also confirms every listed app in catalog.json has a matching projects.json entry
 // (same name, url, and phase), so the two can't drift.
 
 const fs = require("fs");
@@ -92,7 +92,8 @@ function main() {
     seen.add(project["@id"]);
   }
 
-  for (const app of read("catalog.json")) {
+  // An unlisted entry is hidden everywhere, Projects included, so it needs no project.
+  for (const app of read("catalog.json").filter((entry) => !entry.unlisted)) {
     const project = marinos.find((p) => p.url === app.url);
     if (!project) {
       errors.push(`catalog.json has "${app.name}" (${app.url}) but projects.json has no project with that url.`);
