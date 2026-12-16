@@ -93,18 +93,25 @@ function main() {
   }
 
   // An unlisted entry is hidden everywhere, Projects included, so it needs no project.
-  for (const app of read("catalog.json").filter((entry) => !entry.unlisted)) {
-    const project = marinos.find((p) => p.url === app.url);
+  // A MarinOS project is an app's: its "@id" ends with the app's catalog id, and its address is the catalog's, never its own.
+  const catalog = read("catalog.json");
+  for (const project of marinos) {
+    const id = String(project["@id"] || "").split("/").pop();
+    if (project.url) errors.push(`projects.json "${project.name}" has a url; MarinOS projects take their address from catalog.json.`);
+    if (!catalog.some((app) => app.id === id)) errors.push(`projects.json "${project.name}": catalog.json has no app "${id}" (the end of its "@id").`);
+  }
+  for (const app of catalog.filter((entry) => !entry.unlisted)) {
+    const project = marinos.find((p) => String(p["@id"] || "").split("/").pop() === app.id);
     if (!project) {
-      errors.push(`catalog.json has "${app.name}" (${app.url}) but projects.json has no project with that url.`);
+      errors.push(`catalog.json has "${app.name}" (${app.id}) but projects.json has no project whose "@id" ends with that id.`);
       continue;
     }
     if (project.name !== app.name) {
-      errors.push(`"${app.url}": catalog.json name is "${app.name}" but projects.json name is "${project.name}".`);
+      errors.push(`"${app.id}": catalog.json name is "${app.name}" but projects.json name is "${project.name}".`);
     }
     const code = String((project.phase && project.phase["@id"]) || "").slice(PHASE_BASE.length);
     if (code !== app.status) {
-      errors.push(`"${app.url}": catalog.json status is "${app.status}" but projects.json phase is "${code || "(missing)"}".`);
+      errors.push(`"${app.id}": catalog.json status is "${app.status}" but projects.json phase is "${code || "(missing)"}".`);
     }
   }
 

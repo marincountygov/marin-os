@@ -31,6 +31,8 @@ python3 vendor/marinos/audit-actions.py . --fail
 python3 vendor/marinos/audit-descriptions.py . --fail
 # No chart library: the shell draws every chart (App Shell 3.13.0).
 python3 vendor/marinos/audit-charts.py . --fail
+# Every MarinOS address comes from the catalog (App Shell 3.14.0); this lists one written by hand and must list nothing.
+python3 vendor/marinos/audit-hosts.py . --fail
 # Search comes from <marin-search> (App Shell 2.26.0); this lists search code of the app's own and must list nothing.
 python3 vendor/marinos/audit-search.py . --fail
 # Card styles come from Marin UI (1.42.0); this lists copies and redrawn card surfaces and must list nothing.

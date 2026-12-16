@@ -4,7 +4,6 @@
     "@type": "Project",
     "name": "Marin Magic",
     "description": "Turn spreadsheet data into web page text",
-    "url": "https://marincountygov.github.io/marin-magic/",
     "status": "completed",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/beta",
@@ -31,7 +30,6 @@
     "@type": "Project",
     "name": "Marin Docs",
     "description": "Read personnel regulations and the Engage Marin Playbook",
-    "url": "https://marincountygov.github.io/marin-docs/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -58,7 +56,6 @@
     "@type": "Project",
     "name": "Marin Mentions",
     "description": "Watch news and social posts about Marin County",
-    "url": "https://marincountygov.github.io/marin-mentions/",
     "status": "completed",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/beta",
@@ -93,7 +90,6 @@
     "@type": "Project",
     "name": "Marin Learn",
     "description": "Learn skills for better County services",
-    "url": "https://marincountygov.github.io/marin-learn/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -113,7 +109,6 @@
     "@type": "Project",
     "name": "Meeting Meter",
     "description": "Estimate what County meetings cost",
-    "url": "https://marincountygov.github.io/marin-meeting-meter/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/beta",
@@ -133,7 +128,6 @@
     "@type": "Project",
     "name": "Marin Anonymizer",
     "description": "Hide personal data in CSV, JSON and Excel files",
-    "url": "https://marincountygov.github.io/marin-anonymizer/",
     "status": "completed",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/beta",
@@ -154,7 +148,6 @@
     "@type": "Project",
     "name": "Marin Zipper",
     "description": "Zip and password-protect files in your browser",
-    "url": "https://marincountygov.github.io/marin-zipper/",
     "status": "completed",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/beta",
@@ -175,7 +168,6 @@
     "@type": "Project",
     "name": "Marin CSV",
     "description": "Open and edit CSV files in your browser",
-    "url": "https://marincountygov.github.io/marin-csv/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -196,7 +188,6 @@
     "@type": "Project",
     "name": "Marin Chat",
     "description": "Use guided prompts for County work",
-    "url": "https://marincountygov.github.io/marin-chat/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -216,7 +207,6 @@
     "@type": "Project",
     "name": "Marin Budget",
     "description": "Explore the County budget and Capital Improvement Plan.",
-    "url": "https://marincountygov.github.io/marin-budget/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -236,7 +226,6 @@
     "@type": "Project",
     "name": "Marin Census",
     "description": "Explore statistics about Marin's people and communities",
-    "url": "https://marincountygov.github.io/marin-census/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -256,7 +245,6 @@
     "@type": "Project",
     "name": "Marin Pulse",
     "description": "Browse County departments, programs, places and people",
-    "url": "https://marincountygov.github.io/marin-pulse/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -283,7 +271,6 @@
     "@type": "Project",
     "name": "Marin Software",
     "description": "Search the County's list of software systems",
-    "url": "https://marincountygov.github.io/marin-software/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",
@@ -310,7 +297,6 @@
     "@type": "Project",
     "name": "Marin Jobs",
     "description": "Search County job classes and pay rates",
-    "url": "https://marincountygov.github.io/marin-jobs/",
     "status": "active",
     "phase": {
       "@id": "https://schema.govfresh.com/v1/dsphase/alpha",

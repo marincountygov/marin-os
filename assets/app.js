@@ -1,7 +1,9 @@
 // An app marked "unlisted": true in catalog.json is hidden everywhere on MarinOS: the cards, the inventories and Projects.
 const isListed = (app) => !app.unlisted;
-const unlistedUrls = (catalog) => new Set((Array.isArray(catalog) ? catalog : []).filter((app) => app.unlisted).map((app) => String(app.url).replace(/\/$/, "")));
-const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) => !hidden.has(String(project.url || "").replace(/\/$/, "")));
+// A MarinOS project's catalog id ends its "@id" (…/id/project/marin-pulse); its address is that catalog entry's.
+const projectId = (project) => String((project && project["@id"]) || "").split("/").pop();
+const unlistedIds = (catalog) => new Set((Array.isArray(catalog) ? catalog : []).filter((app) => app.unlisted).map((app) => app.id));
+const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) => !hidden.has(projectId(project)));
 
 (() => {
   // Renders the #security section's "Applications" table live: catalog.json
@@ -217,9 +219,10 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
       .join(", ");
   }
 
-  function rowFor(project) {
-    const title = project.url
-      ? `<a href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a>`
+  function rowFor(project, catalog) {
+    const url = project.url || ((Array.isArray(catalog) ? catalog : []).find((app) => app.id === projectId(project)) || {}).url;
+    const title = url
+      ? `<a href="${escapeHtml(url)}">${escapeHtml(project.name)}</a>`
       : escapeHtml(project.name);
     const phaseName = (project.phase && project.phase.name) || "";
     const phaseCode = String((project.phase && project.phase["@id"]) || "").split("/").pop();
@@ -299,10 +302,10 @@ const withoutUnlistedProjects = (projects, hidden) => projects.filter((project) 
       return;
     }
     // Alphabetical by title, matching the Title header's initial aria-sort.
-    const projects = withoutUnlistedProjects([...(marinos || []), ...(external || [])], unlistedUrls(catalog)).sort((a, b) =>
+    const projects = withoutUnlistedProjects([...(marinos || []), ...(external || [])], unlistedIds(catalog)).sort((a, b) =>
       a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
     );
-    tbody.innerHTML = projects.map(rowFor).join("");
+    tbody.innerHTML = projects.map((project) => rowFor(project, catalog)).join("");
     loadMessage = !marinos || !external ? "Some projects couldn't be loaded right now." : "";
     applyFilter();
   }
@@ -398,7 +401,7 @@ const MARINOS_DATA_FILES = { lighthouse: `${window.marinDataUrl}lighthouse/light
     const gauge = window.marinScoreGauge ? window.marinScoreGauge(result.score).outerHTML : `${escapeHtml(result.score)} / 100`;
     // PageSpeed Insights' own results page for the same address, mobile —
     // a live re-run of the test, so it can differ slightly from the stored score.
-    const reportUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent((entry && entry.url) || (app.self ? "https://marincountygov.github.io/marin-os/" : app.url))}&form_factor=mobile`;
+    const reportUrl = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent((entry && entry.url) || (app.self ? window.marinSite("marin-os") : app.url))}&form_factor=mobile`;
     const report = ` <a href="${escapeHtml(reportUrl)}">Lighthouse results</a>`;
     return `<tr><td>${nameCell}</td><td>${gauge}${report}</td><td>${tested}</td></tr>`;
   }
