@@ -113,6 +113,10 @@ For restricted environments that cannot navigate to localhost, `python3 tests/br
 
 Links retain the supplied GitHub Pages project URLs under `marincountygov.github.io`. The local MarinOS banner explicitly reads `catalog.json` from the current checkout and browses to `./`. Other apps use the published catalog URL. Verify cross-origin access when changing hosting; this refactor does not verify production availability.
 
+## Home screen
+
+The app can be added to a phone's, tablet's or computer's home screen, where it opens in its own window. After one visit with a connection, its pages open offline, and a notice says what needs a connection. It comes from the shared App Shell (`pwa:` in `marin.yml`).
+
 ## Security
 
 MarinOS follows the same security standard it defines for every application — see [`SECURITY.md`](SECURITY.md), [`security.json`](security.json), the [schema](schemas/security.schema.json), and the [standard itself](https://github.com/marincountygov/marin-digital-standards/blob/main/security/standard.md). See [`security.txt`](.well-known/security.txt) to report a security issue. The public security page is at `#security` once published (see `security/README.md` for current status).
