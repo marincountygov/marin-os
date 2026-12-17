@@ -10,9 +10,13 @@ project:
   status: beta
 
 platform:
-  shell: 3.15.0
+  shell: 3.16.2
   catalog-built: index.html search-index.json
   template: manual
+
+pwa:
+  install: true
+  offline: shell
 
 deployment:
   target: github-pages

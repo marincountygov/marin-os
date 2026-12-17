@@ -39,6 +39,8 @@ python3 vendor/marinos/audit-search.py . --fail
 python3 vendor/marinos/audit-cards.py . --fail
 # Heading levels, form field names and the main landmark (App Shell 2.11.0); it must list no problems.
 python3 "$ROOT_DIR/vendor/marinos/audit-a11y.py" "$ROOT_DIR" --fail
+# Install and offline files (App Shell 3.16.0): sw.js, the manifest and icons must match marin.yml pwa: and the pages.
+python3 "$ROOT_DIR/vendor/marinos/audit-pwa.py" "$ROOT_DIR" --fail
 node scripts/check-catalog-sync.js
 # The organizations the project records name come from marin-data. Skipped when marin-data is not next to this repo.
 # Every file marin-data gives this app is a copy. Skipped when marin-data is not next to this repo.
@@ -55,6 +57,12 @@ node scripts/check-app-shell.js
 if [[ "$BROWSER" == 1 ]]; then
   python3 tests/browser_app_shell.py
   python3 tests/browser_search.py
+  # Install, offline and updates, shared by every app (App Shell 3.16.2). axe-core comes from the shell next to this repo.
+  # An empty array is "unbound" under set -u in bash 3.2 (the bash macOS ships), so it is expanded only when it has items.
+  PWA_ARGS=()
+  AXE="$ROOT_DIR/../marin-app-shell/tests/vendor/axe-core/axe.min.js"
+  [[ -f "$AXE" ]] && PWA_ARGS+=(--axe "$AXE")
+  python3 "$ROOT_DIR/vendor/marinos/browser-pwa.py" "$ROOT_DIR" ${PWA_ARGS[@]+"${PWA_ARGS[@]}"}
 else
   printf 'SKIP: Browser checks not requested; run with --browser.\n'
 fi
