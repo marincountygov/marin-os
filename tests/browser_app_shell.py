@@ -163,6 +163,11 @@ def check_structure(page: Page, width: int, scheme: str) -> None:
     require(page.locator(".app-title__status").inner_text() == STATUS_LABEL, "Local manifest status badge is missing")
     require(page.locator(".marinos-banner__status").inner_text() == STATUS_LABEL, "Banner label differs from manifest")
     require(page.locator(".app-icon svg").get_attribute("stroke-width") == "2", "24x24 canonical icon stroke changed")
+    # On a phone (720px and under) the header is one short row: the description is left out, shown on a wide screen.
+    phone = width <= 720
+    require(page.locator(".app-subtitle").is_visible() != phone, f"The description must be {'hidden' if phone else 'shown'} at {width}px")
+    if phone:
+        require(round(page.locator(".app-icon").bounding_box()["height"]) == 32, "The header icon is 32px on a phone")
     require(page.locator(".skip-link").count() == 1 and page.locator("#app-status-message").count() == 1, "Duplicated shell infrastructure")
     require(page.locator(".app-feedback").count() == 1, "Duplicate Feedback control")
     require(page.evaluate("(()=>{const a=[...document.querySelectorAll('[id]')].map(x=>x.id);return a.length===new Set(a).size;})()"), "Duplicate rendered IDs")
